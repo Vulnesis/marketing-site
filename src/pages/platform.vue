@@ -273,7 +273,7 @@ const tour: TourGroup[] = [
                 to: '/features/transparency-exchange',
                 span: 6,
                 wide: true,
-                src: `${SHOTS}/tea-insights-spot-v2-light.webp`,
+                src: `${SHOTS}/tea-insights-spot-v3-light.webp`,
                 alt: 'The TEA Explorer insights',
                 title: 'Transparency Exchange',
                 body: 'A TEA provider you can query rather than a folder of SBOMs. Every insight tile is labelled with the CEL predicate that produced its number, so the count is auditable rather than asserted.',

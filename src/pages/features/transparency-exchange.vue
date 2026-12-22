@@ -19,9 +19,9 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const teaShots: ShowcaseShot[] = [
-    { name: 'tea-spot-v2', width: 2400, height: 1688, alt: 'The TEA Explorer. A count of components in the transparency log, split into those with and without a known advisory, sits above cards for open source, first party and component catalogues and for publishing.' },
+    { name: 'tea-spot-v3', width: 2400, height: 1572, alt: 'The TEA Explorer. A count of components in the transparency log, split into those with and without a known advisory, sits above cards for open source, first party and component catalogues and for publishing.' },
     { name: 'tea-product-spot-v2', width: 2400, height: 1688, alt: 'The TEA product page for Vulnesis/belai. It shows the product with its UUID, TEI and PURL identifiers, a count of releases published, a search by version and the latest release with open and copy buttons.' },
-    { name: 'tea-insights-spot-v2', width: 2400, height: 1310, alt: 'The TEA Explorer insights: five tiles for components, direct dependencies, components carrying advisories, components scored by OpenSSF and components with SLSA provenance, each with its count and the CEL predicate behind it, above bar charts of components by ecosystem and by direct versus transitive.' },
+    { name: 'tea-insights-spot-v3', width: 2400, height: 1408, alt: 'The TEA Explorer insights: five tiles for components, direct dependencies, components carrying advisories, components scored by OpenSSF and components with SLSA provenance, each with its count and the CEL predicate behind it, above bar charts of components by ecosystem and by direct versus transitive.' },
 ]
 
 // ── Integration walkthrough ─────────────────────────────────────────────────
@@ -168,8 +168,8 @@ const componentReleaseResponse = `{
 // visible in the picture or it is not being made.
 const SHOTS = 'https://vulnes.is/marketing/images'
 
-const explorerShot = `${SHOTS}/tea-explorer-screenshot.png`
-const celShot = `${SHOTS}/cel-expression-screenshot.png`
+const explorerShot = `${SHOTS}/tea-provider-spot-v3-light.webp`
+const celShot = `${SHOTS}/tea-query-spot-v3-light.webp`
 const ossShot = `${SHOTS}/tea-explorer-oss-screenshot.png`
 const releaseShot = `${SHOTS}/tea-release-spot-v2-light.webp`
 const componentShot = `${SHOTS}/tea-component-release-spot-v2-light.webp`
@@ -662,18 +662,18 @@ const celExamples = [
                     <div class="mk-frame">
                         <img
                             :src="celShot"
-                            alt="The CEL query console in the Vulnesis TEA Explorer: an expression bar holding size(component.provenance) greater than zero, a rail of grouped example predicates, and the CycloneDX response with the match count, HTTP status and elapsed time above it"
+                            alt="The CEL query console in the Vulnesis TEA Explorer: an expression that selects the components of Vulnesis/belai with a known vulnerability, example predicates grouped by topic, and the CycloneDX response with one component matched, the HTTP status and the elapsed time above it"
                             loading="lazy"
                             decoding="async"
-                            width="3822"
-                            height="2184"
+                            width="2400"
+                            height="1706"
                         >
                     </div>
                     <figcaption class="tea-figcaption">
                         The Resolve Platform names the predicate it ran in the response metadata, so an
-                        answer carries the question that produced it. The rail on the left is the
-                        language taught by example, and the Fields tab lists every path an
-                        expression can address.
+                        answer carries the question that produced it. The examples teach the
+                        language one predicate at a time, and the field reference lists every path
+                        an expression can address.
                     </figcaption>
                 </figure>
 
@@ -879,11 +879,11 @@ const celExamples = [
                     <div class="mk-frame">
                         <img
                             :src="explorerShot"
-                            alt="The TEA Explorer home in the Resolve Platform: a provider selector showing the endpoint root, specification version and auth scheme, five Insights tiles each labelled with the CEL predicate that produces its number, and charts breaking the transparency log down by ecosystem, by direct versus transitive and by declared licence"
+                            alt="The TEA Explorer in the Resolve Platform: a provider selector with the endpoint root, specification version and auth scheme, cards for the open source, first party and component catalogues and for publishing, and five Insights tiles each labelled with the CEL predicate that produces its number"
                             loading="lazy"
                             decoding="async"
-                            width="3822"
-                            height="2188"
+                            width="2400"
+                            height="1712"
                         >
                     </div>
                     <figcaption class="tea-figcaption">

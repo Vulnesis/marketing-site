@@ -332,7 +332,7 @@ const platformShots: PlatformShot[] = [
     { title: 'Cryptography BOM', to: '/features/cbom', image: shot('crypto-inventory-detail-spot-v2-light.webp'), alt: 'Cryptography inventory with post-quantum readiness' },
     { title: 'Release jails', to: '/features/jails', image: shot('jail-spot-v2-light.webp'), alt: 'Release jail policy settings' },
     { title: 'Threat modelling', to: '/features/threat-model', image: shot('threat-model-path-spot-light.webp'), alt: 'Threat model with attack paths' },
-    { title: 'Transparency exchange', to: '/features/transparency-exchange', image: shot('tea-insights-spot-v2-light.webp'), alt: 'TEA Explorer insights' },
+    { title: 'Transparency exchange', to: '/features/transparency-exchange', image: shot('tea-insights-spot-v3-light.webp'), alt: 'TEA Explorer insights' },
     { title: 'Exposure reporting', to: '/features/reports', image: shot('exposure-report-screenshot.png'), alt: 'Exposure and remediation performance report' },
 ]
 
