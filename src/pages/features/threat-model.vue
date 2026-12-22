@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const threatModelScreenshot = 'https://vulnes.is/marketing/images/threat-model-path-light.webp'
 const threatModelCampaignsScreenshot = 'https://vulnes.is/marketing/images/threat-model-campaigns-screenshot.png'
-const graphScreenshot = 'https://vulnes.is/marketing/images/graph-screenshot.png'
+const graphScreenshot = 'https://vulnes.is/marketing/images/graph-v2-light.webp'
 import SeoPageLayout from '@/components/SeoPageLayout.vue'
 import GetDemoButton from '@/components/marketing/GetDemoButton.vue'
 import MkBand from '@/components/marketing/mk-band.vue'
@@ -364,10 +364,10 @@ const faqs = [
                             </div>
                             <img
                                 :src="graphScreenshot"
-                                alt="The Vulnesis tech stack graph: repositories as clusters with the packages, services, containers and infrastructure that join them, and a side panel of metrics"
+                                alt="The Vulnesis tech stack graph: node type filters and organisation metrics above a canvas of linked nodes, with a panel open on one repository showing its branch, commit, what the graph holds for it and its metrics"
                                 loading="lazy"
-                                width="1600"
-                                height="900"
+                                width="2880"
+                                height="1800"
                             >
                         </figure>
                     </div>
@@ -381,7 +381,7 @@ const faqs = [
                         <p class="mk-body mk-body--lead">
                             A datum that exists but cannot be seen is a datum nobody trusts, so the
                             canvas is the keystone and every other view hangs off it. Click a repository
-                            for its run detail and all 58 metrics by family; click a node for every field
+                            for its run detail and every metric by family; click a node for every field
                             it carries, the repositories it crosses into, the metrics that cite it and
                             its connections. A metric opens the evidence behind it, down to the
                             individual record, with SARIF findings rendered alongside their code
