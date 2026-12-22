@@ -141,8 +141,8 @@ describe('links inside a console', () => {
 
 describe('a console\'s routes', () => {
     it('lists a product\'s pages with its tab pages', () => {
-        expect(routesFor('aiFirewall').map(r => r.path)).toEqual(['/', '/connect', '/govern', '/guardrails', '/mcp', '/tools', '/clients', '/skills'])
-        expect(routesFor('packageFirewall').map(r => r.path)).toEqual(['/', '/curation', '/mirrors', '/malware-curation'])
+        expect(routesFor('aiFirewall').map(r => r.path)).toEqual(['/', '/connect', '/govern', '/guardrails', '/mcp', '/tools', '/clients', '/skills', '/request-log'])
+        expect(routesFor('packageFirewall').map(r => r.path)).toEqual(['/', '/curation', '/mirrors', '/malware-curation', '/decision-log'])
     })
 
     it('keeps the Guardian Intel+ pages with Guardian', () => {
