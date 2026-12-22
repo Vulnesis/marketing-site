@@ -1,0 +1,103 @@
+// Shared look for the /features/code-scanner and /features/sast diagrams. Every
+// value is a brand token or an mk.* mix (`.repo/marketing-design.md`); a diagram
+// takes the mixin that matches the band it sits on.
+@use "@styles/marketing" as mk;
+
+// Strokes that read as a drawn line on cream, stronger than a card hairline.
+$stroke-light: mk.ink(30%);
+
+// A diagram on an ink band.
+@mixin svg-dark {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+
+    text { font-family: mk.$sans; fill: var(--vx-cream); }
+    .m { font-family: mk.$mono; }
+    .mu { fill: mk.$on-dark-faint; }
+    .box { fill: mk.bone(5%); stroke: mk.bone(22%); }
+    .wire { fill: none; stroke: mk.bone(20%); stroke-width: 1.4; }
+}
+
+// A diagram on cream or sand.
+@mixin svg-light {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+
+    text { font-family: mk.$sans; fill: var(--vx-ink); }
+    .m { font-family: mk.$mono; }
+    .mu { fill: var(--vx-fg-muted); }
+    .box { fill: var(--vx-white); stroke: $stroke-light; }
+    .wire { fill: none; stroke: $stroke-light; stroke-width: 1.4; }
+}
+
+// A pulse that travels along a path drawn with pathLength="600".
+@mixin flow($colour: var(--vx-mint)) {
+    fill: none;
+    stroke: $colour;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 16 584;
+    animation: cs-flow 3s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        stroke-dasharray: none;
+        opacity: 0.35;
+    }
+}
+
+@keyframes cs-flow {
+    from { stroke-dashoffset: 600; }
+    to { stroke-dashoffset: 0; }
+}
+
+// A segmented switch of real buttons with aria-pressed.
+@mixin seg($dark: false) {
+    display: inline-flex;
+    border-radius: 10px;
+    overflow: hidden;
+
+    @if $dark {
+        border: 1px solid mk.bone(25%);
+    } @else {
+        border: 1px solid $stroke-light;
+        background: var(--vx-white);
+    }
+
+    button {
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        background: transparent;
+        font-family: mk.$sans;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+
+        @if $dark {
+            color: var(--vx-cream);
+            border-right: 1px solid mk.bone(18%);
+        } @else {
+            color: var(--vx-ink);
+            border-right: 1px solid mk.$hair-soft;
+        }
+
+        &:last-child { border-right: 0; }
+
+        &[aria-pressed='true'] {
+            @if $dark {
+                background: var(--vx-mint);
+                color: var(--vx-ink);
+            } @else {
+                background: var(--vx-ink);
+                color: var(--vx-cream);
+            }
+        }
+
+        &:focus-visible { outline: 2px solid var(--vx-mint-strong); outline-offset: -2px; }
+    }
+}

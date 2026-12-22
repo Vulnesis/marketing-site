@@ -1,0 +1,47 @@
+// The look the three History tabs share: toolbar, search, buttons, the day
+// rule and the empty state. It is pulled into each tab's scoped block, so the
+// rules apply to that tab alone. The colours are the --belai-* tokens from
+// belai-tokens.scss, which the page loads once.
+.bh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bh-grow { flex-grow: 1; }
+.bh-low { color: var(--belai-low); }
+.bh-muted { color: var(--belai-muted); }
+.bh-toolbar { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.bh-search {
+    width: 440px; max-width: 100%; height: 44px; box-sizing: border-box;
+    display: flex; align-items: center; gap: 10px; padding: 0 14px;
+    border: 1px solid var(--belai-line); border-radius: 10px; color: var(--belai-muted);
+    &:focus-within { border-color: var(--belai-teal); }
+    input { flex-grow: 1; border: 0; outline: none; font: inherit; font-size: 14px; color: var(--belai-cream); background: transparent; }
+}
+.bh-switch {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer;
+    font-family: var(--belai-mono); font-size: 13px; color: var(--belai-text);
+    input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    &:focus-within { outline: 2px solid var(--belai-teal); outline-offset: 2px; border-radius: 6px; }
+}
+.bh-switch__dot { color: var(--belai-teal); }
+.bh-btn {
+    height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px;
+    border: 0; border-radius: 8px; background: transparent;
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--belai-teal); cursor: pointer;
+    &:hover:not(:disabled) { background: var(--belai-wash); }
+    &:focus-visible { outline: 2px solid var(--belai-teal); outline-offset: 2px; }
+    &:disabled { opacity: 0.6; cursor: default; }
+}
+.bh-btn--outline { border: 1px solid var(--belai-line); padding: 0 22px; }
+.bh-btn--danger { color: var(--belai-danger); &:hover:not(:disabled) { background: var(--belai-danger-wash); } }
+
+.bh-day { margin-bottom: 26px; }
+.bh-dayrule {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 8px;
+    font-family: var(--belai-mono); font-size: 13px; font-weight: 400; white-space: nowrap;
+}
+.bh-lead { color: var(--belai-teal-soft); }
+.bh-daytitle { color: var(--belai-teal-soft); font-weight: 700; }
+.bh-fill { flex: 1; border-top: 1px solid var(--belai-line); }
+.bh-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.bh-empty { text-align: center; color: var(--belai-muted); padding: 48px 18px; line-height: 1.6;
+    code { color: var(--belai-cream); background: none; } }
+.bh-inline { border: 0; background: none; padding: 0 4px; cursor: pointer; font: inherit; color: var(--belai-teal); text-decoration: underline; }
+.bh-more { display: flex; justify-content: center; margin-top: 20px; }

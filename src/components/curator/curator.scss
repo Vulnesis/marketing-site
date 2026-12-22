@@ -1,0 +1,79 @@
+// Shared look for the dependency curator: buttons, chips and the version strip
+// cells. Kit role tokens only, so light and dark follow the app switch and the
+// component works wherever it is embedded.
+
+@mixin btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 0.95rem;
+    border: 1px solid var(--vx-line-strong);
+    border-radius: 8px;
+    background: var(--vx-raised);
+    color: var(--vx-text);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { background: var(--vx-accent-wash); }
+    &:focus-visible { outline: 2px solid var(--vx-accent-fg); outline-offset: 2px; }
+    &:disabled { opacity: 0.55; cursor: default; }
+}
+
+@mixin btn-primary {
+    border-color: var(--vx-accent-fill);
+    background: var(--vx-accent-fill);
+    color: var(--vx-on-accent);
+    font-weight: 600;
+
+    &:hover:not(:disabled) { background: var(--vx-accent-fill); filter: brightness(1.08); }
+}
+
+@mixin btn-sm {
+    min-height: 36px;
+    padding: 0 0.7rem;
+    font-size: 0.82rem;
+}
+
+@mixin btn-ghost {
+    border-color: transparent;
+    background: transparent;
+}
+
+@mixin chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 2px 10px;
+    border: 1px solid var(--vx-line-strong);
+    border-radius: 999px;
+    color: var(--vx-text);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+@mixin tone($name) {
+    @if $name == 'ok' { background: var(--vx-ok-wash); color: var(--vx-ok-fg); border-color: transparent; }
+    @else if $name == 'warn' { background: var(--vx-warn-wash); color: var(--vx-warn-fg); border-color: transparent; }
+    @else if $name == 'bad' { background: var(--vx-danger-wash); color: var(--vx-danger-fg); border-color: transparent; }
+    @else if $name == 'acc' { background: var(--vx-accent-wash); color: var(--vx-accent-fg); border-color: transparent; }
+    @else if $name == 'mute' { color: var(--vx-text-muted); }
+}
+
+@mixin eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vx-text-muted);
+}
+
+@mixin mono {
+    font-family: var(--font-mono);
+}

@@ -1,0 +1,16 @@
+// The four KEV catalogue colours. Each is a theme hue that flips with the theme
+// (error red, info blue, accent cyan, violet), the hue families of the colour-vision
+// checked set the sources had before the theme tokens; violet is darkened on light so it stays apart from the
+// blue in lightness. Include the mixin on the root of any component that paints
+// a source: a dialog or sheet teleports out of the page, so the page's own
+// variables do not reach it.
+@mixin kev-source-colors {
+    --kev-cisa: rgb(var(--v-theme-error));
+    --kev-enisa: rgb(var(--v-theme-info));
+    --kev-vulnetix: rgb(var(--v-theme-accent-cyan));
+    --kev-vulncheck: color-mix(in srgb, var(--vx-violet) 55%, var(--vx-ink));
+
+    .v-theme--dark & {
+        --kev-vulncheck: var(--vx-violet);
+    }
+}

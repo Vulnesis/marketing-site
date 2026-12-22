@@ -1,0 +1,33 @@
+// Write your overrides
+
+// Import Vulnesis brand tokens (design system): repo-wide, opt-in via .vx-*
+@use './brand';
+
+// Import accessibility utilities (WCAG 2.2 compliance)
+@use './accessibility';
+
+// Import product pages shared styles
+@use './product-pages';
+
+// Import Vulnesis Resolve SaaS app shell (used by /resolve/* authenticated pages)
+@use './app-shell';
+
+// UI kit tokens (src/components/kit/): on the app root so teleported dialogs
+// resolve them too. See .repo/ui-kit.md.
+@use './kit';
+
+// An inline link to /features/community from copy that mentions the free tier.
+// It takes the colour of the sentence it sits in, so it reads on dark heroes
+// and light sections alike, and the underline marks it as a link.
+.free-tier-link {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration-thickness: 2px;
+    }
+}

@@ -1,0 +1,768 @@
+[
+  {
+    "kind": "vuln",
+    "label": "Vulnerability",
+    "group": "Vulnerabilities and supply chain",
+    "icon": "shield-alert",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "cwe",
+    "label": "Weakness",
+    "group": "Vulnerabilities and supply chain",
+    "icon": "bug",
+    "surfaces": [
+      "vuln",
+      "session",
+      "sessions",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "purl",
+    "label": "Package",
+    "group": "Vulnerabilities and supply chain",
+    "icon": "package",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "commit",
+    "label": "Commit",
+    "group": "Vulnerabilities and supply chain",
+    "icon": "git-commit",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "repo",
+    "label": "Repository",
+    "group": "Code hosting and work items",
+    "icon": "git-fork",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "branch",
+    "label": "Branch",
+    "group": "Code hosting and work items",
+    "icon": "git-branch",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "pr",
+    "label": "Pull request",
+    "group": "Code hosting and work items",
+    "icon": "git-pull-request",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "issue",
+    "label": "Issue",
+    "group": "Code hosting and work items",
+    "icon": "circle-dot",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "card",
+    "label": "Card",
+    "group": "Code hosting and work items",
+    "icon": "square-kanban",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "finding",
+    "label": "Finding",
+    "group": "Code hosting and work items",
+    "icon": "search-code",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "project",
+    "label": "Project",
+    "group": "Code hosting and work items",
+    "icon": "folder",
+    "surfaces": [
+      "session",
+      "sessions"
+    ]
+  },
+  {
+    "kind": "file.read",
+    "label": "File read",
+    "group": "Files",
+    "icon": "file-text",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "file.write",
+    "label": "File written",
+    "group": "Files",
+    "icon": "file-pen",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit"
+    ],
+    "private": true
+  },
+  {
+    "kind": "filename",
+    "label": "File name",
+    "group": "Files",
+    "icon": "file",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "domain",
+    "label": "Domain",
+    "group": "Network",
+    "icon": "globe",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit"
+    ]
+  },
+  {
+    "kind": "domain.suffix",
+    "label": "Domain suffix",
+    "group": "Network",
+    "icon": "globe",
+    "surfaces": [
+      "session",
+      "sessions",
+      "run",
+      "runs"
+    ]
+  },
+  {
+    "kind": "ip",
+    "label": "IP address",
+    "group": "Network",
+    "icon": "network",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit"
+    ]
+  },
+  {
+    "kind": "tool",
+    "label": "Tool",
+    "group": "Tools and commands",
+    "icon": "wrench",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "mcp",
+    "label": "MCP server",
+    "group": "Tools and commands",
+    "icon": "plug",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "skill",
+    "label": "Skill",
+    "group": "Tools and commands",
+    "icon": "sparkles",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "command",
+    "label": "Command",
+    "group": "Tools and commands",
+    "icon": "terminal",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "command.line",
+    "label": "Command line",
+    "group": "Tools and commands",
+    "icon": "square-terminal",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "tool.error",
+    "label": "Tool error",
+    "group": "Tools and commands",
+    "icon": "triangle-alert",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "model",
+    "label": "Model",
+    "group": "Models, modes and agents",
+    "icon": "cpu",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "provider",
+    "label": "Provider",
+    "group": "Models, modes and agents",
+    "icon": "cloud",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "mode",
+    "label": "Mode",
+    "group": "Models, modes and agents",
+    "icon": "toggle-right",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "effort",
+    "label": "Effort",
+    "group": "Models, modes and agents",
+    "icon": "gauge",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "profile",
+    "label": "Profile",
+    "group": "Models, modes and agents",
+    "icon": "id-card",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "agent.mention",
+    "label": "Agent mentioned",
+    "group": "Models, modes and agents",
+    "icon": "at-sign",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "subagent",
+    "label": "Subagent",
+    "group": "Models, modes and agents",
+    "icon": "bot",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "role",
+    "label": "Role",
+    "group": "Models, modes and agents",
+    "icon": "user-cog",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "host",
+    "label": "Host",
+    "group": "Host and environment",
+    "icon": "server",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "os",
+    "label": "Operating system",
+    "group": "Host and environment",
+    "icon": "monitor",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "belai.version",
+    "label": "Belai version",
+    "group": "Host and environment",
+    "icon": "tag",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "origin",
+    "label": "Origin",
+    "group": "Host and environment",
+    "icon": "map-pin",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "turn",
+    "label": "Turn outcome",
+    "group": "Events and outcomes",
+    "icon": "rotate-ccw",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "permission",
+    "label": "Permission",
+    "group": "Events and outcomes",
+    "icon": "key-round",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "ask",
+    "label": "Ask",
+    "group": "Events and outcomes",
+    "icon": "circle-help",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "goal",
+    "label": "Goal",
+    "group": "Events and outcomes",
+    "icon": "target",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "event",
+    "label": "Event",
+    "group": "Events and outcomes",
+    "icon": "bell",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "source",
+    "label": "Source",
+    "group": "Events and outcomes",
+    "icon": "radio",
+    "surfaces": [
+      "vuln",
+      "session",
+      "run",
+      "runs",
+      "sessions",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "trigger",
+    "label": "Trigger",
+    "group": "Factory runs",
+    "icon": "zap",
+    "surfaces": [
+      "run",
+      "runs",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "node",
+    "label": "Node",
+    "group": "Factory runs",
+    "icon": "workflow",
+    "surfaces": [
+      "run",
+      "runs",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "crew",
+    "label": "Crew",
+    "group": "Factory runs",
+    "icon": "users",
+    "surfaces": [
+      "run",
+      "runs",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "agent",
+    "label": "Agent",
+    "group": "Factory runs",
+    "icon": "bot",
+    "surfaces": [
+      "run",
+      "runs",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "adapter",
+    "label": "Adapter",
+    "group": "Factory runs",
+    "icon": "plug-zap",
+    "surfaces": [
+      "run",
+      "runs",
+      "cockpit",
+      "events",
+      "audit"
+    ]
+  },
+  {
+    "kind": "client.ip",
+    "label": "Client IP address",
+    "group": "Where it was started",
+    "icon": "network",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "client.country",
+    "label": "Country",
+    "group": "Where it was started",
+    "icon": "flag",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "client.region",
+    "label": "Region",
+    "group": "Where it was started",
+    "icon": "map",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "client.city",
+    "label": "City",
+    "group": "Where it was started",
+    "icon": "building-2",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "client.locale",
+    "label": "Language",
+    "group": "Where it was started",
+    "icon": "languages",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "client.browser",
+    "label": "Browser",
+    "group": "Where it was started",
+    "icon": "app-window",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "client.os",
+    "label": "Client operating system",
+    "group": "Where it was started",
+    "icon": "laptop",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  },
+  {
+    "kind": "client.device",
+    "label": "Device",
+    "group": "Where it was started",
+    "icon": "smartphone",
+    "surfaces": [
+      "session",
+      "sessions"
+    ],
+    "private": true
+  }
+]

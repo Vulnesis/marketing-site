@@ -1,0 +1,6 @@
+{
+    "attack-surface": "soc_intelligence",
+    "detection-rule-feeds": "soc_intelligence",
+    "package-firewall-registries": "package_firewall",
+    "sensor-provisioning": "soc_intelligence"
+}

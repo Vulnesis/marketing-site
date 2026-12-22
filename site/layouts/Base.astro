@@ -1,0 +1,23 @@
+---
+// One page of the site: the standard head for its path, then the app.
+import { bodyTail, headFor } from './head'
+
+interface Props { path: string; noindex?: boolean }
+
+const { path, noindex } = Astro.props
+
+// The header keeps its mobile menu in a <Teleport to="body">, closed when a page
+// is prerendered. Vue looks for that teleport at the start of <body> when it takes
+// the page over, so its empty markers are written there.
+const TELEPORTS = '<!--teleport start anchor--><!----><!--teleport anchor-->'
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<Fragment set:html={headFor(path, { noindex })} />
+</head>
+<body style="background-color: var(--initial-page-bg);">
+<Fragment set:html={TELEPORTS} /><div id="app"><slot /></div>
+<Fragment set:html={bodyTail()} />
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "ranks": {
+    "@cf/google/gemma-4-26b-a4b-it": "pix-smart",
+    "@cf/deepseek-ai/deepseek-v4-pro-0813": "pix-smart",
+    "@cf/zai-org/glm-5.3-flash": "pix-fast"
+  },
+  "label": [
+    { "provider": "workers-ai", "model": "@cf/google/gemma-4-26b-a4b-it", "tier": "smart", "want": ["builtin", "pix-smart"] },
+    { "provider": "workers-ai", "model": "@cf/meta/some-old-fallback", "tier": "fast", "want": ["builtin", "pix-fast"] },
+    { "provider": "workers-ai", "model": "@cf/deepseek-ai/deepseek-v4-pro-0813", "tier": "", "want": ["builtin", "pix-smart"] },
+    { "provider": "workers-ai", "model": "@cf/meta/some-old-fallback", "tier": "", "want": ["builtin", "pix-smart"] },
+    { "provider": "workers-ai", "model": "@cf/meta/some-old-flash", "tier": "", "want": ["builtin", "pix-fast"] },
+    { "provider": "builtin", "model": "pix", "tier": "", "want": ["builtin", "pix-smart"] },
+    { "provider": "pix-call", "model": "", "tier": "", "want": ["builtin", "pix-assistant"] },
+    { "provider": "", "model": "pixcommander", "tier": "", "want": ["builtin", "pix-assistant"] },
+    { "provider": "workers-ai", "model": "@cf/cloudflare/clef-flash", "tier": "", "want": ["vulnetix", "clef-flash"] },
+    { "provider": "cloudflare-workers-ai", "model": "@cf/cloudflare/clef", "tier": "", "want": ["vulnetix", "clef"] },
+    { "provider": "cf", "model": "clef-flash", "tier": "", "want": ["vulnetix", "clef-flash"] },
+    { "provider": "clef-flash", "model": "cf/@cf/cloudflare/clef-flash", "tier": "", "want": ["vulnetix", "clef-flash"] },
+    { "provider": "jev", "model": "jev", "tier": "", "want": ["vulnetix", "jev"] },
+    { "provider": "tev1", "model": "", "tier": "", "want": ["vulnetix", "tev1"] },
+    { "provider": "pix-fast", "model": "", "tier": "", "want": ["builtin", "pix-fast"] },
+    { "provider": "builtin", "model": "pix-smart", "tier": "", "want": ["builtin", "pix-smart"] },
+    { "provider": "cloudflare-workers-ai", "model": "", "tier": "", "want": ["vulnetix", ""] },
+    { "provider": "cloudflare-ai-gateway", "model": "@cf/google/gemma-4-26b-a4b-it", "tier": "", "want": ["builtin", "pix-smart"] },
+    { "provider": "cloudflare-ai-gateway", "model": "@cf/zai-org/glm-5.3-flash", "tier": "", "want": ["builtin", "pix-fast"] },
+    { "provider": "cloudflare-ai-gateway", "model": "@cf/meta/tenant-own", "tier": "", "want": ["cloudflare-ai-gateway", "@cf/meta/tenant-own"] },
+    { "provider": "ai-gateway", "model": "@cf/cloudflare/clef", "tier": "", "want": ["ai-gateway", "@cf/cloudflare/clef"] },
+    { "provider": "anthropic", "model": "claude-sonnet-4", "tier": "", "want": ["anthropic", "claude-sonnet-4"] },
+    { "provider": "openai", "model": "gpt-5", "tier": "", "want": ["openai", "gpt-5"] }
+  ],
+  "model": [
+    { "in": "cf/@cf/cloudflare/clef-flash", "want": "clef-flash" },
+    { "in": "@cf/cloudflare/clef", "want": "clef" },
+    { "in": "@cf/zai-org/glm-5.3-flash", "want": "pix-fast" },
+    { "in": "clef-flash", "want": "clef-flash" },
+    { "in": "pix-smart", "want": "pix-smart" },
+    { "in": "pix", "want": "pix-smart" },
+    { "in": "claude-sonnet-4", "want": "claude-sonnet-4" }
+  ],
+  "provider": [
+    { "in": "cloudflare-workers-ai", "want": "vulnetix" },
+    { "in": "workers-ai", "want": "vulnetix" },
+    { "in": "cf", "want": "vulnetix" },
+    { "in": "cloudflare-ai-gateway", "want": "cloudflare-ai-gateway" },
+    { "in": "builtin", "want": "builtin" }
+  ]
+}

@@ -1,0 +1,538 @@
+// =============================================================================
+// Vulnesis Design System: Brand Tokens
+// Source of truth for the visual language across the website.
+//
+// Colours follow the keleustes palette (Vulnesis/keleustes
+// crates/kls-ui/src/theme.rs): near-black blue ink, canary gold accent, cyan,
+// violet, green, amber and red. Token names are kept from the original design
+// bundle so existing consumers keep working: the "mint" tokens now carry gold,
+// "cream"/"sand" carry the cool light canvas/panel greys. Coexists with the
+// Vuetify theme. These tokens add a parallel surface vocabulary; they do not override
+// Vuetify's own CSS variables.
+//
+// In this PR these tokens are consumed by `src/components/vdb-console/output/`
+// only. Subsequent work can migrate the rest of the site onto them.
+// =============================================================================
+
+:root {
+    // ── Brand core palette ────────────────────────────────────────────────────
+    --vx-ink:           rgb(5, 8, 13);     // Primary deep ink
+    --vx-ink-2:         rgb(11, 17, 26);     // Slightly lighter ink (dark sections)
+    --vx-ink-3:         rgb(8, 12, 19);
+    --vx-mint:          rgb(255, 196, 0); // Brand mint accent
+    --vx-mint-strong:   rgb(138, 83, 0);   // Mint pressed / on-light variant
+    --vx-mint-light:    rgb(43, 227, 155);  // Success / highlight (keleustes green)
+    --vx-cyan:          rgb(17, 217, 242);  // keleustes cyan (links on dark)
+    --vx-cyan-strong:   rgb(7, 109, 124);   // keleustes cyan on light
+    --vx-violet:        rgb(157, 124, 255); // keleustes violet
+    --vx-blue:          rgb(33, 136, 255);  // keleustes blue
+    --vx-cream:         rgb(244, 246, 249); // Light canvas
+    --vx-sand:          rgb(255, 224, 138); // Pale gold: warm highlight, secondary fills (ink text)
+    --vx-sand-amber:    rgb(255, 138, 0);  // Strong warm accent (high)
+    --vx-bone:          rgb(230, 235, 242); // Off-white text on dark
+    --vx-white:         rgb(255, 255, 255);
+    --vx-black:         rgb(0, 0, 0);
+    --vx-coral:         rgb(255, 107, 115);   // Critical only
+    --vx-gray-500:      rgb(120, 124, 127); // Borders, hairlines
+    --vx-gray-300:      rgb(217, 217, 217);
+    --vx-gray-700:      rgb(60, 60, 60);
+
+    // Tinted brand alphas (used in glass cards, washes, hovers)
+    --vx-mint-80:       rgba(255, 196, 0, 0.8);
+    --vx-mint-40:       rgba(255, 196, 0, 0.4);
+    --vx-mint-30:       rgba(255, 196, 0, 0.3);
+    --vx-mint-20:       rgba(255, 196, 0, 0.2);
+    --vx-mint-12:       rgba(255, 196, 0, 0.12);
+    --vx-mint-08:       rgba(255, 196, 0, 0.08);
+    --vx-coral-30:      rgba(255, 107, 115, 0.3);
+    --vx-coral-15:      rgba(255, 107, 115, 0.15);
+    --vx-sand-30:       rgba(255, 224, 138, 0.3);
+    --vx-sand-amber-15: rgba(255, 138, 0, 0.15);
+    --vx-white-80:      rgba(255, 255, 255, 0.8);
+    --vx-white-30:      rgba(255, 255, 255, 0.3);
+    --vx-white-20:      rgba(255, 255, 255, 0.2);
+    --vx-ink-80:        rgba(5, 8, 13, 0.8);
+    --vx-ink-30:        rgba(5, 8, 13, 0.3);
+    --vx-ink-20:        rgba(5, 8, 13, 0.2);
+    --vx-ink-08:        rgba(5, 8, 13, 0.08);
+    --vx-ink-05:        rgba(5, 8, 13, 0.05);
+    --vx-bone-75:       rgba(230, 235, 242, 0.75);
+    --vx-gray-500-30:   rgba(120, 124, 127, 0.3);
+
+    // ── Semantic foreground / background ──────────────────────────────────────
+    --vx-bg:            var(--vx-white);
+    --vx-bg-cream:      var(--vx-cream);
+    --vx-bg-sand:       var(--vx-sand);
+    --vx-bg-dark:       var(--vx-ink);
+    --vx-bg-dark-2:     var(--vx-ink-2);
+
+    --vx-fg:            var(--vx-ink);
+    --vx-fg-muted:      rgba(5, 8, 13, 0.7);
+    --vx-fg-on-dark:    var(--vx-bone);
+    --vx-fg-on-dark-soft: rgba(230, 235, 242, 0.75);
+    --vx-fg-inverse:    var(--vx-white);
+
+    // ── State tokens ──────────────────────────────────────────────────────────
+    --vx-accent:        var(--vx-mint);
+    --vx-accent-hover:  var(--vx-mint-strong);
+    --vx-warn:          var(--vx-sand-amber);
+    --vx-danger:        var(--vx-coral);
+    --vx-success:       var(--vx-mint-light);
+
+    // ── Borders / hairlines ───────────────────────────────────────────────────
+    --vx-border:        rgba(120, 124, 127, 0.3);
+    --vx-border-strong: rgb(5, 8, 13);
+    --vx-hairline-on-dark: rgba(255, 255, 255, 0.12);
+
+    // ── Native control theming (scrollbars / checkboxes) ──────────────────────
+    // Subtle by default, brand mint on hover. Dark-theme thumbs overridden below.
+    --vx-scrollbar-thumb:       rgba(120, 124, 127, 0.35);
+    --vx-scrollbar-thumb-hover: var(--vx-mint-strong);
+    --vx-control-accent:        var(--vx-mint-strong);
+
+    // ── Signature gradients (lifted from design system) ───────────────────────
+    --grad-mint-wash: linear-gradient(
+        rgba(255, 196, 0, 0)      0%,
+        rgba(255, 196, 0, 0.0466) 54%,
+        rgba(255, 196, 0, 0.1)   100%
+    );
+    --grad-glass-dark: linear-gradient(
+        rgba(5, 8, 13, 0.8) 0%,
+        rgba(11, 17, 26, 0.8) 100%
+    );
+    --grad-card-dark: linear-gradient(
+        rgb(5, 8, 13) 0%,
+        rgb(11, 17, 26) 100%
+    );
+    --grad-mint-card: linear-gradient(
+        rgba(255, 196, 0, 0.24) 0%,
+        rgba(255, 196, 0, 0.12) 100%
+    );
+    --grad-warm-fade: linear-gradient(
+        rgb(234, 238, 244) 0%,
+        rgb(244, 246, 249) 100%
+    );
+    --grad-brand-arc: linear-gradient(
+        rgb(255, 138, 0) 0%,
+        rgb(255, 176, 0) 60%,
+        rgb(255, 196, 0) 80%,
+        rgb(255, 213, 77) 100%
+    );
+    --grad-photo-mint:
+        radial-gradient(ellipse at 20% 0%, rgba(255, 196, 0, 0.30), transparent 55%),
+        radial-gradient(ellipse at 80% 30%, rgba(255, 196, 0, 0.18), transparent 60%);
+
+    // ── Shadows / elevation ───────────────────────────────────────────────────
+    --shadow-glass:     0 0 20px 2px rgba(5, 8, 13, 0.3);
+    --shadow-card-dark: 0 16px 20px 0 rgba(5, 8, 13, 0.4);
+    --shadow-rest:      0 1px 2px rgba(5, 8, 13, 0.08);
+    --shadow-pop:       0 8px 24px rgba(5, 8, 13, 0.18);
+
+    // ── Radii ─────────────────────────────────────────────────────────────────
+    --radius-xs:   6px;
+    --radius-sm:   8px;
+    --radius-md:   18px;
+    --radius-lg:   30px;   // Signature card radius
+    --radius-pill: 999px;
+
+    // ── Spacing (8pt base) ────────────────────────────────────────────────────
+    --space-1:   4px;
+    --space-2:   8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-5:  24px;
+    --space-6:  32px;
+    --space-7:  48px;
+    --space-8:  64px;
+    --space-9:  96px;
+    --space-10: 128px;
+
+    // ── Type families ─────────────────────────────────────────────────────────
+    --font-sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "JetBrains Mono", "SFMono-Regular", monospace;
+
+    // ── Type scale ────────────────────────────────────────────────────────────
+    --fs-eyebrow: 12px;
+    --fs-mono-sm: 12px;
+    --fs-mono:    13px;
+    --fs-body-sm: 14px;
+    --fs-body:    16px;
+    --fs-lead:    18px;
+    --fs-h4:      22px;
+    --fs-h3:      28px;
+    --fs-h2:      36px;
+    --fs-h1:      44px;
+    --fs-display: 56px;
+
+    // ── Misc ──────────────────────────────────────────────────────────────────
+    --blur-glass:        20px;
+    --blur-glass-strong: 100px;
+
+    // Motion
+    --ease-brand:  cubic-bezier(0.2, 0.8, 0.2, 1);
+    --motion-fast: 150ms;
+    --motion-base: 250ms;
+    --motion-slow: 400ms;
+}
+
+// =============================================================================
+// Brand utility classes: opt-in, scoped by `.vx-` prefix to avoid collisions.
+// =============================================================================
+
+.vx-eyebrow {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: var(--fs-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--vx-mint-strong);
+    margin: 0;
+
+    &--mint        { color: var(--vx-mint); }
+    &--mint-strong { color: var(--vx-mint-strong); }
+    &--sand        { color: var(--vx-sand-amber); }
+    &--ink         { color: var(--vx-ink); }
+    &--bone        { color: var(--vx-bone); }
+    &--coral       { color: var(--vx-coral); }
+}
+
+.vx-mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "ss01", "cv01";
+}
+
+// A chip carrying VERBATIM data rather than a label.
+//
+// The template theme uppercases every `.v-chip`
+// (`@core/scss/template/libs/vuetify/_overrides.scss`), which is right for a
+// status word and wrong for anything the reader has to read literally: a URL, a
+// purl, a version, a branch, a licence identifier. `HTTPS://WWW.VULNES.IS`
+// is not the URL. Opt out per chip rather than globally, because the uppercase
+// label chip is a deliberate part of the look.
+.vx-chip-literal.v-chip {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+// The same chip, set in the mono face: for URLs, purls and identifiers.
+.vx-chip-literal--mono.v-chip {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-sm);
+}
+
+// Card surfaces: use directly on a wrapper element.
+.vx-card-glass {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background: var(--grad-glass-dark);
+    border: 1px solid var(--vx-gray-500-30);
+    backdrop-filter: blur(var(--blur-glass-strong));
+    -webkit-backdrop-filter: blur(var(--blur-glass-strong));
+    box-shadow: var(--shadow-glass);
+    color: var(--vx-bone);
+    overflow: hidden;
+}
+
+.vx-card-cream {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background: var(--vx-cream);
+    border: 1px solid var(--vx-gray-500-30);
+    color: var(--vx-ink);
+    transition: border-color var(--motion-fast) var(--ease-brand),
+                box-shadow var(--motion-fast) var(--ease-brand);
+    overflow: hidden;
+
+    &:hover {
+        border-color: var(--vx-mint-30);
+        box-shadow: var(--shadow-pop);
+    }
+}
+
+.vx-card-ink {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background: var(--grad-card-dark);
+    border: 1px solid var(--vx-hairline-on-dark);
+    color: var(--vx-bone);
+    box-shadow: var(--shadow-card-dark);
+    overflow: hidden;
+}
+
+.vx-card-plain {
+    position: relative;
+    border-radius: var(--radius-md);
+    background: rgb(var(--v-theme-surface, 255 255 255));
+    border: 1px solid var(--vx-gray-500-30);
+    color: rgb(var(--v-theme-on-surface, 0 22 20));
+    transition: border-color var(--motion-fast) var(--ease-brand);
+
+    &:hover { border-color: var(--vx-mint-30); }
+}
+
+.vx-divider {
+    height: 1px;
+    background: var(--vx-gray-500-30);
+    border: 0;
+    margin: 0;
+}
+
+.vx-divider--mint {
+    background: linear-gradient(90deg, transparent 0%, var(--vx-mint-30) 50%, transparent 100%);
+}
+
+// Severity pills: used in primitives and ad-hoc.
+.vx-pill-severity {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+
+    &--critical {
+        background: var(--vx-coral);
+        color: var(--vx-white);
+    }
+    &--high {
+        background: var(--vx-sand-amber);
+        color: var(--vx-ink);
+    }
+    &--medium {
+        background: var(--vx-mint);
+        color: var(--vx-ink);
+    }
+    &--low {
+        background: var(--vx-mint-light);
+        color: var(--vx-ink);
+    }
+    &--none,
+    &--unknown {
+        background: var(--vx-gray-500-30);
+        color: var(--vx-fg-muted);
+    }
+}
+
+// Outline pill (sand 3px): design's reserved emphasis stroke.
+.vx-pill-outline-sand {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    border: 3px solid var(--vx-sand-amber);
+    background: transparent;
+    color: var(--vx-ink);
+    font-family: var(--font-sans);
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+    line-height: 1;
+}
+
+// Prose: markdown body styling on cream/light surfaces.
+.vx-prose {
+    font-family: var(--font-sans);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    color: var(--vx-ink);
+    text-wrap: pretty;
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        margin: var(--space-5) 0 var(--space-3);
+        line-height: 1.2;
+    }
+    h1 { font-size: var(--fs-h2); }
+    h2 { font-size: var(--fs-h3); }
+    h3 { font-size: var(--fs-h4); }
+    h4 { font-size: var(--fs-body); }
+
+    p { margin: 0 0 var(--space-3); }
+
+    a {
+        color: var(--vx-mint-strong);
+        text-decoration: none;
+        border-bottom: 1px solid var(--vx-mint-30);
+        transition: border-color var(--motion-fast) var(--ease-brand);
+
+        &:hover { border-color: var(--vx-mint-strong); }
+    }
+
+    code {
+        font-family: var(--font-mono);
+        font-size: 0.92em;
+        padding: 2px 6px;
+        border-radius: var(--radius-xs);
+        background: var(--vx-ink-05);
+    }
+
+    pre {
+        font-family: var(--font-mono);
+        font-size: var(--fs-mono);
+        padding: var(--space-3);
+        background: var(--vx-ink-05);
+        border-radius: var(--radius-sm);
+        overflow-x: auto;
+    }
+
+    ul, ol { margin: 0 0 var(--space-3) var(--space-5); }
+    li { margin-bottom: var(--space-1); }
+
+    blockquote {
+        margin: var(--space-4) 0;
+        padding: var(--space-3) var(--space-4);
+        border-left: 3px solid var(--vx-mint);
+        background: var(--vx-mint-08);
+        color: var(--vx-fg-muted);
+    }
+}
+
+// Dark prose: inverted surfaces.
+.vx-prose--on-dark {
+    color: var(--vx-bone);
+
+    h1, h2, h3, h4 { color: var(--vx-white); }
+    a { color: var(--vx-mint); border-bottom-color: var(--vx-mint-30); }
+    code { background: var(--vx-white-20); }
+    pre { background: var(--vx-white-20); }
+    blockquote { background: var(--vx-mint-08); border-left-color: var(--vx-mint); color: var(--vx-bone-75); }
+}
+
+// Photographic mint backdrop: applied as `::before`-style positioned layer.
+.vx-photo-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--grad-photo-mint);
+    pointer-events: none;
+    z-index: 0;
+}
+
+// Theme-aware background helpers: used inside output components to swap
+// surface tone with the active Vuetify theme without touching its variables.
+.v-theme--dark {
+    // Gold as text (#8A5300) is for light grounds; on dark the eyebrow is canary gold.
+    .vx-eyebrow:not(.vx-eyebrow--sand):not(.vx-eyebrow--ink):not(.vx-eyebrow--bone):not(.vx-eyebrow--coral) { color: var(--vx-mint); }
+
+    // Lighter, low-alpha thumb so it reads on dark surfaces.
+    --vx-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+    --vx-control-accent:  var(--vx-mint);
+
+    .vx-card-cream {
+        background: var(--grad-card-dark);
+        color: var(--vx-bone);
+        border-color: var(--vx-hairline-on-dark);
+    }
+
+    .vx-pill-severity--medium {
+        color: var(--vx-ink);
+    }
+
+    .vx-prose {
+        color: var(--vx-bone);
+        h1, h2, h3, h4 { color: var(--vx-white); }
+        a { color: var(--vx-mint); }
+        code, pre { background: var(--vx-white-20); }
+        blockquote { color: var(--vx-bone-75); border-left-color: var(--vx-mint); }
+    }
+}
+
+// =============================================================================
+// Global native-control theming: applied app-wide (NOT .vx- scoped).
+// Subtle scrollbars that gain brand mint on hover; brand-accent checkboxes.
+//
+// Per-element rules that hide a scrollbar (`scrollbar-width: none` /
+// `::-webkit-scrollbar { display: none }`) still win by specificity, so
+// intentionally-hidden scrollbars stay hidden.
+// =============================================================================
+
+// Firefox / standards: thin track, thumb faint until the region is hovered.
+* {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+*:hover,
+*:focus-within {
+    scrollbar-color: var(--vx-scrollbar-thumb) transparent;
+}
+
+// WebKit / Blink.
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill);
+    background-clip: padding-box;
+    transition: background-color var(--motion-fast) var(--ease-brand);
+}
+
+// Reveal the thumb when the scrollable region (or the bar itself) is hovered.
+:hover::-webkit-scrollbar-thumb,
+:focus-within::-webkit-scrollbar-thumb {
+    background-color: var(--vx-scrollbar-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--vx-scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+// Native checkboxes / radios: mint accent. Vuetify controls render their own
+// SVG and ignore accent-color, so this only touches raw native inputs.
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--vx-control-accent);
+}
+
+// A raw native checkbox the reset has stripped of its border draws as a dark square. This class draws it
+// instead: an outlined box, filled with the accent and a tick when checked. Vuetify controls do not need it.
+input[type="checkbox"].vx-native-check {
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+    margin: 0;
+    border: 2px solid var(--vx-line-strong);
+    border-radius: 5px;
+    background: var(--vx-raised);
+    appearance: none;
+    cursor: pointer;
+
+    &:checked {
+        border-color: var(--vx-accent-fill);
+        background: var(--vx-accent-fill);
+    }
+
+    &:checked::after {
+        content: '';
+        inline-size: 5px;
+        block-size: 10px;
+        border: solid var(--vx-on-accent);
+        border-width: 0 2px 2px 0;
+        transform: translateY(-1px) rotate(45deg);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--vx-mint-strong);
+        outline-offset: 2px;
+    }
+}

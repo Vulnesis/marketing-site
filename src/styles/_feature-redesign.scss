@@ -1,0 +1,474 @@
+// Shared vocabulary for the redesigned feature pages (/features/ai,
+// /integrations, /features/sca) and the section components they compose.
+//
+// The values are the marketing design system's (_marketing.scss, which mirrors
+// the homepage): the 1360px column, serif 400 headings, mono eyebrows and brand
+// tokens. The fr- class names stay because these pages and their tests use them.
+//
+// Consumed inside a scoped style block:
+//   @use "@styles/feature-redesign" as fr;
+//   .my-root { @include fr.type; @include fr.layout; }
+// so the generated rules stay scoped to the component that includes them.
+// The mixins are granular so a small section pulls in only what it draws.
+
+@use "marketing" as mk;
+
+$serif: mk.$display;
+$sans: mk.$sans;
+$mono: mk.$mono;
+
+$bp-md: mk.$bp-md;
+$bp-sm: mk.$bp-sm;
+
+/// The ink token at an opacity, for hairlines, washes and muted text.
+@function ink($pct) {
+    @return color-mix(in srgb, var(--vx-ink) $pct, transparent);
+}
+
+/// The mint token at an opacity, for borders and washes on dark surfaces.
+@function mint($pct) {
+    @return color-mix(in srgb, var(--vx-mint) $pct, transparent);
+}
+
+/// The bone token at an opacity, for muted text on dark surfaces.
+@function bone($pct) {
+    @return color-mix(in srgb, var(--vx-bone) $pct, transparent);
+}
+
+/// Mint deepened toward ink, for small text on a pale mint wash (AA contrast).
+$mint-deep: color-mix(in srgb, var(--vx-mint-strong) 70%, var(--vx-ink));
+
+/// Eyebrows, links and numbers on cream (4.8:1).
+$mint-on-light: mk.$mint-on-light;
+
+/// Page root: canvas, base type and link colours.
+@mixin root {
+    font-family: $sans;
+    color: var(--vx-ink);
+    background: var(--vx-cream);
+    overflow-x: hidden;
+}
+
+/// Wrap, eyebrows, headings and muted text.
+@mixin type {
+    a {
+        color: $mint-on-light;
+
+        &:hover { color: var(--vx-ink); }
+    }
+
+    .fr-wrap {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 0 40px;
+
+        @media (max-width: $bp-sm) { padding: 0 16px; }
+    }
+
+    .fr-ey {
+        font-family: $mono;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0;
+
+        &--mint { color: var(--vx-mint); }
+        &--teal { color: $mint-on-light; }
+        &--sand { color: var(--vx-sand); }
+    }
+
+    .fr-h1 {
+        font-family: $serif;
+        font-weight: 400;
+        font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+        line-height: 1.12;
+        margin: 16px 0 0;
+        color: var(--vx-white);
+
+        em {
+            font-style: normal;
+            color: var(--vx-mint);
+        }
+    }
+
+    .fr-h2 {
+        font-family: $serif;
+        font-weight: 400;
+        font-size: 52px;
+        line-height: 1.04;
+        margin: 14px 0 0;
+        color: var(--vx-ink);
+
+        &--light { color: var(--vx-cream); }
+        &--md { font-size: 42px; }
+        &--sm { font-size: 42px; }
+
+        @media (max-width: $bp-md) { font-size: 42px; }
+
+        @media (max-width: $bp-sm) {
+            font-size: 34px;
+
+            &--md, &--sm { font-size: 34px; }
+        }
+    }
+
+    .fr-h3 {
+        font-family: $serif;
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 1.1;
+        margin: 0;
+
+        @media (max-width: $bp-sm) { font-size: 28px; }
+        color: var(--vx-ink);
+
+        &--light { color: var(--vx-cream); }
+    }
+
+    .fr-mut { color: var(--vx-fg-muted); }
+    .fr-mutd { color: var(--vx-fg-on-dark-soft); }
+
+    .fr-lede {
+        font-size: 18px;
+        line-height: 1.65;
+        margin: 20px 0 0;
+        max-width: 64ch;
+    }
+
+    .fr-body {
+        font-size: 16px;
+        line-height: 1.65;
+        margin: 16px 0 0;
+    }
+
+    .fr-link {
+        display: inline-block;
+        margin-top: 16px;
+        font-weight: 600;
+
+        &--mint {
+            color: var(--vx-mint);
+
+            &:hover { color: var(--vx-cream); }
+        }
+    }
+
+    .fr-links {
+        display: flex;
+        gap: 18px;
+        margin-top: 22px;
+        flex-wrap: wrap;
+        font-weight: 600;
+
+        a {
+            color: var(--vx-mint);
+
+            &:hover { color: var(--vx-cream); }
+        }
+    }
+}
+
+/// Dark gradient hero band.
+@mixin hero {
+    // The homepage's hero: ink gradient under a still mint mesh (mk-hero drifts it).
+    .fr-hero {
+        background:
+            radial-gradient(ellipse 80% 60% at 20% 40%, mk.mint(12%) 0%, transparent 60%),
+            radial-gradient(ellipse 60% 50% at 80% 60%, mk.mint(8%) 0%, transparent 50%),
+            var(--grad-card-dark);
+        color: var(--vx-bone);
+        padding: 72px 0 88px;
+
+        @media (max-width: $bp-sm) { padding: 48px 0 64px; }
+    }
+
+    .fr-hero__actions {
+        display: flex;
+        gap: 16px 24px;
+        align-items: center;
+        margin-top: 30px;
+        flex-wrap: wrap;
+
+        a {
+            color: var(--vx-mint);
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover { color: var(--vx-cream); text-decoration: underline; }
+        }
+    }
+}
+
+/// Split rows and column grids.
+@mixin layout {
+    .fr-split {
+        display: flex;
+        gap: 56px;
+        align-items: center;
+
+        &--top { align-items: flex-start; }
+        &--stretch { align-items: stretch; gap: 20px; }
+
+        > * { min-width: 0; }
+
+        @media (max-width: $bp-md) {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 32px;
+
+            // A zero flex-basis would collapse a stacked column to no height.
+            > * { flex: 0 0 auto; }
+        }
+    }
+
+    .fr-g2, .fr-g3, .fr-g4, .fr-g5, .fr-g6 {
+        display: grid;
+        gap: 20px;
+    }
+
+    .fr-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fr-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .fr-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .fr-g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .fr-g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+
+    @media (max-width: $bp-md) {
+        .fr-g3, .fr-g4, .fr-g5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .fr-g6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: $bp-sm) {
+        .fr-g2, .fr-g3, .fr-g4, .fr-g5 { grid-template-columns: minmax(0, 1fr); }
+        .fr-g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+}
+
+/// Browser frame around a screenshot, light (default) or dark.
+@mixin frame {
+    .fr-frame {
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--vx-white);
+        border: 1px solid mk.$hair;
+        box-shadow: mk.$frame-shadow;
+        margin: 0;
+
+        &__bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 30px;
+            padding: 0 12px;
+            background: ink(5%);
+
+            i {
+                display: block;
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: ink(20%);
+            }
+        }
+
+        &__url {
+            margin-left: 8px;
+            font-family: $mono;
+            font-size: 11px;
+            color: var(--vx-fg-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        > img { display: block; width: 100%; height: auto; }
+
+        // A MarketingShot inside the frame draws only its image.
+        :deep(.ms__frame) {
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            transform: none;
+        }
+
+        &--dark {
+            background: var(--vx-ink-3);
+            border-color: mint(25%);
+            box-shadow: 0 26px 70px color-mix(in srgb, var(--vx-black) 45%, transparent);
+
+            .fr-frame__bar {
+                background: var(--vx-ink-2);
+
+                i { background: bone(25%); }
+            }
+
+            .fr-frame__url { color: var(--vx-fg-on-dark-soft); }
+        }
+    }
+}
+
+/// Cards, dark panels, cells, terminals, pills, chips and numbered points.
+@mixin parts {
+    .fr-card {
+        background: var(--vx-white);
+        border: 1px solid mk.$hair-soft;
+        border-radius: 14px;
+        padding: 22px;
+        color: var(--vx-ink);
+
+        &--ink {
+            background: var(--vx-ink);
+            color: var(--vx-bone);
+            border-color: var(--vx-ink);
+        }
+    }
+
+    a.fr-card {
+        display: block;
+        text-decoration: none;
+        color: var(--vx-ink);
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            box-shadow: var(--shadow-pop);
+            transform: translateY(-2px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+
+            &:hover { transform: none; }
+        }
+    }
+
+    .fr-dk {
+        background: var(--vx-ink-2);
+        color: var(--vx-bone);
+        border-radius: 16px;
+        padding: 40px;
+
+        &--ink { background: var(--vx-ink); }
+
+        @media (max-width: $bp-sm) { padding: 28px; }
+    }
+
+    .fr-cell {
+        background: var(--vx-ink-3);
+        border: 1px solid mint(18%);
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    .fr-term {
+        background: var(--vx-ink-3);
+        border: 1px solid mint(20%);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-family: $mono;
+        font-size: 13px;
+        color: var(--vx-mint);
+        overflow-wrap: anywhere;
+    }
+
+    .fr-pill {
+        display: inline-block;
+        font-family: $mono;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+
+        &--free { background: var(--vx-mint-12); color: $mint-deep; }
+        &--pro { background: var(--vx-sand-30); color: var(--vx-ink); }
+        &--ink { background: var(--vx-ink); color: var(--vx-mint); }
+        &--mint { background: var(--vx-mint); color: var(--vx-ink); }
+        &--sand { background: var(--vx-sand); color: var(--vx-ink); }
+        &--line { border: 1px solid mint(40%); color: var(--vx-mint); }
+    }
+
+    // On an ink card the pale washes lose their contrast; tint toward mint.
+    .fr-card--ink .fr-pill--free { background: var(--vx-mint-12); color: var(--vx-mint); }
+    .fr-card--ink .fr-pill--pro { background: var(--vx-sand); color: var(--vx-ink); }
+
+    .fr-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .fr-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        padding: 5px 11px;
+        border-radius: var(--radius-pill);
+        background: var(--vx-white);
+        border: 1px solid ink(12%);
+        color: var(--vx-ink);
+        text-decoration: none;
+
+        &--featured {
+            background: var(--vx-ink);
+            color: var(--vx-mint);
+            border-color: var(--vx-ink);
+        }
+
+        &--dark {
+            background: var(--vx-ink-2);
+            color: var(--vx-bone);
+            border-color: var(--vx-ink-2);
+        }
+    }
+
+    a.fr-chip:hover {
+        border-color: var(--vx-mint-strong);
+        color: var(--vx-ink);
+    }
+
+    a.fr-chip--dark:hover {
+        border-color: var(--vx-mint);
+        color: var(--vx-cream);
+    }
+
+    .fr-pt {
+        display: flex;
+        gap: 12px;
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0;
+
+        b {
+            color: var(--vx-mint);
+            font-weight: 500;
+            font-family: $mono;
+            font-size: 12px;
+            flex: 0 0 74px;
+            padding-top: 3px;
+        }
+    }
+
+    .fr-big {
+        font-family: $serif;
+        font-weight: 400;
+        font-size: 40px;
+        line-height: 1;
+    }
+
+    .fr-close {
+        margin-top: 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        border-top: 2px solid var(--vx-ink);
+        padding-top: 28px;
+
+        .fr-h3 {
+            font-size: 32px;
+            max-width: 640px;
+        }
+    }
+}

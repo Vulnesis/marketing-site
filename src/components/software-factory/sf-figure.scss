@@ -1,0 +1,160 @@
+// The look every Software Factory diagram shares: a dark panel on the page, pill buttons
+// that carry aria-pressed, a readout line, and the SVG text styles. Colours are --vx-* brand
+// tokens only; the panel is always dark so the diagrams read the same on the cream and
+// the ink bands of the page. Motion is declared per component and switched off under
+// prefers-reduced-motion there.
+
+$sans: var(--font-sans);
+$mono: var(--font-mono);
+
+@function mint($pct) {
+    @return color-mix(in srgb, var(--vx-mint) $pct, transparent);
+}
+
+@function bone($pct) {
+    @return color-mix(in srgb, var(--vx-bone) $pct, transparent);
+}
+
+@function amber($pct) {
+    @return color-mix(in srgb, var(--vx-sand-amber) $pct, transparent);
+}
+
+@function coral($pct) {
+    @return color-mix(in srgb, var(--vx-coral) $pct, transparent);
+}
+
+/// The dark panel a diagram sits on.
+@mixin panel {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid mint(20%);
+    border-radius: 20px;
+    background: var(--vx-ink-2);
+    color: var(--vx-bone);
+    font-family: $sans;
+
+    @media (max-width: 640px) { padding: 14px; }
+}
+
+/// Wide diagrams scroll sideways on a phone instead of shrinking their text.
+@mixin scroller($min: 760px) {
+    .sf-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+
+        > svg { display: block; min-width: $min; width: 100%; height: auto; }
+    }
+}
+
+/// A row of pill buttons. `aria-pressed="true"` is the selected one.
+@mixin pills {
+    .sf-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 16px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .sf-pill {
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid mint(40%);
+        border-radius: var(--radius-pill);
+        background: transparent;
+        color: var(--vx-bone);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+
+        &:hover { background: mint(12%); }
+
+        &[aria-pressed='true'] {
+            background: var(--vx-mint);
+            border-color: var(--vx-mint);
+            color: var(--vx-ink);
+            font-weight: 600;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--vx-mint);
+            outline-offset: 2px;
+        }
+
+        &--switch { border-color: amber(60%); }
+        &--switch[aria-pressed='true'] { background: var(--vx-sand-amber); border-color: var(--vx-sand-amber); }
+
+        @media (prefers-reduced-motion: reduce) { transition: none; }
+    }
+
+    .sf-group-label {
+        margin: 0 0 8px;
+        font-family: $mono;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--vx-fg-on-dark-soft);
+    }
+}
+
+/// The sentence under a diagram that says what the current selection means.
+@mixin readout {
+    .sf-readout {
+        margin: 18px 0 0;
+        padding: 16px 18px;
+        border: 1px solid mint(20%);
+        border-radius: 12px;
+        background: var(--vx-ink-3);
+        font-size: 15px;
+        line-height: 1.6;
+
+        h3 {
+            margin: 0 0 6px;
+            font-family: $sans;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--vx-cream);
+        }
+
+        p { margin: 0; color: var(--vx-fg-on-dark-soft); }
+    }
+
+    .sf-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            padding: 3px 10px;
+            border: 1px solid mint(30%);
+            border-radius: var(--radius-pill);
+            font-family: $mono;
+            font-size: 12px;
+            color: var(--vx-mint);
+        }
+    }
+
+    .sf-caption {
+        margin: 14px 0 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--vx-fg-on-dark-soft);
+    }
+}
+
+/// SVG text roles, so a diagram sets a class instead of a font.
+@mixin svg-text {
+    .t-mono { font-family: $mono; font-size: 12px; fill: var(--vx-fg-on-dark-soft); }
+    .t-label { font-family: $sans; font-size: 14px; fill: var(--vx-bone); }
+    .t-strong { font-family: $sans; font-size: 14px; font-weight: 600; fill: var(--vx-cream); }
+    .t-mint { fill: var(--vx-mint); }
+    .t-amber { fill: var(--vx-sand-amber); }
+    .t-coral { fill: var(--vx-coral); }
+    .t-small { font-size: 12px; }
+    .t-mid { text-anchor: middle; }
+}

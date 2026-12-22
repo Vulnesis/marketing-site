@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "fn": "board",
+      "args": {
+        "card": "K-1a2b3c"
+      },
+      "want": "/resolve/factory-board?card=K-1a2b3c"
+    },
+    {
+      "fn": "packageFirewall",
+      "args": {
+        "add": "allow",
+        "ecosystem": "npm",
+        "from": "/resolve/factory-board?card=K-1a2b3c",
+        "name": "@scope/fast-csv",
+        "version": "2.3.9"
+      },
+      "want": "/resolve/package-firewall?pkg=npm%3A%40scope%2Ffast-csv\u0026version=2.3.9\u0026add=allow\u0026from=%2Fresolve%2Ffactory-board%3Fcard%3DK-1a2b3c#curation"
+    },
+    {
+      "fn": "packageFirewall",
+      "args": {
+        "ecosystem": "pypi",
+        "name": "flask-login"
+      },
+      "want": "/resolve/package-firewall?pkg=pypi%3Aflask-login#curation"
+    },
+    {
+      "fn": "aiFirewall",
+      "args": {
+        "client": "cursor",
+        "decision": "allow",
+        "identity": "example-org/postgres-mcp",
+        "kind": "mcp_server"
+      },
+      "want": "/resolve/ai-firewall?identity=example-org%2Fpostgres-mcp\u0026client=cursor\u0026review=approve#mcp"
+    },
+    {
+      "fn": "aiFirewall",
+      "args": {
+        "decision": "deny",
+        "from": "/resolve/factory-board?card=K-9",
+        "identity": "execute_sql",
+        "kind": "tool"
+      },
+      "want": "/resolve/ai-firewall?identity=execute_sql\u0026review=deny\u0026from=%2Fresolve%2Ffactory-board%3Fcard%3DK-9#tools"
+    },
+    {
+      "fn": "aiFirewall",
+      "args": {
+        "identity": "unknown-cli",
+        "kind": "client"
+      },
+      "want": "/resolve/ai-firewall?identity=unknown-cli#clients"
+    },
+    {
+      "fn": "sandboxEgress",
+      "args": {
+        "decision": "deny",
+        "from": "/resolve/factory-board?card=K-1",
+        "host": "telemetry.example.net",
+        "sandbox": "3f2c"
+      },
+      "want": "/resolve/belai-hosts?tab=sandboxes\u0026sandbox=3f2c\u0026view=egress\u0026host=telemetry.example.net\u0026decision=deny\u0026from=%2Fresolve%2Ffactory-board%3Fcard%3DK-1"
+    },
+    {
+      "fn": "sandboxEgress",
+      "args": {
+        "host": "api.example.com",
+        "sandbox": "3f2c"
+      },
+      "want": "/resolve/belai-hosts?tab=sandboxes\u0026sandbox=3f2c\u0026view=egress\u0026host=api.example.com"
+    }
+  ],
+  "comment": "Links from review tickets to the page that decides them. vdb-site factory_links.go and website src/shared/firewall-links.ts must build these exactly. Regenerate with UPDATE_GOLDEN=1 go test ./internal/handler/ -run TestFactoryLinksGolden, then copy to website src/shared/__fixtures__/firewall-links.golden.json."
+}

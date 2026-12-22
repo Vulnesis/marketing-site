@@ -1,0 +1,34 @@
+// The tile a provider or model mark sits on (ProviderMark, ModelMark).
+//
+// The ground is white in BOTH themes on purpose: several vendor marks are black
+// (OpenAI, xAI, Ollama, GitHub Copilot) and the brand guidance for each asks for
+// the mark on a light ground. A hairline keeps the tile visible on white.
+// External brand requirement: do not swap the white for a theme token.
+
+@mixin tile {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+    background: #fff;
+
+    img {
+        display: block;
+    }
+}
+
+@mixin badge {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px solid rgba(var(--v-theme-on-surface), 0.2);
+    border-radius: 4px;
+    background: #fff;
+}

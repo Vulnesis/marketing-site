@@ -1,0 +1,40 @@
+// The Strix Call tools the website's Worker defines (website: src/worker/call/tools.ts),
+// one line per tool. The marketing tests check that copy names only tools listed
+// here. Refresh it when a Call tool is added or removed.
+spec: fn(`answer_agent_question`
+spec: fn(`attack_surface`
+spec: fn(`delivery_decisions`
+spec: fn(`delivery_people`
+spec: fn(`delivery_value`
+spec: fn(`factory_spend`
+spec: fn(`factory_stats`
+spec: fn(`find_repo`
+spec: fn(`forget`
+spec: fn(`friction`
+spec: fn(`hold_music`
+spec: fn(`host_workload`
+spec: fn(`lifecycle_coverage`
+spec: fn(`list_hosts`
+spec: fn(`list_runs`
+spec: fn(`list_sessions`
+spec: fn(`list_surface`
+spec: fn(`needs_attention`
+spec: fn(`oldest_checkpoints`
+spec: fn(`outcomes_trend`
+spec: fn(`propose_asks_off`
+spec: fn(`propose_session`
+spec: fn(`propose_stop`
+spec: fn(`queue_flow`
+spec: fn(`recall`
+spec: fn(`remember`
+spec: fn(`repo_activity`
+spec: fn(`run_facts`
+spec: fn(`send_followup`
+spec: fn(`session_facts`
+spec: fn(`sessions_aggregate`
+spec: fn(`start_session`
+spec: fn(`stop_session`
+spec: fn(`surface_changes`
+spec: fn(`surface_issues`
+spec: fn(`turn_asks_off`
+spec: fn(`turn_asks_on`

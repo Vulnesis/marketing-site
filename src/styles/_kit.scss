@@ -1,0 +1,118 @@
+// =============================================================================
+// Vulnesis Resolve: UI kit tokens (src/components/kit/, .repo/ui-kit.md)
+//
+// Light on :root and dark on .v-theme--dark, not on .app-shell: dialogs, menus
+// and sheets teleport into .v-overlay-container, which sits outside .v-application,
+// and Vuetify gives the overlay its own v-theme--dark class. Dark redefines all.
+//
+// Roles, not colours: a component asks for "the raised surface" or "the warn
+// wash", so the same markup reads in both themes.
+// =============================================================================
+
+:root,
+.v-theme--light {
+    --vx-raised: #FFFFFF;                 // cards, dialogs, inspectors
+    --vx-lane: #F4F6F8;                   // columns, queues, sunken panels
+    --vx-line: #D1D7DE;                   // hairlines between things
+    --vx-line-strong: #A3AFBF;            // control borders, focus-adjacent edges
+    --vx-text: #121F30;                   // body text on raised or lane
+    --vx-text-muted: #4D5764;             // secondary text (>= 4.5:1 on lane)
+    --vx-accent-fg: #8a5300;              // links, selected text, accent icons
+    --vx-accent-fill: #8a5300;            // primary buttons, selected segments
+    --vx-on-accent: #FFFFFF;              // text on accent fill
+    --vx-accent-wash: rgba(138, 83, 0, 0.08);
+    --vx-selected: #0B111A;               // strong selection (lens, scope)
+    --vx-on-selected: #F4F6F9;
+
+    --vx-ok-fg: #764700;
+    --vx-ok-wash: #E3F4EF;
+    --vx-busy-fg: #8a5300;
+    --vx-wait-fg: #8A4B00;
+    --vx-warn-fg: #8A4B00;
+    --vx-warn-line: #E8912B;
+    --vx-warn-wash: #FFF4E5;
+    --vx-danger-fg: #A8332C;
+    --vx-danger-line: #D14B43;
+    --vx-danger-wash: #FBE9E7;
+
+    // The kanban lists, matching the Belai TUI's hues.
+    --vx-list-review: #C9761A;
+    --vx-list-backlog: #6F8681;
+    --vx-list-progress: #08734C;
+    --vx-list-blocked: #C9443C;
+    --vx-list-done: #D39500;
+
+    // Severity buckets of a scan (the lens bar, its legend). The word is always beside the swatch.
+    --vx-sev-critical: #D14B43;
+    --vx-sev-high: #E8912B;
+    --vx-sev-medium: #CFA21F;
+    --vx-sev-low: #08734C;
+    --vx-sev-info: #6F8681;
+    --vx-sev-unrated: #8FA8A3;
+
+    // A required QA check failing (the review triage lens). The words are always beside the swatch.
+    --vx-qa-required: #7A6F99;
+
+    // External brand colours (GitHub Primer) - do not change
+    --vx-gh-canvas: #F6F8FA;
+    --vx-gh-fg: #1F2328;
+    --vx-gh-muted: #59636E;
+    --vx-gh-border: #D1D9E0;
+    --vx-gh-open: #1A7F37;
+    --vx-gh-open-wash: rgba(26, 127, 55, 0.1);
+    --vx-gh-merged: #8250DF;
+    --vx-gh-merged-wash: rgba(130, 80, 223, 0.1);
+    --vx-gh-neutral: #59636E;
+}
+
+.v-theme--dark {
+    --vx-raised: #0F1722;
+    --vx-lane: #0B121A;
+    --vx-line: #1E2733;
+    --vx-line-strong: #674B22;
+    --vx-text: #F4F7FB;
+    --vx-text-muted: #8FA39F;
+    --vx-accent-fg: #FFC400;
+    --vx-accent-fill: #FFC400;
+    --vx-on-accent: #0B111A;
+    --vx-accent-wash: rgba(255, 196, 0, 0.12);
+    --vx-selected: #F4F6F9;
+    --vx-on-selected: #0B111A;
+
+    --vx-ok-fg: #FFD857;
+    --vx-ok-wash: rgba(255, 216, 87, 0.12);
+    --vx-busy-fg: #FFC400;
+    --vx-wait-fg: #F5C98F;
+    --vx-warn-fg: #F5C98F;
+    --vx-warn-line: #E8912B;
+    --vx-warn-wash: rgba(232, 145, 43, 0.14);
+    --vx-danger-fg: #FFB3AE;
+    --vx-danger-line: #E2564E;
+    --vx-danger-wash: rgba(226, 86, 78, 0.16);
+
+    --vx-list-review: #E8912B;
+    --vx-list-backlog: #8FA8A3;
+    --vx-list-progress: #FEC200;
+    --vx-list-blocked: #E2564E;
+    --vx-list-done: #FFD857;
+
+    --vx-sev-critical: #E2564E;
+    --vx-sev-high: #E8912B;
+    --vx-sev-medium: #D9B53F;
+    --vx-sev-low: #FEC200;
+    --vx-sev-info: #8FA8A3;
+    --vx-sev-unrated: #5D7873;
+
+    --vx-qa-required: #A99BD6;
+
+    // External brand colours (GitHub Primer) - do not change
+    --vx-gh-canvas: #0D1117;
+    --vx-gh-fg: #F0F6FC;
+    --vx-gh-muted: #9198A1;
+    --vx-gh-border: #3D444D;
+    --vx-gh-open: #7EE787;
+    --vx-gh-open-wash: rgba(63, 185, 80, 0.14);
+    --vx-gh-merged: #C9B2FF;
+    --vx-gh-merged-wash: rgba(137, 87, 229, 0.2);
+    --vx-gh-neutral: #9198A1;
+}

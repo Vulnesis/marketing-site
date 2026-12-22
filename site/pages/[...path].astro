@@ -1,0 +1,12 @@
+---
+// Every page with a fixed address, prerendered: the HTML a visitor and a
+// crawler receive is the page itself, which the browser then makes interactive.
+import Base from '../layouts/Base.astro'
+import SiteApp from '../app/SiteApp.vue'
+import { staticPaths } from '../app/router'
+
+export const getStaticPaths = () => staticPaths().map(path => ({ params: { path: path === '/' ? undefined : path.slice(1) }, props: { path } }))
+
+const { path } = Astro.props
+---
+<Base path={path}><SiteApp client:load path={path} /></Base>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ============================================
+       CRITICAL: Character Encoding (must be first)
+       ============================================ -->
+  <meta charset="UTF-8">
+
+  <!-- ============================================
+       VIEWPORT & MOBILE OPTIMIZATION
+       ============================================ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- ============================================
+       PRIMARY SEO META TAGS
+       ============================================ -->
+  <title>Vulnesis - Advanced Vulnerability Management & DevSecOps Platform</title>
+  <meta name="title" content="Vulnesis - Advanced Vulnerability Management & DevSecOps Platform">
+  <meta name="description" content="Vulnesis finds, prioritises and fixes vulnerabilities. Software Factory agents on a Keleustes Sandbox open verified pull requests, and people approve each one.">
+  <meta name="keywords" content="vulnerability management, Software Factory, AI agents for pull requests, DevSecOps, security automation, threat intelligence, CVE tracking, SBOM, software composition analysis, SCA, SAST, application security, AppSec, security triage">
+  <meta name="author" content="Vulnesis">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow">
+
+  <!-- ============================================
+       CANONICAL & LANGUAGE
+       ============================================ -->
+  <link rel="canonical" href="https://www.vulnes.is">
+  <link rel="publisher" href="https://www.vulnes.is">
+  <meta name="language" content="English">
+  <meta name="geo.region" content="AU">
+  <meta name="geo.placename" content="Sydney">
+
+  <!-- ============================================
+       SECURITY & PRIVACY
+       ============================================ -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- ============================================
+       THEME COLORS (Light & Dark Mode Support)
+       ============================================ -->
+  <meta name="theme-color" content="#0B111A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- ============================================
+       FAVICONS & APP ICONS
+       ============================================ -->
+  <!-- Standard favicons -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+  <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+  <link rel="icon" type="image/png" href="/android-chrome-512x512.png" sizes="512x512">
+
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Microsoft Tiles -->
+  <meta name="msapplication-TileColor" content="#0B111A">
+  <meta name="msapplication-TileImage" content="/mstile-150x150.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="application-name" content="Vulnesis">
+
+  <!-- ============================================
+       APPLE iOS / iPadOS SPECIFIC
+       ============================================ -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vulnesis">
+
+  <!-- ============================================
+       OPEN GRAPH (Facebook, LinkedIn, Discord, Slack, iMessage)
+       https://ogp.me/
+       ============================================ -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.vulnes.is">
+  <meta property="og:title" content="Vulnesis - Advanced Vulnerability Management & DevSecOps Platform">
+  <meta property="og:description" content="Vulnesis finds, prioritises and fixes vulnerabilities. Software Factory agents on a Keleustes Sandbox open verified pull requests, and people approve each one.">
+  <meta property="og:site_name" content="Vulnesis">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://www.vulnes.is/images/og.png">
+  <meta property="og:image:secure_url" content="https://www.vulnes.is/images/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vulnesis logo and wordmark on teal background - Advanced Vulnerability Management & DevSecOps Platform">
+
+  <!-- ============================================
+       TWITTER / X CARDS
+       https://developer.x.com/en/docs/twitter-for-websites/cards
+       ============================================ -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vulnetix">
+  <meta name="twitter:creator" content="@vulnetix">
+  <meta name="twitter:title" content="Vulnesis - Advanced Vulnerability Management & DevSecOps Platform">
+  <meta name="twitter:description" content="Vulnesis finds, prioritises and fixes vulnerabilities. Software Factory agents on a Keleustes Sandbox open verified pull requests, and people approve each one.">
+  <meta name="twitter:image" content="https://www.vulnes.is/images/twitter-card.png">
+  <meta name="twitter:image:alt" content="Vulnesis logo and wordmark on teal background - Advanced Vulnerability Management & DevSecOps Platform">
+
+  <!-- ============================================
+       RICH PREVIEW FALLBACKS (Legacy Platforms)
+       ============================================ -->
+  <link rel="image_src" href="https://www.vulnes.is/images/og.png">
+
+  <!-- ============================================
+       PINTEREST RICH PINS
+       ============================================ -->
+  <meta name="pinterest" content="nopin" description="Please visit vulnes.is for more information">
+  <meta name="pinterest-rich-pin" content="true">
+
+  <!-- ============================================
+       Slack
+       ============================================ -->
+  <meta name="slack-app-id" content="A0A4T41PKJR">
+
+  <!-- ============================================
+       STRUCTURED DATA (Schema.org JSON-LD)
+       ============================================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.vulnes.is/#organization",
+        "name": "Vulnesis",
+        "url": "https://www.vulnes.is",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.vulnes.is/images/vulnesis-logo.png",
+          "width": 275,
+          "height": 275
+        },
+        "image": "https://www.vulnes.is/images/og.png",
+        "description": "Vulnesis finds, prioritises and fixes vulnerabilities, and runs Software Factory agents that open verified pull requests for people to approve.",
+        "sameAs": [
+          "https://twitter.com/vulnetix",
+          "https://github.com/vulnetix",
+          "https://linkedin.com/company/vulnetix"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "url": "https://www.vulnes.is/support"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.vulnes.is/#website",
+        "url": "https://www.vulnes.is",
+        "name": "Vulnesis",
+        "description": "Advanced Vulnerability Management & DevSecOps Platform",
+        "publisher": {
+          "@id": "https://www.vulnes.is/#organization"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.vulnes.is/search?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.vulnes.is/#software",
+        "name": "Vulnesis",
+        "applicationCategory": "SecurityApplication",
+        "applicationSubCategory": "Vulnerability Management",
+        "operatingSystem": "Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free tier available"
+        },
+        "featureList": [
+          "Vulnerability Management",
+          "SBOM Analysis",
+          "Software Composition Analysis (SCA)",
+          "CVE Tracking",
+          "Threat Intelligence",
+          "Automated Triage",
+          "DevSecOps Integration",
+          "Security Posture Management"
+        ],
+        "screenshot": "https://www.vulnes.is/images/og.png",
+        "softwareHelp": {
+          "@type": "CreativeWork",
+          "url": "https://www.vulnes.is/docs"
+        },
+        "creator": {
+          "@id": "https://www.vulnes.is/#organization"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://www.vulnes.is/#product",
+        "name": "Vulnesis Resolve with Software Factory",
+        "description": "Vulnesis finds, prioritises and fixes vulnerabilities. Software Factory agents on a Keleustes Sandbox open verified pull requests, and people approve each one.",
+        "url": "https://www.vulnes.is",
+        "category": "Application security software",
+        "image": "https://www.vulnes.is/images/og.png",
+        "brand": {
+          "@type": "Brand",
+          "name": "Vulnesis"
+        },
+        "manufacturer": {
+          "@id": "https://www.vulnes.is/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- ============================================
+       RESOURCE HINTS (Performance Optimization)
+       ============================================ -->
+  <!-- DNS Prefetch for third-party domains -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.google-analytics.com">
+
+  <!-- ============================================
+       WEB FONTS (.repo/asset-delivery.md)
+       The @font-face rules are in src/styles/_fonts.scss: pinned Fontsource
+       files on jsDelivr. The Geist latin file every page draws first is
+       preloaded here. No integrity on the preload: the @font-face fetch cannot
+       carry one, so a preload with it would not be reused.
+       ============================================ -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- ============================================
+       LOADER STYLES (inline: the first paint needs them, and a separate
+       unversioned file was a render-blocking round trip on every visit)
+       ============================================ -->
+  <style>
+    body { margin: 0; }
+    html { overflow-x: hidden; overflow-y: scroll; }
+    #loading-bg { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--initial-loader-bg, #fff); block-size: 100%; gap: 1rem 0; inline-size: 100%; }
+    .loading { position: relative; box-sizing: border-box; border: 3px solid transparent; border-radius: 50%; block-size: 50px; inline-size: 50px; }
+    .loading .effect-1, .loading .effect-2, .loading .effect-3 { position: absolute; box-sizing: border-box; border: 3px solid transparent; border-radius: 50%; block-size: 100%; border-inline-start: 3px solid var(--initial-loader-color, #eee); inline-size: 100%; }
+    .loading .effect-1 { animation: rotate 1s ease infinite; }
+    .loading .effect-2 { animation: rotate-opacity 1s ease infinite 0.1s; }
+    .loading .effect-3 { animation: rotate-opacity 1s ease infinite 0.2s; }
+    .loading .effects { transition: all 0.3s ease; }
+    @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(1turn); } }
+    @keyframes rotate-opacity { 0% { opacity: 0.1; transform: rotate(0deg); } 100% { opacity: 1; transform: rotate(1turn); } }
+  </style>
+
+  <!-- ============================================
+       INLINE CRITICAL SCRIPTS (Theme Detection)
+       ============================================ -->
+  <script>
+    // Phase 2 2025 Brand Colors - Theme Detection
+    (function() {
+      const storedTheme = localStorage.getItem('/member/theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = storedTheme || (prefersDark ? 'dark' : 'light');
+
+      const colors = {
+        light: {
+          bg: '#F4F6F9',
+          loader: '#0B111A',
+          primary: '#FFC400',
+          logo: '/images/vulnesis-logo.svg'
+        },
+        dark: {
+          bg: '#0B111A',
+          loader: '#F4F6F9',
+          primary: '#FFC400',
+          logo: '/images/vulnesis-logo-white.svg'
+        }
+      };
+
+      const c = colors[theme] || colors.light;
+      document.documentElement.style.setProperty('--initial-page-bg', c.bg);
+      document.documentElement.style.setProperty('--initial-loader-bg', c.loader);
+      document.documentElement.style.setProperty('--initial-loader-color', c.primary);
+      document.documentElement.style.setProperty('--initial-logo-src', c.logo);
+      document.documentElement.setAttribute('data-theme', theme);
+
+      // The loader's <img> is not parsed yet: the script after it swaps the logo.
+      window.__vxInitialLogo = c.logo;
+    })();
+  </script>
+</head>
+
+<body style="background-color: var(--initial-page-bg);">
+  <!-- ============================================
+       APPLICATION ROOT
+       ============================================ -->
+  <div id="app">
+    <div id="loading-bg">
+      <div class="loading-logo">
+        <img
+          id="loading-logo-img"
+          src="/images/vulnesis-logo.svg"
+          alt="Vulnesis Logo"
+          width="125"
+          height="125"
+          fetchpriority="high"
+        >
+        <script>
+          // Theme-aware logo, now that the element exists (the theme script in <head> chose it).
+          (function () {
+            var img = document.getElementById('loading-logo-img');
+            if (img && window.__vxInitialLogo && img.getAttribute('src') !== window.__vxInitialLogo) img.src = window.__vxInitialLogo;
+          })();
+        </script>
+      </div>
+      <div class="loading">
+        <div class="effect-1 effects"></div>
+        <div class="effect-2 effects"></div>
+        <div class="effect-3 effects"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MAIN APPLICATION SCRIPT
+       ============================================ -->
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- ============================================
+       ANALYTICS (Google Analytics 4)
+       ============================================ -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NWBJE5RS0Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NWBJE5RS0Q', {
+      'anonymize_ip': true,
+      'cookie_flags': 'SameSite=None;Secure'
+    });
+  </script>
+
+  <!-- ============================================
+       NOSCRIPT FALLBACK
+       ============================================ -->
+  <noscript>
+    <div style="padding: 20px; background-color: #F4F6F9; border: 2px solid #0B111A; margin: 20px; border-radius: 8px; font-family: system-ui, -apple-system, sans-serif;">
+      <h2 style="color: #0B111A; margin-bottom: 10px;">JavaScript Required</h2>
+      <p style="color: #0B111A; margin-bottom: 10px;">
+        Vulnesis requires JavaScript to be enabled for full functionality.
+        Please enable JavaScript in your browser settings to use this application.
+      </p>
+      <p style="color: #101824; font-size: 14px;">
+        If you're seeing this message in developer tools, it may indicate an API route
+        that doesn't have a handler configured.
+      </p>
+    </div>
+  </noscript>
+</body>
+
+</html>

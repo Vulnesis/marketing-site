@@ -1,0 +1,8 @@
+---
+// GitHub Pages serves this for any address without a file. The app reads the
+// address in the browser: a dated archive page (/articles/patch-tuesday/2026-12-08)
+// is drawn from live data, anything else shows the not-found page.
+import Base from '../layouts/Base.astro'
+import SiteApp from '../app/SiteApp.vue'
+---
+<Base path="/404" noindex><SiteApp client:only="vue" /></Base>

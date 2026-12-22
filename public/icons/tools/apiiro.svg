@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 36 36">
+  <defs>
+    <linearGradient id="apiiro-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6CEBAB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#18ccaa;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <polygon fill="url(#apiiro-grad)" points="0 15.0001078 14.9992454 30 14.999461 30 6.74308465 15.0001078 15.0001078 0"/>
+  <polygon fill="url(#apiiro-grad)" points="15.0001078 0 23.2569153 15.0001078 15.0001078 30 15.000539 30 30.0002156 15.0001078"/>
+</svg>

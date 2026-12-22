@@ -1,0 +1,303 @@
+/**
+ * Accessibility Utilities
+ * Global styles for improved accessibility
+ * WCAG 2.2 compliance utilities
+ */
+
+/* Screen Reader Only Class
+ * Hides content visually but keeps it accessible to screen readers
+ * WCAG 2.2 Success Criterion 1.3.1 (Info and Relationships)
+ */
+.sr-only,
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Focusable when navigated to via keyboard
+ * Useful for skip links
+ */
+.sr-only-focusable:focus,
+.visually-hidden-focusable:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+}
+
+/* Focus Visible Styles
+ * WCAG 2.2 Success Criterion 2.4.7 (Focus Visible)
+ * Enhanced focus indicators for better visibility
+ */
+*:focus-visible {
+    outline: 3px solid rgb(var(--v-theme-primary));
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Skip Link Styles
+ * WCAG 2.2 Success Criterion 2.4.1 (Bypass Blocks)
+ */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: rgb(var(--v-theme-primary));
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: 600;
+    z-index: 10000;
+    border-radius: 0 0 4px 0;
+
+    &:focus {
+        top: 0;
+    }
+}
+
+/* High Contrast Mode Support
+ * Respects Windows High Contrast Mode
+ */
+@media (prefers-contrast: high) {
+    * {
+        border-width: 2px !important;
+    }
+
+    *:focus-visible {
+        outline-width: 4px;
+        outline-offset: 3px;
+    }
+}
+
+/* Reduced Motion Support
+ * WCAG 2.2 Success Criterion 2.3.3 (Animation from Interactions)
+ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Touch Target Size
+ * WCAG 2.2 Success Criterion 2.5.8 (Target Size - Enhanced)
+ * Minimum 44x44px touch targets
+ */
+.touch-target-min {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Accessible Button Reset
+ * Base styles for accessible buttons
+ */
+.btn-reset {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+}
+
+/* Loading State Indicator
+ * Visual and screen reader accessible loading state
+ */
+.loading-indicator {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(var(--v-theme-surface), 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &[aria-busy="true"] {
+        pointer-events: none;
+    }
+}
+
+/* Status Message Styles
+ * WCAG 2.2 Success Criterion 4.1.3 (Status Messages)
+ */
+[role="status"],
+[role="alert"],
+[aria-live] {
+    &:empty {
+        display: none;
+    }
+}
+
+/* Required Field Indicator
+ * Visual and semantic indication of required fields
+ */
+.required-indicator {
+    color: rgb(var(--v-theme-error));
+    margin-left: 4px;
+    font-weight: bold;
+
+    &::before {
+        content: '*';
+    }
+}
+
+/* Error Message Styles
+ * Accessible error message styling
+ */
+.error-message {
+    color: rgb(var(--v-theme-error));
+    font-size: 0.875rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    &::before {
+        content: '⚠';
+        font-weight: bold;
+    }
+}
+
+/* Success Message Styles
+ * Accessible success message styling
+ */
+.success-message {
+    color: rgb(var(--v-theme-success));
+    font-size: 0.875rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    &::before {
+        content: '✓';
+        font-weight: bold;
+    }
+}
+
+/* Landmark Regions
+ * Better visual separation of landmark regions in high contrast mode
+ */
+@media (prefers-contrast: high) {
+    [role="navigation"],
+    [role="main"],
+    [role="complementary"],
+    [role="contentinfo"] {
+        border: 2px solid currentColor;
+        padding: 8px;
+        margin: 4px 0;
+    }
+}
+
+/* Vuetify Overrides for Accessibility */
+
+/* Ensure Vuetify buttons meet minimum touch target size */
+.v-btn {
+    min-width: 44px;
+    min-height: 44px;
+
+    &.v-btn--icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    &.v-btn--size-x-small {
+        min-width: 36px;
+        min-height: 36px;
+    }
+}
+
+/* Improve Vuetify checkbox and radio focus indicators */
+.v-selection-control {
+    .v-selection-control__input {
+        &:focus-visible {
+            &::before {
+                opacity: 0.24;
+                transform: scale(1.5);
+            }
+        }
+    }
+}
+
+/* Improve Vuetify chip accessibility */
+.v-chip {
+    &.v-chip--size-small {
+        min-height: 28px;
+    }
+
+    &.v-chip--size-x-small {
+        min-height: 24px;
+    }
+}
+
+/* Ensure proper focus order for tables */
+.v-table {
+    th[role="columnheader"] {
+        &:focus-visible {
+            outline: 3px solid rgb(var(--v-theme-primary));
+            outline-offset: -2px;
+        }
+    }
+
+    .v-data-table__td,
+    .v-data-table__th {
+        &:focus-visible {
+            outline: 2px solid rgb(var(--v-theme-primary));
+            outline-offset: -2px;
+        }
+    }
+}
+
+/* Improve dialog accessibility */
+.v-dialog {
+    &.v-overlay--active {
+        [role="dialog"] {
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+        }
+    }
+}
+
+/* Print styles for accessibility */
+@media print {
+    .sr-only,
+    .visually-hidden {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+    }
+
+    /* Show skip links in print */
+    .skip-link {
+        position: static;
+        top: auto;
+    }
+}

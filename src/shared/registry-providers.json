@@ -1,0 +1,83 @@
+[
+    {
+        "id": "chainguard",
+        "name": "Chainguard",
+        "host": "cgr.dev",
+        "catalogue": "chainguard-private",
+        "tenantNamespace": true,
+        "namespaceLabel": "Organisation name",
+        "usernameLabel": "Pull token username",
+        "passwordLabel": "Pull token password",
+        "docs": "https://edu.chainguard.dev/chainguard/chainguard-registry/authenticating/"
+    },
+    {
+        "id": "docker-hardened-images",
+        "name": "Docker Hardened Images",
+        "host": "dhi.io",
+        "catalogue": "docker-hardened-images",
+        "tenantNamespace": false,
+        "usernameLabel": "Docker username",
+        "passwordLabel": "Personal access token",
+        "docs": "https://docs.docker.com/dhi/"
+    },
+    {
+        "id": "echo",
+        "name": "Echo",
+        "host": "reg.echohq.com",
+        "catalogue": "echo",
+        "tenantNamespace": false,
+        "usernameLabel": "Username",
+        "passwordLabel": "Access token",
+        "docs": "https://www.echohq.com/"
+    },
+    {
+        "id": "ironbank",
+        "name": "Iron Bank",
+        "host": "registry1.dso.mil",
+        "catalogue": "ironbank",
+        "tenantNamespace": false,
+        "usernameLabel": "Username",
+        "passwordLabel": "CLI secret",
+        "docs": "https://docs-ironbank.dso.mil/"
+    },
+    {
+        "id": "minimus",
+        "name": "Minimus",
+        "host": "reg.mini.dev",
+        "catalogue": "minimus",
+        "tenantNamespace": false,
+        "usernameLabel": "Username",
+        "passwordLabel": "Token",
+        "docs": "https://www.minimus.io/"
+    },
+    {
+        "id": "nvidia-ngc",
+        "name": "NVIDIA NGC",
+        "host": "nvcr.io",
+        "catalogue": "nvidia-ngc",
+        "tenantNamespace": false,
+        "fixedUsername": "$oauthtoken",
+        "passwordLabel": "NGC API key",
+        "docs": "https://docs.nvidia.com/ngc/gpu-cloud/ngc-user-guide/index.html"
+    },
+    {
+        "id": "root-io",
+        "name": "Root.io",
+        "host": "cr.root.io",
+        "catalogue": "root-io",
+        "tenantNamespace": false,
+        "usernameLabel": "Username",
+        "passwordLabel": "Token",
+        "docs": "https://www.root.io/"
+    },
+    {
+        "id": "suse-app-collection",
+        "name": "SUSE Application Collection",
+        "host": "dp.apps.rancher.io",
+        "catalogue": "suse-app-collection",
+        "tenantNamespace": false,
+        "usernameLabel": "Username",
+        "passwordLabel": "Access token",
+        "docs": "https://docs.apps.rancher.io/"
+    }
+]

@@ -1,0 +1,350 @@
+// Page chrome shared by /features/code-scanner and /features/sast: the type,
+// terminals and the small layout pieces around the diagrams. The hero, bands and
+// closing CTA are the shared marketing components (MkHero, MkBand, MkCta); this
+// partial only draws what sits inside them, on the homepage's values
+// (`.repo/marketing-design.md`). Inside an ink band (`.mk-section--ink`) the same
+// classes switch to their on-dark colours.
+@use "@styles/marketing" as mk;
+
+// Zero specificity, so the on-dark rule wins by coming later, and Vue's scoped
+// attribute still lands on the element's own compound.
+@mixin on-dark {
+    &:where(.mk-section--ink *) { @content; }
+}
+
+@mixin page {
+    @include mk.root;
+
+    :where(h1, h2, h3, p, ul, ol, dl, dd, figure, pre) { margin: 0; }
+
+    .cs-eb {
+        display: inline-block;
+        margin-bottom: 14px;
+        font-family: mk.$mono;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        line-height: 1.4;
+        color: mk.$mint-on-light;
+
+        @include on-dark { color: var(--vx-mint); }
+    }
+
+    .cs-h2 {
+        margin-bottom: 16px;
+        font-family: mk.$display;
+        font-size: 52px;
+        font-weight: 400;
+        line-height: 1.04;
+        color: var(--vx-ink);
+
+        @include on-dark { color: var(--vx-cream); }
+
+        @media (max-width: mk.$bp-md) { font-size: 42px; }
+        @media (max-width: mk.$bp-sm) { font-size: 34px; }
+    }
+
+    .cs-h3 {
+        margin-bottom: 10px;
+        font-family: mk.$display;
+        font-size: 34px;
+        font-weight: 400;
+        line-height: 1.1;
+        color: var(--vx-ink);
+
+        @include on-dark { color: var(--vx-cream); }
+    }
+
+    .cs-lead {
+        max-width: 64ch;
+        font-size: 18px;
+        line-height: 1.65;
+        color: var(--vx-fg-muted);
+
+        @include on-dark { color: mk.$on-dark-body; }
+
+        a { color: mk.$mint-on-light; text-decoration: underline; }
+
+        @include on-dark {
+            a { color: var(--vx-mint); }
+        }
+    }
+
+    .cs-lead--sm { font-size: 15px; line-height: 1.6; }
+
+    .cs-center { text-align: center; }
+    .cs-center .cs-lead { margin: 0 auto; }
+    .cs-mt { margin-top: 56px; }
+    .cs-mt-s { margin-top: 18px; }
+
+    .cs-i {
+        font-family: mk.$mono;
+        font-size: 0.86em;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: var(--vx-ink-05);
+        color: var(--vx-ink);
+
+        @include on-dark { background: var(--vx-mint-12); color: var(--vx-mint); }
+    }
+
+    .cs-link {
+        display: inline-flex;
+        margin-top: 16px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        color: mk.$mint-on-light;
+
+        &:hover { color: var(--vx-ink); }
+
+        @include on-dark {
+            color: var(--vx-mint);
+
+            &:hover { color: var(--vx-cream); }
+        }
+    }
+
+    .cs-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 56px;
+        align-items: start;
+
+        &--center { align-items: center; }
+        @media (max-width: mk.$bp-md) { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    }
+
+    .cs-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        margin-bottom: 30px;
+
+        dt { font-family: mk.$display; font-size: 40px; font-weight: 400; line-height: 1; color: var(--vx-ink); }
+        dd { margin-top: 6px; font-size: 14px; color: var(--vx-fg-muted); }
+
+        @include on-dark {
+            dt { color: var(--vx-mint); }
+            dd { color: mk.$on-dark-faint; }
+        }
+    }
+
+    // Terminals: mono on recessed ink, on either ground.
+    .cs-term {
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--vx-ink-3);
+        border: 1px solid var(--vx-mint-20);
+        box-shadow: mk.$frame-shadow;
+    }
+
+    .cs-term__bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 12px;
+        background: var(--vx-ink-2);
+        border-bottom: 1px solid var(--vx-hairline-on-dark);
+
+        i { width: 9px; height: 9px; border-radius: 50%; display: block; background: mk.bone(25%); }
+        span { margin-left: 8px; font-family: mk.$mono; font-size: 11px; color: mk.bone(65%); }
+    }
+
+    .cs-term__body {
+        padding: 18px 20px;
+        font-family: mk.$mono;
+        font-size: 12.3px;
+        line-height: 1.68;
+        color: var(--vx-bone);
+        overflow-x: auto;
+        white-space: pre;
+
+        .d { color: mk.bone(45%); }
+        .o { color: var(--vx-mint-light); }
+        .e { color: var(--vx-coral); }
+        .f { color: var(--vx-mint); }
+        .n { color: var(--vx-sand); }
+        .c { color: var(--vx-cream); font-weight: 700; }
+        .hd { color: var(--vx-ink); background: var(--vx-mint); font-weight: 700; padding: 0 4px; }
+        .kw { color: var(--vx-sand-amber); }
+        .st { color: var(--vx-mint-light); }
+        .cr { color: var(--vx-coral); font-weight: 700; }
+        .hi { color: var(--vx-sand-amber); font-weight: 700; }
+        .me { color: var(--vx-mint); font-weight: 700; }
+    }
+
+    // Captures
+    .cs-shot { margin-top: 56px; }
+
+    .cs-cap {
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--vx-fg-muted);
+
+        a { color: inherit; text-decoration: underline; }
+
+        @include on-dark { color: mk.$on-dark-faint; }
+    }
+
+    // Go deeper: white cards on cream.
+    .cs-teasers {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+
+        li {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 22px;
+            border-radius: 14px;
+            background: var(--vx-white);
+            border: 1px solid mk.$hair-soft;
+        }
+
+        h2 { font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--vx-ink); }
+        p:not(.cs-eb) { font-size: 15px; line-height: 1.6; color: var(--vx-fg-muted); }
+        .cs-eb { margin-bottom: 0; font-size: 11px; }
+
+        @media (max-width: 1180px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (max-width: mk.$bp-sm) { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .cs-teasers__links {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        a { font-size: 15px; font-weight: 600; text-decoration: none; color: mk.$mint-on-light; }
+        a:hover { color: var(--vx-ink); }
+    }
+
+    // Flags and short facts, as cards.
+    .cs-flags {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 22px;
+
+        li {
+            border-radius: 12px;
+            padding: 16px 18px;
+            background: var(--vx-white);
+            border: 1px solid mk.$hair-soft;
+        }
+
+        code { font-family: mk.$mono; font-size: 13px; color: var(--vx-ink); }
+        p { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--vx-fg-muted); }
+        code + p { font-size: 14px; }
+
+        @include on-dark {
+            li { background: var(--vx-ink-2); border-color: var(--vx-hairline-on-dark); }
+            code { color: var(--vx-mint); }
+            p { color: var(--vx-fg-on-dark-soft); }
+        }
+
+        &--one { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+        @media (max-width: mk.$bp-md) { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    // Agent points
+    .cs-points {
+        list-style: none;
+        padding: 0;
+        margin-top: 24px;
+        display: grid;
+        gap: 14px;
+
+        h3 { margin-bottom: 4px; font-size: 16px; font-weight: 600; color: var(--vx-ink); }
+        p { font-size: 15px; line-height: 1.6; color: var(--vx-fg-muted); }
+
+        @include on-dark {
+            h3 { color: var(--vx-cream); }
+            p { color: mk.$on-dark-body; }
+        }
+    }
+
+    // Numbered steps, as cards.
+    .cs-tech {
+        list-style: none;
+        padding: 0;
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+
+        li {
+            padding: 22px;
+            border-radius: 14px;
+            background: var(--vx-white);
+            border: 1px solid mk.$hair-soft;
+        }
+
+        span { font-family: mk.$mono; font-size: 12px; letter-spacing: 0.12em; color: mk.$mint-on-light; }
+        h3 { margin: 8px 0 6px; font-size: 16px; font-weight: 600; color: var(--vx-ink); }
+        p { font-size: 14px; line-height: 1.55; color: var(--vx-fg-muted); }
+        span + p { margin-top: 8px; }
+
+        &--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        @media (max-width: mk.$bp-md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (max-width: mk.$bp-sm) { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .cs-ci {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 30px;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid mk.$hair-soft;
+            background: var(--vx-white);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--vx-ink);
+        }
+
+        img { flex: none; }
+
+        @media (max-width: mk.$bp-md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    // The install line in the closing CTA.
+    .cs-cta__inst {
+        display: inline-block;
+        margin: 24px 0 0;
+        padding: 12px 18px;
+        border-radius: 10px;
+        border: 1px solid var(--vx-mint-30);
+        font-family: mk.$mono;
+        font-size: 14px;
+        color: var(--vx-mint);
+        background: transparent;
+    }
+
+    .cs-cta__docs {
+        display: inline-block;
+        margin-top: 20px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--vx-mint);
+
+        &:hover { color: var(--vx-cream); }
+    }
+}

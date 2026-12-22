@@ -1,0 +1,442 @@
+// Shared vocabulary for the scanner-category feature pages
+// (/features/container-scanning, /features/license-compliance, /features/iac-scanning,
+//  /features/ai-bom, /features/cbom, /features/malscan) and the coding agent pages.
+//
+// The pages draw their hero with MkHero, their bands with MkBand and their close with
+// MkCta (src/components/marketing/). This partial adds the marketing design system's
+// classes (src/styles/_marketing.scss) and the few patterns these pages share on top
+// of them: fact rows, the honesty block, the terminal mock, cards and the hero command.
+// Every value is a --vx-* token or an mk.* mix, so nothing here can drift from the
+// homepage.
+//
+// Consumed with `@use "@styles/scanner-feature" as sf;` inside a scoped style block,
+// then `@include sf.scanner-feature-page;` on the page root, so the rules stay scoped.
+
+@use "marketing" as mk;
+
+@mixin scanner-feature-page {
+    @include mk.root;
+    @include mk.all;
+    @include mk.reveal;
+
+    // ── Type ────────────────────────────────────────────────────────────────
+    // The eyebrow, headline and sub classes these pages and the agent pages use,
+    // drawn with the system's eyebrow, h2 and lede values.
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: mk.$mono;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        line-height: 1.4;
+        color: mk.$mint-on-light;
+        margin: 0;
+
+        &--light { color: var(--vx-mint); }
+        &--red { color: var(--vx-coral); }
+    }
+
+    .eyebrow-tag {
+        font-family: mk.$mono;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--vx-ink);
+        background: var(--vx-mint);
+        border-radius: 999px;
+        padding: 2px 8px;
+    }
+
+    .section-headline {
+        font-family: mk.$display;
+        font-weight: 400;
+        font-size: 52px;
+        line-height: 1.04;
+        margin: 14px 0 0;
+        color: var(--vx-ink);
+        text-wrap: balance;
+
+        &--light { color: var(--vx-cream); }
+
+        @media (max-width: mk.$bp-md) { font-size: 42px; }
+        @media (max-width: mk.$bp-sm) { font-size: 34px; }
+    }
+
+    .section-sub {
+        max-width: 64ch;
+        font-size: 18px;
+        line-height: 1.65;
+        margin: 20px 0 0;
+        color: var(--vx-fg-muted);
+
+        strong { color: var(--vx-ink); font-weight: 600; }
+        code { font-family: mk.$mono; font-size: 0.88em; background: var(--vx-ink-05); border-radius: 6px; padding: 0.1em 0.35em; }
+
+        &--light {
+            color: mk.$on-dark-body;
+
+            strong { color: var(--vx-cream); }
+            code { background: mk.bone(10%); color: var(--vx-bone); }
+        }
+    }
+
+    // A band's heading block: left-aligned, the system's 40px gap to the content.
+    .sf-head {
+        max-width: 860px;
+        margin-bottom: 40px;
+    }
+
+    // ── Buttons ─────────────────────────────────────────────────────────────
+    // The band buttons, under the class names the agent pages use.
+
+    .btn-primary,
+    .btn-outline,
+    .btn-outline-light {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        font: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: filter 0.2s ease, transform 0.2s ease;
+
+        &:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        &:focus-visible { outline: 2px solid var(--vx-mint-strong); outline-offset: 3px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+
+            &:hover { transform: none; }
+        }
+    }
+
+    .btn-primary { background: var(--vx-ink); color: var(--vx-cream); }
+    .btn-outline { background: transparent; color: var(--vx-ink); border-color: mk.$hair; }
+    .btn-outline-light { background: transparent; color: var(--vx-mint); border-color: var(--vx-mint-40); }
+
+    // ── Hero command ────────────────────────────────────────────────────────
+    // The one command the page is about, under the hero lede (MkHero's lede slot).
+
+    .hero-cmd {
+        display: inline-block;
+        max-width: 100%;
+        margin: 0 0 32px;
+        padding: 12px 16px;
+        background: var(--vx-ink-3);
+        border: 1px solid mk.mint(20%);
+        border-radius: 10px;
+        font-family: mk.$mono;
+        font-size: 14px;
+        text-align: left;
+        overflow-x: auto;
+
+        code { font-family: mk.$mono; color: var(--vx-bone); background: transparent; padding: 0; font-size: inherit; }
+        .t-prompt { color: mk.$on-dark-faint; }
+        .t-flag { color: var(--vx-mint); }
+        .t-dim { color: mk.$on-dark-faint; }
+    }
+
+    .hero-sub {
+        strong { color: var(--vx-white); font-weight: 600; }
+        code { font-family: mk.$mono; font-size: 0.9em; color: var(--vx-mint); background: transparent; padding: 0; }
+    }
+
+    // ── Cards ───────────────────────────────────────────────────────────────
+
+    .sf-card {
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        background: var(--vx-white);
+        border: 1px solid mk.$hair-soft;
+        border-radius: 14px;
+        padding: 22px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover { transform: translateY(-2px); box-shadow: var(--shadow-pop); }
+
+        &--dark {
+            background: var(--vx-ink-2);
+            border-color: var(--vx-hairline-on-dark);
+
+            &:hover { box-shadow: none; }
+        }
+
+        &--flat:hover { transform: none; box-shadow: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+
+            &:hover { transform: none; }
+        }
+    }
+
+    .sf-card__cap {
+        font-family: mk.$mono;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: mk.$mint-on-light;
+        margin: 0 0 8px;
+    }
+
+    .sf-card__title {
+        font-family: mk.$sans;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--vx-ink);
+        margin: 0 0 6px;
+        line-height: 1.3;
+    }
+
+    .sf-card__desc {
+        font-size: 15px;
+        color: var(--vx-fg-muted);
+        line-height: 1.6;
+        margin: 0;
+
+        code { font-family: mk.$mono; font-size: 0.9em; background: var(--vx-ink-05); border-radius: 6px; padding: 0.08em 0.3em; }
+    }
+
+    .sf-card__list {
+        list-style: none;
+        padding: 0;
+        margin: 14px 0 0;
+
+        li {
+            position: relative;
+            padding-left: 16px;
+            font-size: 14px;
+            color: var(--vx-fg-muted);
+            line-height: 1.55;
+            margin-bottom: 6px;
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0.55em;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: var(--vx-mint-strong);
+            }
+        }
+    }
+
+    .sf-card--dark {
+        .sf-card__cap { color: var(--vx-mint); }
+        .sf-card__title { color: var(--vx-cream); }
+        .sf-card__desc { color: var(--vx-fg-on-dark-soft); }
+        .sf-card__desc code { background: mk.bone(10%); color: var(--vx-bone); }
+        .sf-card__list li { color: var(--vx-fg-on-dark-soft); }
+        .sf-card__list li::before { background: var(--vx-mint); }
+    }
+
+    // ── Terminal mock ───────────────────────────────────────────────────────
+
+    .sf-terminal {
+        background: var(--vx-ink-3);
+        border: 1px solid var(--vx-mint-30);
+        border-radius: 12px;
+        overflow: hidden;
+        text-align: left;
+        max-width: 900px;
+        margin: 40px 0 0;
+    }
+
+    // Directly under a band's heading block, whose own margin already spaces it.
+    .sf-head + .sf-terminal,
+    .section-sub + .sf-terminal { margin-top: 0; }
+
+    .sf-terminal__bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 12px;
+        background: var(--vx-ink-2);
+
+        .dot { width: 9px; height: 9px; border-radius: 50%; background: mk.bone(25%); }
+    }
+
+    .sf-terminal__body {
+        margin: 0;
+        padding: 16px 18px;
+        font-family: mk.$mono;
+        font-size: 13px;
+        line-height: 1.75;
+        color: var(--vx-bone);
+        overflow-x: auto;
+
+        // The global `code` rule in @core/scss/base/_misc.scss sets a colour, and any
+        // rule on the element beats the colour this <pre> would otherwise pass down,
+        // which leaves dark ink on the terminal. Inherit instead.
+        code {
+            font-family: mk.$mono;
+            color: inherit;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: inherit;
+        }
+
+        // Severity words carry their own meaning; the colour only repeats it.
+        .t-prompt { color: mk.$on-dark-faint; }
+        .t-cmd { color: var(--vx-cream); }
+        .t-flag { color: var(--vx-mint); }
+        .t-dim { color: mk.$on-dark-faint; }
+        .t-ok { color: var(--vx-mint-light); }
+        .t-warn { color: var(--vx-mint); }
+        .t-crit { color: var(--vx-coral); }
+        .t-high { color: var(--vx-sand-amber); }
+        .t-file { color: var(--vx-sand); }
+        .t-num { color: var(--vx-mint); }
+    }
+
+    // ── Fact rows ───────────────────────────────────────────────────────────
+
+    .sf-facts {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-width: 900px;
+        text-align: left;
+    }
+
+    .sf-fact {
+        display: flex;
+        gap: 16px;
+        padding: 18px 0;
+        border-top: 1px solid mk.$hair-soft;
+
+        &:last-child { border-bottom: 1px solid mk.$hair-soft; }
+
+        @media (max-width: mk.$bp-sm) { flex-direction: column; gap: 6px; }
+    }
+
+    .sf-fact__key {
+        flex: 0 0 170px;
+        font-family: mk.$mono;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: mk.$mint-on-light;
+        padding-top: 3px;
+
+        @media (max-width: mk.$bp-sm) { flex-basis: auto; }
+    }
+
+    .sf-fact__val {
+        font-size: 15px;
+        color: var(--vx-fg-muted);
+        line-height: 1.6;
+        margin: 0;
+
+        strong { color: var(--vx-ink); font-weight: 600; }
+        code { font-family: mk.$mono; font-size: 0.88em; background: var(--vx-ink-05); border-radius: 6px; padding: 0.08em 0.3em; }
+    }
+
+    .mk-section--ink {
+        .sf-fact { border-color: var(--vx-hairline-on-dark); }
+        .sf-fact__key { color: var(--vx-mint); }
+        .sf-fact__val { color: mk.$on-dark-body; }
+        .sf-fact__val strong { color: var(--vx-cream); }
+        .sf-fact__val code { background: mk.bone(10%); color: var(--vx-bone); }
+    }
+
+    // ── Honesty block (what the scan deliberately does not do) ──────────────
+
+    .sf-limits {
+        border: 1px solid mk.$hair-soft;
+        border-radius: 14px;
+        background: var(--vx-white);
+        padding: 22px 24px;
+        max-width: 900px;
+        margin: 0;
+        text-align: left;
+    }
+
+    .sf-limits__title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--vx-ink);
+        margin: 0 0 12px;
+    }
+
+    .sf-limits__list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            position: relative;
+            padding-left: 18px;
+            font-size: 15px;
+            color: var(--vx-fg-muted);
+            line-height: 1.6;
+            margin-bottom: 8px;
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0.8em;
+                width: 8px;
+                height: 1px;
+                background: mk.ink(35%);
+            }
+
+            code { font-family: mk.$mono; font-size: 0.9em; background: var(--vx-ink-05); border-radius: 6px; padding: 0.08em 0.3em; }
+        }
+    }
+
+    // ── Cross links ─────────────────────────────────────────────────────────
+
+    .sf-related {
+        max-width: 64ch;
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.7;
+        color: var(--vx-fg-muted);
+
+        code { font-family: mk.$mono; font-size: 0.88em; background: var(--vx-ink-05); border-radius: 6px; padding: 0.08em 0.3em; }
+
+        // A closing note under a band's diagram or cards.
+        &--after { margin-top: 32px; font-size: 16px; }
+    }
+
+    .sf-inline-link {
+        color: mk.$mint-on-light;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: mk.mint(50%);
+        text-underline-offset: 3px;
+
+        &:hover { color: var(--vx-ink); }
+    }
+
+    // A reference link under the closing CTA's buttons.
+    .sf-docs-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 22px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--vx-mint);
+        text-decoration: none;
+
+        &:hover { color: var(--vx-cream); }
+    }
+}

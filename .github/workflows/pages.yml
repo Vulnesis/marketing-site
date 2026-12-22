@@ -1,0 +1,71 @@
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never cancel a Pages deploy mid-flight: two overlapping deploys race on the
+# single Pages artifact.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  build:
+    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      # corepack makes the yarn pinned in package.json the yarn that runs. Do
+      # not use setup-node's `cache: yarn`: it probes with yarn 1.x first.
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Install
+        run: yarn install --immutable
+
+      - name: Test
+        run: yarn test
+
+      # Prerenders every page, writes the sitemaps, then checks that each page
+      # has its own content and that every link resolves or names its host.
+      - name: Build
+        run: yarn build
+
+      # public/CNAME binds the custom domain. If it goes missing Pages unbinds
+      # www.vulnes.is, which looks like DNS but is not.
+      - name: Verify the custom domain survived the build
+        run: |
+          test -f dist/CNAME || { echo "dist/CNAME missing"; exit 1; }
+          grep -qx 'www.vulnes.is' dist/CNAME || { echo "dist/CNAME mismatch:"; cat dist/CNAME; exit 1; }
+
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: dist
+          retention-days: 1
+
+  # GitHub Pages serves this repository only while it is public.
+  deploy:
+    needs: build
+    if: github.event.repository.private == false
+    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

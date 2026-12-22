@@ -1,0 +1,38 @@
+{
+    "id": "/",
+    "name": "Vulnesis",
+    "short_name": "Vulnesis",
+    "description": "Advanced Vulnerability Management & DevSecOps Platform",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#0B111A",
+    "theme_color": "#0B111A",
+    "shortcuts": [
+        {
+            "name": "Call Strix",
+            "short_name": "Call Strix",
+            "description": "Talk to your Software Factory coordinator",
+            "url": "/call",
+            "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" }]
+        }
+    ],
+    "icons": [
+        {
+            "src": "/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

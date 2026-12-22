@@ -1,0 +1,85 @@
+# Logs
+**/logs
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+**/lerna-debug.log*
+**coverage
+**/node_modules/
+**/.DS_Store
+**/dist
+**/dist-ssr
+**/dist-*
+**/*.local
+
+/cypress/videos/
+/cypress/screenshots/
+
+# Editor directories and files
+**/.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/*.code-snippets
+!.vscode/tours
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.yarn/cache
+.yarn/global
+.yarn/install-state.gz
+.belai-cache
+.pixhome/
+.pix-home/
+.yarn-home/
+.hometmp/
+.corepack-home/
+.sandbox-home/
+
+# iconify dist files
+src/@iconify/icons-bundle.js
+
+# CloudFlare
+**/.wrangler/
+**/.dev.vars
+**/.env
+**/.env.*
+!**/.env.example
+
+# Artifacts
+**/semgrep.sarif.json
+**/osv.sarif.json
+**/vulnesis.cdx.json
+**/vulnesis.spdx.json
+**/.repo/cwe*.json
+**/__pycache__
+opencode-*
+.opencode
+backup.sql
+.dev-session-token
+tfplan
+*.tfplan
+.codex
+.claude/
+
+# Vulnesis plugin data (SBOMs, PoCs, memory); VEX verdicts are kept
+
+# Generated design-canvas payloads: ~2.5MB of bundled editor per file,
+# regenerated from the .dc.html sources beside them.
+.design/*.html
+!.design/*.dc.html
+
+# Stryker mutation testing output
+reports/mutation/
+.stryker-tmp/
+.vulnesis/*
+!.vulnesis/config/
+!.vulnesis/vex/
+!.vulnesis/workflow.yaml
+
+# Astro
+.astro/

@@ -1,0 +1,625 @@
+// The marketing design system: one shared vocabulary for every public marketing page
+// (/features, /articles, /compare, /tools and the components they compose).
+//
+// Every value is the homepage's (src/pages/HomePage.vue), which is the reference
+// implementation. The rules behind them (band sequence, type roles, what not to do)
+// are in .repo/marketing-design.md and the published design system it links to.
+//
+// Colours are --vx-* brand tokens from _brand.scss. They do not flip with the
+// Vuetify theme, which is right here: app-theme.ts renders every marketing route
+// light, so a page never sets the theme itself.
+//
+// Consumed inside a scoped style block:
+//   @use "@styles/marketing" as mk;
+//   .my-page { @include mk.root; @include mk.all; }
+// The mixins are granular so a small component pulls in only what it draws.
+
+// ── Families ──────────────────────────────────────────────────────────────────
+// Instrument Serif is declared once for every page (src/styles/_fonts.scss), and
+// a page fetches it only when it draws text in it. Georgia is the fallback while
+// it loads or if jsDelivr cannot be reached.
+$display: 'Instrument Serif', Georgia, serif;
+$sans: var(--font-sans);
+$mono: var(--font-mono);
+
+$bp-md: 980px;
+$bp-sm: 640px;
+
+// ── Token mixes ───────────────────────────────────────────────────────────────
+/// The ink token at an opacity, for hairlines, washes and muted text.
+@function ink($pct) {
+    @return color-mix(in srgb, var(--vx-ink) $pct, transparent);
+}
+
+/// The mint token at an opacity, for borders and washes on dark surfaces.
+@function mint($pct) {
+    @return color-mix(in srgb, var(--vx-mint) $pct, transparent);
+}
+
+/// The bone token at an opacity, for muted text on dark surfaces.
+@function bone($pct) {
+    @return color-mix(in srgb, var(--vx-bone) $pct, transparent);
+}
+
+// Mint-strong is 3.6:1 on cream; eyebrows, links and numbers on light bands use this
+// darker mix (4.8:1 on cream, 4.6:1 on the sand wash).
+$mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
+
+$hair: ink(14%);
+$hair-soft: ink(10%);
+$frame-shadow: 0 26px 60px ink(18%);
+$on-dark-body: bone(82%);
+$on-dark-faint: bone(55%);
+
+// ── Root ──────────────────────────────────────────────────────────────────────
+/// Page root: the cream ground and base type.
+@mixin root {
+    font-family: $sans;
+    color: var(--vx-ink);
+    background: var(--vx-cream);
+    overflow-x: hidden;
+}
+
+// ── Column and bands ──────────────────────────────────────────────────────────
+/// The one content column. Text keeps its own measure (.mk-lede).
+@mixin wrap {
+    .mk-wrap {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 0 40px;
+
+        @media (max-width: $bp-sm) { padding: 0 16px; }
+
+        &--prose { max-width: calc(720px + 80px); }
+    }
+}
+
+/// Bands: cream is the ground, sand is a pause, ink is emphasis.
+@mixin section {
+    .mk-section {
+        padding: 104px 0;
+        background: var(--vx-cream);
+        color: var(--vx-ink);
+
+        &--flush-top { padding-top: 0; }
+        &--short-top { padding-top: 24px; }
+        &--ink { background: var(--vx-ink); color: var(--vx-bone); }
+
+        // Sand is a light wash on cream, so a hairline marks where the band starts and ends.
+        &--sand { background: var(--vx-sand-30); border-block: 1px solid $hair-soft; }
+
+        @media (max-width: $bp-sm) {
+            padding-top: 72px;
+            padding-bottom: 72px;
+
+            &--flush-top { padding-top: 0; }
+            &--short-top { padding-top: 24px; }
+        }
+    }
+}
+
+// ── Type ──────────────────────────────────────────────────────────────────────
+/// Eyebrows, headings, ledes, body, item titles, stats and links.
+@mixin type {
+    .mk-ey {
+        display: inline-block;
+        font-family: $mono;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        line-height: 1.4;
+        margin: 0;
+        color: $mint-on-light;
+
+        &--mint { color: var(--vx-mint); }
+        &--sand { color: var(--vx-sand); }
+        &--ink { color: var(--vx-ink); }
+        &--sm { font-size: 11px; }
+    }
+
+    .mk-h2 {
+        font-family: $display;
+        font-weight: 400;
+        font-size: 52px;
+        line-height: 1.04;
+        margin: 14px 0 0;
+        color: var(--vx-ink);
+
+        em { font-style: italic; color: $mint-on-light; }
+
+        &--on-dark {
+            color: var(--vx-cream);
+
+            em { color: var(--vx-mint); }
+        }
+
+        &--narrow { max-width: 780px; }
+        &--sm { font-size: 42px; }
+
+        @media (max-width: $bp-md) { font-size: 42px; }
+        @media (max-width: $bp-sm) { font-size: 34px; }
+    }
+
+    .mk-h3 {
+        font-family: $display;
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 1.1;
+        margin: 16px 0 10px;
+        color: var(--vx-ink);
+
+        &--on-dark { color: var(--vx-cream); }
+        &--lg { font-size: 40px; line-height: 1.08; margin: 12px 0 14px; }
+        &--card { font-size: 30px; margin: 0; }
+
+        @media (max-width: $bp-sm) {
+            &--lg { font-size: 32px; }
+        }
+    }
+
+    .mk-lede {
+        max-width: 64ch;
+        font-size: 18px;
+        line-height: 1.65;
+        margin: 20px 0 0;
+        color: var(--vx-fg-muted);
+
+        &--on-dark { color: $on-dark-body; }
+    }
+
+    .mk-body {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--vx-fg-muted);
+
+        &--lead { font-size: 16px; line-height: 1.65; margin-top: 18px; }
+        &--on-dark { color: $on-dark-body; }
+    }
+
+    .mk-item-title {
+        display: block;
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--vx-ink);
+
+        &--on-dark { color: var(--vx-cream); }
+    }
+
+    .mk-item-desc {
+        display: block;
+        margin: 4px 0 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--vx-fg-muted);
+
+        &--on-dark { margin-top: 6px; color: var(--vx-fg-on-dark-soft); }
+    }
+
+    .mk-stat {
+        display: block;
+        font-family: $display;
+        font-weight: 400;
+        font-size: 40px;
+        line-height: 1;
+        color: var(--vx-ink);
+
+        &--mint { color: var(--vx-mint); }
+        &--cream { color: var(--vx-cream); }
+    }
+
+    .mk-mono { font-family: $mono; }
+
+    .mk-lk {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        color: $mint-on-light;
+
+        &:hover { color: var(--vx-ink); }
+
+        &--mint {
+            color: var(--vx-mint);
+
+            &:hover { color: var(--vx-cream); }
+        }
+
+        &--spaced { margin-top: 22px; }
+    }
+}
+
+// ── Actions ───────────────────────────────────────────────────────────────────
+/// Band buttons (ink on light, sand and ghost on ink) and the hero's outline buttons.
+@mixin buttons {
+    .mk-actions {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 28px;
+
+        &--center { justify-content: center; }
+    }
+
+    .mk-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        font: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: filter 0.2s ease, transform 0.2s ease;
+
+        &:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        &:focus-visible { outline: 2px solid var(--vx-mint-strong); outline-offset: 3px; }
+
+        &--ink { background: var(--vx-ink); color: var(--vx-cream); }
+        &--sand { background: var(--vx-sand); color: var(--vx-ink); }
+        &--ghost { border-color: var(--vx-mint-40); color: var(--vx-mint); background: transparent; }
+        &--line { border-color: $hair; color: var(--vx-ink); background: transparent; }
+    }
+
+    // Outlined at the 62px height of the demo image's button body, in the hero's sand and mint.
+    .mk-hero-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-sizing: border-box;
+        height: 62px;
+        padding: 0 26px;
+        border-radius: 6px;
+        border: 1.5px solid;
+        font-size: 20px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+
+        &:hover { transform: translateY(-1px); }
+        &:focus-visible { outline: 2px solid var(--vx-mint); outline-offset: 3px; }
+
+        &--sand {
+            color: var(--vx-cream);
+            border-color: color-mix(in srgb, var(--vx-sand) 55%, transparent);
+            background: color-mix(in srgb, var(--vx-sand) 6%, transparent);
+
+            &:hover { background: color-mix(in srgb, var(--vx-sand) 14%, transparent); }
+        }
+
+        &--mint {
+            color: var(--vx-mint);
+            border-color: color-mix(in srgb, var(--vx-mint) 55%, transparent);
+            background: color-mix(in srgb, var(--vx-mint) 6%, transparent);
+
+            &:hover { background: color-mix(in srgb, var(--vx-mint) 14%, transparent); }
+        }
+
+        @media (max-width: $bp-sm) { height: 52px; padding: 0 20px; font-size: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mk-btn, .mk-hero-btn { transition: none; }
+        .mk-btn:hover, .mk-hero-btn:hover { transform: none; }
+    }
+}
+
+// ── Surfaces ──────────────────────────────────────────────────────────────────
+/// Cards: white on cream, flat at rest, lifted on hover. Dark cards inside ink bands.
+@mixin card {
+    .mk-card {
+        display: block;
+        padding: 22px;
+        border-radius: 14px;
+        text-decoration: none;
+        color: var(--vx-ink);
+        background: var(--vx-white);
+        border: 1px solid $hair-soft;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &--dark {
+            background: var(--vx-ink-2);
+            border-color: var(--vx-hairline-on-dark);
+            color: var(--vx-bone);
+
+            .mk-card__title { color: var(--vx-cream); }
+            .mk-card__desc { color: var(--vx-fg-on-dark-soft); }
+            .mk-card__ey { color: var(--vx-mint); }
+        }
+
+        &--cream { background: var(--vx-cream); border-color: transparent; }
+    }
+
+    a.mk-card:hover,
+    button.mk-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-pop); }
+
+    .mk-card__ey {
+        font-family: $mono;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: $mint-on-light;
+    }
+
+    .mk-card__title {
+        display: block;
+        margin-top: 8px;
+        font-weight: 600;
+        font-size: 17px;
+    }
+
+    .mk-card__desc {
+        display: block;
+        margin-top: 6px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--vx-fg-muted);
+    }
+
+    // A large panel inside a band (a diagram, a story) rather than a card in a grid.
+    .mk-panel {
+        border-radius: 16px;
+        padding: 40px;
+        background: var(--vx-white);
+        border: 1px solid $hair-soft;
+
+        &--ink { background: var(--vx-ink-2); border-color: var(--vx-hairline-on-dark); color: var(--vx-bone); }
+        &--recess { background: var(--vx-ink-3); border-color: var(--vx-hairline-on-dark); color: var(--vx-bone); }
+
+        @media (max-width: $bp-sm) { padding: 28px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mk-card { transition: none; }
+        a.mk-card:hover, button.mk-card:hover { transform: none; }
+    }
+}
+
+/// Screenshot frame with a browser bar, light by default, dark inside an ink band.
+@mixin frame {
+    .mk-frame {
+        display: block;
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--vx-white);
+        border: 1px solid $hair;
+        box-shadow: $frame-shadow;
+
+        > img { display: block; width: 100%; height: auto; }
+
+        // A MarketingShot inside the frame draws only its image.
+        :deep(.ms__frame) {
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            transform: none;
+        }
+
+        &--dark {
+            background: var(--vx-ink-3);
+            border-color: var(--vx-mint-30);
+            box-shadow: 0 26px 70px color-mix(in srgb, var(--vx-black) 45%, transparent);
+
+            .mk-frame__bar {
+                background: var(--vx-ink-2);
+
+                i { background: bone(25%); }
+            }
+
+            .mk-frame__url { color: bone(65%); }
+        }
+    }
+
+    .mk-frame__bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 12px;
+        background: var(--vx-ink-05);
+
+        i {
+            display: block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--vx-ink-20);
+        }
+    }
+
+    .mk-frame__url {
+        margin-left: 8px;
+        font-family: $mono;
+        font-size: 11px;
+        color: var(--vx-fg-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    // A terminal or code sample: mono on recessed ink.
+    .mk-term {
+        background: var(--vx-ink-3);
+        border: 1px solid mint(20%);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-family: $mono;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--vx-bone);
+        overflow-x: auto;
+    }
+}
+
+/// Small uppercase tags.
+@mixin pill {
+    .mk-pill {
+        display: inline-block;
+        font-family: $mono;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: ink(6%);
+        color: var(--vx-ink);
+
+        &--mint { background: var(--vx-mint); color: var(--vx-ink); }
+        &--ink { background: var(--vx-ink); color: var(--vx-mint); }
+        &--sand { background: var(--vx-sand); color: var(--vx-ink); }
+        &--line { background: transparent; border: 1px solid mint(40%); color: var(--vx-mint); }
+    }
+}
+
+// ── Layout ────────────────────────────────────────────────────────────────────
+/// Text-and-media splits and card grids, with the homepage's breakpoints.
+@mixin layout {
+    .mk-split {
+        display: flex;
+        gap: 56px;
+        align-items: center;
+
+        &--top { align-items: flex-start; }
+        &--wide-gap { gap: 64px; }
+
+        @media (max-width: $bp-md) {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 32px;
+        }
+    }
+
+    .mk-split__text { flex: 1 1 0; min-width: 0; }
+    .mk-split__media { flex: 1.1 1 0; min-width: 0; }
+    .mk-split__media--wide { flex: 1.4 1 0; }
+
+    @media (max-width: $bp-md) {
+        // A zero flex-basis would collapse a stacked column to no height.
+        .mk-split__text, .mk-split__media { flex: 0 0 auto; }
+    }
+
+    .mk-g2, .mk-g3, .mk-g4 { display: grid; gap: 20px; }
+    .mk-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mk-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mk-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    .mk-head { margin-bottom: 40px; }
+    .mk-head--center { text-align: center; .mk-lede { margin-inline: auto; } }
+
+    @media (max-width: $bp-md) {
+        .mk-g3, .mk-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: $bp-sm) {
+        .mk-g2, .mk-g3, .mk-g4 { grid-template-columns: minmax(0, 1fr); }
+    }
+}
+
+/// Prose for article bodies: sans body at a reading measure, serif headings.
+@mixin prose {
+    .mk-prose {
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--vx-ink);
+        text-wrap: pretty;
+
+        h2 {
+            font-family: $display;
+            font-weight: 400;
+            font-size: 40px;
+            line-height: 1.08;
+            margin: 56px 0 16px;
+        }
+
+        h3 {
+            font-family: $display;
+            font-weight: 400;
+            font-size: 28px;
+            line-height: 1.15;
+            margin: 36px 0 12px;
+        }
+
+        p { margin: 0 0 18px; }
+        ul, ol { margin: 0 0 18px 24px; padding: 0; }
+        li { margin-bottom: 6px; }
+
+        a {
+            color: $mint-on-light;
+            text-decoration: underline;
+            text-decoration-color: mint(50%);
+            text-underline-offset: 3px;
+
+            &:hover { color: var(--vx-ink); }
+        }
+
+        code {
+            font-family: $mono;
+            font-size: 0.88em;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: var(--vx-ink-05);
+        }
+
+        blockquote {
+            margin: 24px 0;
+            padding: 4px 0 4px 20px;
+            border-left: 2px solid $hair;
+            color: var(--vx-fg-muted);
+        }
+
+        @media (max-width: $bp-sm) {
+            font-size: 16px;
+
+            h2 { font-size: 32px; }
+            h3 { font-size: 24px; }
+        }
+    }
+}
+
+/// Fade up once on scroll. Reduced motion shows everything at once.
+@mixin reveal {
+    .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+
+        &.revealed { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+    }
+}
+
+/// Everything a page body draws.
+@mixin all {
+    @include wrap;
+    @include section;
+    @include type;
+    @include buttons;
+    @include card;
+    @include frame;
+    @include pill;
+    @include layout;
+}
+
+/// A filled primary VBtn on a light marketing band is ink, as `.mk-btn--ink`, not the
+/// light theme's brown primary (gold as text). Buttons inside an ink surface carry
+/// `v-theme--dark` (mk-hero, mk-band tone="ink", mk-cta, MkInk) and stay gold.
+/// Include it in a page's scoped style block.
+@mixin vuetify-primary {
+    :deep(.v-btn.v-theme--light.bg-primary.v-btn--variant-elevated),
+    :deep(.v-btn.v-theme--light.bg-primary.v-btn--variant-flat) {
+        background-color: var(--vx-ink) !important;
+        color: var(--vx-cream) !important;
+    }
+}

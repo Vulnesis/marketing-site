@@ -1,0 +1,13 @@
+{
+ "/features/ai-features": "/features/ai",
+ "/ai-features": "/features/ai",
+ "/features/safe-harbour": "/features/safe-patching",
+ "/product": "/",
+ "/features/devsecops": "/features/code-scanner",
+ "/features/intelligence": "/vdb",
+ "/features/vulnerability-reduction": "/articles/vulnerability-reduction",
+ "/features/pix-sandbox": "/features/keleustes-sandbox",
+ "/articles/announcing-pix": "/articles/announcing-strix",
+ "/articles/announcing-pix-sandbox": "/articles/announcing-keleustes-sandbox",
+ "/articles/pix-personal-assistant": "/articles/strix-personal-assistant"
+}
