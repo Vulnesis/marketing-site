@@ -232,7 +232,8 @@ export const ROUTES: Record<string, [HostKey, string]> = {
  */
 export const HASH_TABS: Record<string, Record<string, string>> = {
     '/resolve/package-firewall': {
-        policies: '/',
+        overview: '/',
+        policies: '/policies',
         curation: '/curation',
         mirrors: '/mirrors',
     },
