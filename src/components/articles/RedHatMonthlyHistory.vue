@@ -12,8 +12,9 @@ import {
     type OrderableAdvisory,
     type OrderingStrategy,
 } from '@/shared/vendor-risk-ordering'
+import { useShortLists, useSteppedList } from '@/shared/stepped-list'
 import { useVdbConsoleStore } from '@/stores/vdb-console'
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 export interface RedHatProduct {
     productName: string
@@ -67,6 +68,26 @@ const orderAccessor = (a: RedHatAdvisory): OrderableAdvisory => ({
 const orderedAdvisories = computed(
     () => orderAdvisories(props.detail.advisories, orderAccessor, orderStrategy.value),
 )
+
+// A busy month holds over 900 advisories, some with hundreds of products and
+// CVEs. Building them all at once froze the page, so the list grows in steps
+// and long lists inside an advisory are cut until the reader opens them.
+const ADVISORY_STEP = 25
+const linkedAnchor = ref('')
+const { shown: shownAdvisories, left: advisoriesLeft, next: advisoriesNext, more: showMoreAdvisories, reset: resetAdvisories }
+    = useSteppedList(orderedAdvisories, ADVISORY_STEP, a => rhsaAnchor(a.rhsaId) === linkedAnchor.value)
+const { cut: cutProducts, hidden: hiddenProducts, showAll: showAllProducts } = useShortLists(10)
+const { cut: cutCves, hidden: hiddenCves, showAll: showAllCves } = useShortLists(20)
+
+watch([orderStrategy, () => props.detail.month], resetAdvisories)
+
+// The list is drawn after the browser has looked for the link's target.
+onMounted(async () => {
+    linkedAnchor.value = decodeURIComponent(window.location.hash.slice(1))
+    if (!linkedAnchor.value) return
+    await nextTick()
+    document.getElementById(linkedAnchor.value)?.scrollIntoView()
+})
 
 const SEVERITY_ORDER = ['Critical', 'Important', 'Moderate', 'Low', 'Unrated']
 
@@ -155,6 +176,8 @@ const maxSeverityCount = computed(
 const exploitedAdvisories = computed(
     () => props.detail.advisories.filter(a => a.isExploited),
 )
+
+const exploitedCves = computed(() => [...new Set(exploitedAdvisories.value.flatMap(a => a.cveAliases))])
 
 // Distinct affected packages for an exploited advisory, which drives the per-item
 // Safe Harbour check. Deduped by ecosystem+name; items without a package name
@@ -536,16 +559,19 @@ function rhsaAnchor(id: string): string {
                 CISA KEV, EU KEV, or VulnCheck KEV. Hover any chip for live exploit intelligence.
             </p>
             <div class="pt-exploited__chips">
-                <template
-                    v-for="adv in exploitedAdvisories"
-                    :key="`exp-${adv.rhsaId}`"
+                <CveLookup
+                    v-for="cveId in cutCves('exploited', exploitedCves)"
+                    :key="`exp-${cveId}`"
+                    :cve="cveId"
+                />
+                <VBtn
+                    v-if="hiddenCves('exploited', exploitedCves)"
+                    size="small"
+                    variant="text"
+                    @click="showAllCves('exploited')"
                 >
-                    <CveLookup
-                        v-for="cveId in adv.cveAliases"
-                        :key="`exp-${adv.rhsaId}-${cveId}`"
-                        :cve="cveId"
-                    />
-                </template>
+                    Show all {{ exploitedCves.length }}
+                </VBtn>
             </div>
         </div>
 
@@ -742,7 +768,7 @@ function rhsaAnchor(id: string): string {
 
         <div class="pt-advisories">
             <article
-                v-for="adv in orderedAdvisories"
+                v-for="adv in shownAdvisories"
                 :id="rhsaAnchor(adv.rhsaId)"
                 :key="adv.rhsaId"
                 class="pt-advisory"
@@ -808,10 +834,18 @@ function rhsaAnchor(id: string): string {
                 >
                     <span class="rh-advisory__cves-label">CVEs:</span>
                     <CveLookup
-                        v-for="cveId in adv.cveAliases"
+                        v-for="cveId in cutCves(adv.rhsaId, adv.cveAliases)"
                         :key="`${adv.rhsaId}-${cveId}`"
                         :cve="cveId"
                     />
+                    <VBtn
+                        v-if="hiddenCves(adv.rhsaId, adv.cveAliases)"
+                        size="small"
+                        variant="text"
+                        @click="showAllCves(adv.rhsaId)"
+                    >
+                        Show all {{ adv.cveAliases.length }} CVEs
+                    </VBtn>
                 </div>
 
                 <div
@@ -845,7 +879,7 @@ function rhsaAnchor(id: string): string {
                         </thead>
                         <tbody>
                             <tr
-                                v-for="(prod, i) in adv.products"
+                                v-for="(prod, i) in cutProducts(adv.rhsaId, adv.products)"
                                 :key="`${adv.rhsaId}-${i}-${prod.productName}`"
                             >
                                 <td>{{ prod.productName }}</td>
@@ -864,6 +898,15 @@ function rhsaAnchor(id: string): string {
                             </tr>
                         </tbody>
                     </table>
+                    <VBtn
+                        v-if="hiddenProducts(adv.rhsaId, adv.products)"
+                        size="small"
+                        variant="text"
+                        class="mt-2"
+                        @click="showAllProducts(adv.rhsaId)"
+                    >
+                        Show all {{ adv.products.length }} products
+                    </VBtn>
                 </div>
 
                 <footer class="pt-advisory__downloads">
@@ -901,6 +944,19 @@ function rhsaAnchor(id: string): string {
                     </VBtn>
                 </footer>
             </article>
+        </div>
+
+        <div
+            v-if="advisoriesLeft"
+            class="rh-more"
+        >
+            <VBtn
+                variant="outlined"
+                @click="showMoreAdvisories"
+            >
+                Show {{ advisoriesNext }} more
+            </VBtn>
+            <span>{{ advisoriesLeft }} of {{ detail.advisories.length }} advisories not shown yet</span>
         </div>
     </div>
 </template>
@@ -1375,6 +1431,15 @@ function rhsaAnchor(id: string): string {
     color: var(--vx-fg-muted);
     font-size: .92rem;
     line-height: 1.45;
+}
+
+.rh-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem 1rem;
+    color: var(--vx-fg-muted);
 }
 
 .rh-advisory__cves {
