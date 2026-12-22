@@ -47,7 +47,7 @@ const marqueeShots: ScreenShot[] = [
     { url: 'vulnes.is/resolve/kev', src: '/images/screens/kev-watch.webp', alt: 'KEV Watch: 6,783 known-exploited CVEs across CISA, ENISA, Vulnesis and VulnCheck' },
     { url: 'vulnes.is/resolve/bug-bounty', src: '/images/screens/bug-bounty.webp', alt: 'Bug Bounty Intelligence: 26,310 bug bounty reports on record' },
     { url: 'vulnes.is/articles/redhat-archive', src: '/images/screens/redhat-archive-chart.webp', alt: 'Red Hat archive: 305 months of RHSA history with exploited CVEs charted' },
-    { url: 'docs.vulnes.is/vdb-api/sources', src: '/images/screens/vdb-sources.webp', alt: `Intelligence Sources: ${VDB_SOURCES} sources across seven categories` },
+    { url: 'docs.vulnes.is/vdb-api/sources/overview', src: 'https://vulnes.is/marketing/images/vdb-sources-v2-dark.webp', alt: `Intelligence Sources: ${VDB_SOURCES} sources across seven categories` },
     { url: 'vulnes.is/rules-registry', src: '/images/screens/rules-registry.webp', alt: 'Rules Registry of community Rego rulesets' },
 ]
 
@@ -1311,14 +1311,14 @@ onUnmounted(() => {
                                 </div>
                                 <img
                                     class="cm-frame__shot"
-                                    src="/images/screens/advisory-database-github.webp"
+                                    src="https://vulnes.is/marketing/images/advisory-database-github-v2-dark.webp"
                                     alt="The public Vulnesis advisory-database repository on GitHub, GCVE GNA 110 records in cvelistv5, OSV and Vulnesis formats"
                                     loading="lazy"
                                 >
                             </div>
                             <div class="cm-lens">
                                 <img
-                                    src="/images/screens/advisory-database-github.webp"
+                                    src="https://vulnes.is/marketing/images/advisory-database-github-v2-dark.webp"
                                     alt=""
                                     loading="lazy"
                                 >
@@ -1329,12 +1329,12 @@ onUnmounted(() => {
                                 <div class="mk-frame__bar">
                                     <i /><i /><i />
                                     <div class="mk-frame__url">
-                                        docs.vulnes.is/vdb-api/sources
+                                        docs.vulnes.is/vdb-api/sources/overview
                                     </div>
                                 </div>
                                 <img
                                     class="cm-frame__shot"
-                                    src="/images/screens/vdb-sources.webp"
+                                    src="https://vulnes.is/marketing/images/vdb-sources-v2-dark.webp"
                                     alt="The public list of Vulnesis intelligence sources grouped into seven categories"
                                     loading="lazy"
                                 >

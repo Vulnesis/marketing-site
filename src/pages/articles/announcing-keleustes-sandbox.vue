@@ -32,7 +32,7 @@ const shots = {
     campaign: `${MARKETING}/campaign-detail-spot-light.webp`,
     findings: `${MARKETING}/findings-spot-light.webp`,
     graph: `/images/screens/tech-stack-graph.webp`,
-    belaiSite: `/images/screens/belai-site.webp`,
+    belaiSite: `${MARKETING}/belai-site-v2-light.webp`,
     featurePage: `/images/screens/pix-sandbox-page.webp`,
 }
 
