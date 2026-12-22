@@ -194,9 +194,11 @@ export const ROUTES: Record<string, [HostKey, string]> = {
     // ── Package Firewall ───────────────────────────────────────────────────
     '/resolve/package-firewall': ['packageFirewall', '/'],
     '/resolve/malware-curation': ['packageFirewall', '/malware-curation'],
+    '/resolve/package-firewall-logs': ['packageFirewall', '/decision-log'],
 
     // ── AI Firewall ────────────────────────────────────────────────────────
     '/resolve/ai-firewall': ['aiFirewall', '/'],
+    '/resolve/ai-firewall-logs': ['aiFirewall', '/request-log'],
 
     // ── Admin (Vulnesis staff) ─────────────────────────────────────────────
     '/resolve/admin': ['admin', '/'],
