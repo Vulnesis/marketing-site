@@ -853,7 +853,7 @@ onBeforeUnmount(() => {
                     </p>
                     <SfAutonomyLadder @interact="onInteract" />
                     <div class="sf__shots">
-                        <SfShots :stems="['sf-settings']" />
+                        <SfShots :stems="['sf-settings-v2']" />
                     </div>
                 </div>
             </section>

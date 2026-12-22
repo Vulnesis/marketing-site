@@ -70,7 +70,7 @@ export const SF_ARTICLE_GALLERY = {
         { stem: `sf-conflicts`, title: `The conflict editor`, line: `The conflicts a person resolves by hand.`, to: `${SF_PATH}#conflicts` },
         { stem: `sf-trust`, title: `Trust and provenance`, line: `Scanners, SLSA levels and both firewalls on every repository.`, to: `${SF_PATH}#security` },
         { stem: `sf-budgets-v2`, title: `Budgets`, line: `Limits that nest, each with its action at the limit.`, to: `${SF_PATH}#budgets` },
-        { stem: `sf-settings`, title: `Settings and the kill switch`, line: `How far it may go on its own, and the switch that stops it.`, to: `${SF_PATH}#budgets` },
+        { stem: `sf-settings-v2`, title: `Settings and the kill switch`, line: `How far it may go on its own, and the switch that stops it.`, to: `${SF_PATH}#budgets` },
     ],
 }
 
