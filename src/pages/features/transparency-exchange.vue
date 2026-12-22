@@ -170,7 +170,7 @@ const SHOTS = 'https://vulnes.is/marketing/images'
 
 const explorerShot = `${SHOTS}/tea-provider-spot-v3-light.webp`
 const celShot = `${SHOTS}/tea-query-spot-v3-light.webp`
-const ossShot = `${SHOTS}/tea-explorer-oss-screenshot.png`
+const ossShot = `${SHOTS}/tea-open-source-spot-v2-light.webp`
 const releaseShot = `${SHOTS}/tea-release-spot-v2-light.webp`
 const componentShot = `${SHOTS}/tea-component-release-spot-v2-light.webp`
 const publishShot = `${SHOTS}/tea-publish-spot-v2-light.webp`
@@ -465,15 +465,15 @@ const celExamples = [
                     <div class="mk-frame mk-frame--dark">
                         <img
                             :src="ossShot"
-                            alt="The TEA Explorer showing release 0.0.1 of the open-source project spatie/regex: its TEI and Package URL identifiers, the component release it is assembled from, two versioned collections holding release notes and an OpenSSF Scorecard attestation, and a lifecycle timeline recording that it was released and later superseded"
+                            alt="The TEA Explorer showing the open-source project spatie/laravel-permission: its UUID, TEI and Package URL identifiers, 100 published releases, and the latest release, 8.3.0, open beside the release list"
                             loading="lazy"
                             decoding="async"
-                            width="3822"
-                            height="2184"
+                            width="2400"
+                            height="1688"
                         >
                     </div>
                     <figcaption class="tea-figcaption tea-figcaption--on-dark">
-                        <code>spatie/regex</code> is not our software and we did not ask its
+                        <code>spatie/laravel-permission</code> is not our software and we did not ask its
                         maintainers for anything. It is rendered by the same screen, served by
                         the same operations and validated against the same schemas as the
                         products we publish ourselves. That is what "there is no third party"
