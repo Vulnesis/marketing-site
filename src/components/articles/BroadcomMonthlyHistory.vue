@@ -1475,6 +1475,7 @@ function advisoryAnchor(id: string): string {
 
 .pt-family {
     margin-top: 1rem;
+    overflow-x: auto;
 
     &__name {
         font-size: .9rem;
@@ -1504,6 +1505,13 @@ function advisoryAnchor(id: string): string {
             padding: .5rem .6rem;
             border-bottom: 1px solid mk.$hair-soft;
             vertical-align: top;
+        }
+
+        // Image digests have no spaces, so names must break or the page scrolls sideways.
+        td:first-child,
+        td.pt-mono {
+            min-width: 11rem;
+            overflow-wrap: anywhere;
         }
     }
 }
