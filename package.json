@@ -12,7 +12,10 @@
     "build": "NODE_OPTIONS=--max-old-space-size=8192 astro build && node scripts/sitemap.mjs dist && node scripts/check-links.mjs dist",
     "preview": "astro preview",
     "test": "vitest run",
-    "check:links": "node scripts/check-links.mjs dist"
+    "check:links": "node scripts/check-links.mjs dist",
+    "llms:sync": "node scripts/sync-llms-docs.mjs",
+    "llms:check": "node scripts/sync-llms-docs.mjs --check",
+    "docs:slugs": "node scripts/docs-slugs.mjs"
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.7",
