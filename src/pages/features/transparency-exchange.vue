@@ -171,9 +171,9 @@ const SHOTS = 'https://vulnes.is/marketing/images'
 const explorerShot = `${SHOTS}/tea-explorer-screenshot.png`
 const celShot = `${SHOTS}/cel-expression-screenshot.png`
 const ossShot = `${SHOTS}/tea-explorer-oss-screenshot.png`
-const releaseShot = `${SHOTS}/tea-explorer-release-screenshot.png`
-const componentShot = `${SHOTS}/tea-explorer-component-screenshot.png`
-const publishShot = `${SHOTS}/tea-publishing-screenshot.png`
+const releaseShot = `${SHOTS}/tea-release-spot-v2-light.webp`
+const componentShot = `${SHOTS}/tea-component-release-spot-v2-light.webp`
+const publishShot = `${SHOTS}/tea-publish-spot-v2-light.webp`
 
 const specLinks = [
     {
@@ -514,18 +514,17 @@ const celExamples = [
                     <div class="mk-frame">
                         <img
                             :src="releaseShot"
-                            alt="Release v3.82.2 of Vulnesis/cli in the TEA Explorer: two TEI identifiers and a Package URL, the component release it is assembled from, a version 1 collection holding a CycloneDX bill of materials with its SHA-256 checksum, and a lifecycle timeline showing the release being observed and then superseded"
+                            alt="Release v0.5.1 of Vulnesis/belai in the TEA Explorer: its UUID, TEI and Package URL, and version 2 of its evidence collection, which holds a CycloneDX bill of materials and a provenance attestation, each with a SHA-256 checksum and a download link"
                             loading="lazy"
                             decoding="async"
-                            width="3822"
-                            height="2184"
+                            width="2400"
+                            height="1436"
                         >
                     </div>
                     <figcaption class="tea-figcaption">
-                        One release, with every object type on the same screen: the identifiers a
-                        consumer might arrive holding, the component release underneath it, the
-                        collection and the artifact inside that, and the checksum which decides
-                        whether the artifact is worth acting on.
+                        One release and the evidence published for it: the identifiers a consumer might
+                        arrive holding, the versions of the collection, the artifacts inside the latest
+                        one, and the checksum which decides whether an artifact is worth acting on.
                     </figcaption>
                 </figure>
             </MkBand>
@@ -776,19 +775,17 @@ const celExamples = [
                     <div class="mk-frame">
                         <img
                             :src="publishShot"
-                            alt="The publish-a-release composer in the Resolve Platform: a repository picker that has filled in the Package URL, a version with patch, minor and major bump buttons, a drop zone for evidence files, install-channel templates for GitHub, containers, npm, PyPI and Homebrew, a derived update reason, and a panel naming every object the release will create"
+                            alt="The publish a release form in the TEA Explorer: a repository picker that has filled in the Package URL, a version with patch, minor and major buttons, a release date, and a list of the four writes the release will make, marked as a draft with nothing written"
                             loading="lazy"
                             decoding="async"
-                            width="3822"
-                            height="2184"
+                            width="2400"
+                            height="1562"
                         >
                     </div>
                     <figcaption class="tea-figcaption">
-                        Picking a repository Vulnesis already scans fills in the Package URL.
-                        The version is bumped from the last release you published. Dropped files
-                        classify themselves, so an SBOM arrives as a <code>BOM</code> with the
-                        right media type without anyone consulting the specification. The panel
-                        along the bottom names every object before the button is pressed.
+                        Picking a repository Vulnesis already scans fills in the Package URL. The version
+                        has patch, minor and major buttons. The list on the right names every write before
+                        anything is published, and a new release stays private until you change that.
                     </figcaption>
                 </figure>
 
@@ -1076,18 +1073,17 @@ const celExamples = [
                         <div class="mk-frame">
                             <img
                                 :src="componentShot"
-                                alt="The component release view for Vulnesis/cli v3.82.2, listing fourteen distributions: an install script, macOS, Linux and Windows binaries for each architecture with a SHA-256 checksum beside every one, and the Homebrew and Scoop install channels that have no single file to fetch"
+                                alt="The downloads of Vulnesis/cli v0.5.1 in the TEA Explorer: 18 distributions, starting with the install script and the macOS binaries, each with its GitHub address, its SHA-256 checksum and a download button"
                                 loading="lazy"
                                 decoding="async"
-                                width="3822"
-                                height="2184"
+                                width="2400"
+                                height="1376"
                             >
                         </div>
                         <figcaption class="tea-figcaption">
-                            The same <code>componentRelease</code> read, rendered. Fourteen
-                            distributions: one per published binary with the checksum you verify it
-                            against, plus the install channels that have nothing to download, which
-                            is why a distribution carries a description as well as a URL.
+                            The same <code>componentRelease</code> read, rendered. Each published binary has
+                            its address and the checksum you verify it against. A distribution carries a
+                            description as well as a URL, because an install channel has no single file.
                         </figcaption>
                     </figure>
 
