@@ -425,7 +425,7 @@ const cosignCmd = `cosign verify-blob-attestation \\
                     class="pix-band"
                 >
                     <SfShots
-                        :stems="['sf-events']"
+                        :stems="['sf-events-v2']"
                         @shown="eventsShown = true"
                     />
                 </div>

@@ -136,7 +136,7 @@ export const SH_SHOTS: ShShotSpec[] = [
         height: 1656,
         themes: [`dark`],
         byHand: true,
-        placeholder: { name: `belai-session-spot`, width: 2400, height: 1688, alt: `An agent session in the Resolve Platform, with its transcript and the tools it ran.` },
+        placeholder: { name: `belai-sessions-spot-v2`, width: 2400, height: 1688, alt: `Agent sessions in the Resolve Platform, each with its agent, the card it worked on and when it ended.` },
     },
 ]
 

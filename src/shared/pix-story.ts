@@ -91,7 +91,7 @@ export const PIX_CHAPTERS: PixChapter[] = [
         value: `You walk into standup already knowing what moved and what is stuck.`,
         tools: [`factory_stats`, `needs_attention`, `host_workload`, `friction`],
         phones: [P.live],
-        desk: { stem: `sf-events`, caption: `The event stream Strix reads from: every event with its time, source and repository.` },
+        desk: { stem: `sf-events-v2`, caption: `The event stream Strix reads from: every event with its time, source and repository.` },
     },
     {
         id: `outcomes`,
@@ -174,7 +174,7 @@ export const PIX_CHAPTERS: PixChapter[] = [
         proof: `863.5M tokens in 30 days, $195 at list price.`,
         tools: [`factory_spend`],
         phones: [P.tokens],
-        desk: { stem: `sf-budgets`, caption: `Budgets and usage: each budget's limit, what it has used and the action at the limit.` },
+        desk: { stem: `sf-budgets-v2`, caption: `Budgets and usage: each budget's limit, what it has used and the action at the limit.` },
         links: [{ text: `Budgets in the feature tour`, to: `${SF_PATH}#budgets` }],
     },
     {

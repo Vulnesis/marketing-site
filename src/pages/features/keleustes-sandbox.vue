@@ -17,7 +17,7 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const sandboxShots: ShowcaseShot[] = [
-    { name: 'belai-sessions-spot', width: 2400, height: 1688, alt: 'The Sessions page of the Belai console. Counts of workers, self-hosted, Keleustes Sandbox, TUI and ACP sessions sit above tiles for tokens, sessions, median length and agents, with a live list of running agents and recent sessions.' },
+    { name: 'belai-sessions-spot-v2', width: 2400, height: 1688, alt: 'The Sessions tab of the Software Factory runs page, filtered to one repository. Planner, builder and reviewer agents each have a row with the card they worked on, the crew, the working directory and when the session ended.' },
 ]
 const ga4 = useGA4()
 

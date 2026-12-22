@@ -838,7 +838,7 @@ onBeforeUnmount(() => {
                     </p>
                     <SfBudgetNest @interact="onInteract" />
                     <div class="sf__shots">
-                        <SfShots :stems="['sf-budgets']" />
+                        <SfShots :stems="['sf-budgets-v2']" />
                     </div>
 
                     <h3 class="sf__h3-lg sf__h3-lg--dark">
@@ -882,7 +882,7 @@ onBeforeUnmount(() => {
                         {{ TRANSPARENCY_PARTS[0].body }} {{ TRANSPARENCY_PARTS[1].body }}
                     </p>
                     <div class="sf__shots">
-                        <SfShots :stems="['sf-events']" />
+                        <SfShots :stems="['sf-events-v2']" />
                     </div>
 
                     <h3 class="sf__h3-lg sf__h3-lg--dark">

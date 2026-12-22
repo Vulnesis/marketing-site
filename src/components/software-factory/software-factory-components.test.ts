@@ -410,7 +410,7 @@ describe(`screenshot slot`, () => {
             return url.endsWith(`-light.webp`)
         })
 
-        const w = await mountShots([`sf-budgets`])
+        const w = await mountShots([`sf-budgets-v2`])
 
         await flushPromises()
         await flushPromises()

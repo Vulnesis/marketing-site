@@ -64,12 +64,12 @@ export const SF_ARTICLE_GALLERY = {
     h2: `What it looks like when it runs`,
     shots: [
         { stem: `sf-board`, title: `The board`, line: `Crews take cards from the board and hand them on.`, to: `${SF_PATH}#crews` },
-        { stem: `sf-events`, title: `The event stream`, line: `Every event, decision and handoff, live.`, to: `${SF_PATH}#transparency` },
+        { stem: `sf-events-v2`, title: `The event stream`, line: `Every event, decision and handoff, live.`, to: `${SF_PATH}#transparency` },
         { stem: `sf-workflow-builder-v2`, title: `The workflow builder`, line: `Triggers, crews, decisions and gates, drawn as a line.`, to: `${SF_PATH}#workflows` },
         { stem: `sf-checkpoints`, title: `Checkpoints`, line: `Everything that waits on a person, in one queue.`, to: `${SF_PATH}#checkpoints` },
         { stem: `sf-conflicts`, title: `The conflict editor`, line: `The conflicts a person resolves by hand.`, to: `${SF_PATH}#conflicts` },
         { stem: `sf-trust`, title: `Trust and provenance`, line: `Scanners, SLSA levels and both firewalls on every repository.`, to: `${SF_PATH}#security` },
-        { stem: `sf-budgets`, title: `Budgets`, line: `Limits that nest, each with its action at the limit.`, to: `${SF_PATH}#budgets` },
+        { stem: `sf-budgets-v2`, title: `Budgets`, line: `Limits that nest, each with its action at the limit.`, to: `${SF_PATH}#budgets` },
         { stem: `sf-settings`, title: `Settings and the kill switch`, line: `How far it may go on its own, and the switch that stops it.`, to: `${SF_PATH}#budgets` },
     ],
 }
