@@ -31,8 +31,8 @@ const jailShots: ShowcaseShot[] = [
 
 // Marketing routes always render light (src/shared/app-theme.ts), so this page
 // does not set the theme itself.
-const rulesScreenshot = 'https://vulnes.is/marketing/images/jails-rules-screenshot.png'
-const policyScreenshot = 'https://vulnes.is/marketing/images/jails-policy-screenshot.png'
+const rulesScreenshot = 'https://vulnes.is/marketing/images/jail-rule-spot-v2-light.webp'
+const policyScreenshot = 'https://vulnes.is/marketing/images/jail-policy-spot-v2-light.webp'
 
 const ga4 = useGA4()
 const copied = ref(false)
@@ -336,15 +336,15 @@ const trackCta = (target: string): void => {
                     </div>
                     <img
                         :src="rulesScreenshot"
-                        alt="The jail policy rule list: two vulnerability rules for criticals past their remediation window and known exploited vulnerabilities, an end-of-life rule set to warn, a ratcheted goal to retire moment.js with a deadline, and a hygiene rule for committed secrets."
-                        width="2880"
-                        height="1800"
+                        alt="Six sample repositories graded against one example rule, no open vulnerabilities. Four have open vulnerabilities, so the rule blocks and the run exits 1. Two have scans older than the seven-day window, so they are indeterminate and the run exits 3."
+                        width="2400"
+                        height="1190"
                         loading="lazy"
                     >
                 </figure>
                 <p class="jl-cap jl-cap--center">
-                    Each rule reads as the sentence a policy document already contains. The colour says what it does
-                    on breach, not which kind it is: red blocks, amber warns.
+                    The policy page grades sample repositories as you type, before you save a rule. Red blocks and exits 1.
+                    Amber means the evidence is too old to judge, and exits 3.
                 </p>
                 <p class="mk-ey">
                     What teams use them for
@@ -414,9 +414,9 @@ const trackCta = (target: string): void => {
                     </div>
                     <img
                         :src="policyScreenshot"
-                        alt="The organisation default policy: enforcement set to enforce so a breach fails the build, a staleness window of seven days, and stale or missing evidence set to fail and report indeterminate as exit 3."
-                        width="2880"
-                        height="1800"
+                        alt="The policy card for an organisation default: enforcement set to enforce so a breach fails the build, stale or missing evidence set to fail and report indeterminate as exit 3, and a staleness window of seven days."
+                        width="2400"
+                        height="640"
                         loading="lazy"
                     >
                 </figure>
@@ -581,8 +581,8 @@ const trackCta = (target: string): void => {
     }
 }
 
-.jl-shot { margin-top: 40px; }
-.jl-shot:first-child { margin-top: 0; }
+.mk-frame.jl-shot { margin-top: 40px; }
+.mk-frame.jl-shot:first-child { margin-top: 0; }
 
 .jl-cap {
     max-width: 80ch;
