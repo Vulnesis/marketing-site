@@ -46,7 +46,7 @@ const stats = [
 const marqueeShots: ScreenShot[] = [
     { url: 'vulnes.is/resolve/kev', src: '/images/screens/kev-watch.webp', alt: 'KEV Watch: 6,783 known-exploited CVEs across CISA, ENISA, Vulnesis and VulnCheck' },
     { url: 'vulnes.is/resolve/bug-bounty', src: '/images/screens/bug-bounty.webp', alt: 'Bug Bounty Intelligence: 26,310 bug bounty reports on record' },
-    { url: 'vulnes.is/articles/redhat-archive', src: '/images/screens/redhat-archive-chart.webp', alt: 'Red Hat archive: 305 months of RHSA history with exploited CVEs charted' },
+    { url: 'vulnes.is/articles/redhat-archive', src: 'https://vulnes.is/marketing/images/redhat-archive-chart-v2-light.webp', alt: 'Red Hat archive: 307 months of RHSA history with exploited CVEs charted' },
     { url: 'docs.vulnes.is/vdb-api/sources/overview', src: 'https://vulnes.is/marketing/images/vdb-sources-v2-dark.webp', alt: `Intelligence Sources: ${VDB_SOURCES} sources across seven categories` },
     { url: 'vulnes.is/rules-registry', src: 'https://vulnes.is/marketing/images/rules-registry-v2-light.webp', alt: 'Rules Registry of community Rego rulesets' },
 ]
@@ -1786,7 +1786,7 @@ onUnmounted(() => {
                             </div>
                             <img
                                 class="cm-frame__shot"
-                                src="/images/screens/redhat-archive-chart.webp"
+                                src="https://vulnes.is/marketing/images/redhat-archive-chart-v2-light.webp"
                                 alt="Red Hat archive chart of monthly RHSA counts and exploited CVEs"
                                 loading="lazy"
                             >
@@ -1795,13 +1795,13 @@ onUnmounted(() => {
                             <div class="mk-frame__bar">
                                 <i /><i /><i />
                                 <div class="mk-frame__url">
-                                    vulnes.is/articles/redhat-archive/2026-10
+                                    vulnes.is/articles/redhat-archive/2026-05
                                 </div>
                             </div>
                             <img
                                 class="cm-frame__shot"
-                                src="/images/screens/redhat-archive-lens.webp"
-                                alt="The Red Hat archive's end-of-life calendar and the four ways to order a month: Vulnesis priority, vendor rating, CVSS and EPSS"
+                                src="https://vulnes.is/marketing/images/redhat-archive-lens-v2-light.webp"
+                                alt="The Red Hat archive's end-of-life list for May 2026 and the four ways to order a month: Vulnesis priority, vendor rating, CVSS and EPSS"
                                 loading="lazy"
                             >
                         </div>
