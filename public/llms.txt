@@ -316,7 +316,7 @@ The Vulnesis VDB REST API is generally available at **v2**.
   - [Guides](https://docs.vulnes.is/iac-scanning/guides/rule-packs.md)
   - [GitHub Actions](https://docs.vulnes.is/iac-scanning/github-actions/iac.md)
   - [Reference](https://docs.vulnes.is/iac-scanning/reference/flags.md)
-- [Malware detection](https://docs.vulnes.is/malware.md): Scan installed dependencies for malicious code with vulnesis malscan, and curate malware verdicts and indicators in the Resolve Platform.
+- [Malware detection](https://docs.vulnes.is/malware.md): Scan installed dependencies for malicious code with vulnesis malscan, and curate malware verdicts and indicators on the Malware verdicts page of the Package Firewall app.
   - [Get started](https://docs.vulnes.is/malware.md)
   - [Guides](https://docs.vulnes.is/malware/guides/detection-model.md)
   - [GitHub Actions](https://docs.vulnes.is/malware/github-actions/malscan.md)

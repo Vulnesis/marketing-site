@@ -561,6 +561,7 @@
  "/organization/network/corporate-proxy/",
  "/organization/people/members-and-roles/",
  "/organization/people/service-accounts-and-api-keys/",
+ "/organization/reference/changelog/",
  "/organization/reference/http-api/",
  "/organization/security/secrets-vault/",
  "/organization/security/sign-in/",
