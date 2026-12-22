@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const riskStrategyScreenshot = 'https://vulnes.is/marketing/images/risk-strategy-spot-light.webp'
+const riskStrategyScreenshot = 'https://vulnes.is/marketing/images/risk-strategy-spot-v2-light.webp'
 const riskStrategyManagerScreenshot = 'https://vulnes.is/marketing/images/risk-strategy-manage-light.webp'
 import MkBand from '@/components/marketing/mk-band.vue'
 import MkCta from '@/components/marketing/mk-cta.vue'

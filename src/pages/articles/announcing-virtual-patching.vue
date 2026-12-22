@@ -15,7 +15,7 @@ import { useRouter } from 'vue-router'
 import MarketingShowcase, { type ShowcaseShot } from '@/components/marketing/marketing-showcase.vue'
 
 const virtualPatchingShots: ShowcaseShot[] = [
-    { name: 'virtual-patching-spot', width: 2400, height: 1688, alt: 'The Virtual Patching page in the Resolve Platform. A rules cart sits above tabs for your feeds, virtual patches, Snort rules and web application firewalls, with two published feeds and the Snort feed open to show its format, rule count and publish date.' },
+    { name: 'virtual-patching-spot-v2', width: 2400, height: 1688, alt: 'The Virtual Patches tab of the Virtual Patching page in the Resolve Platform. Format groups for the edge, the sensor and the web server sit above a searchable list of blocking rules, with one Suricata rule open to show what it catches, how to start it safely, its confidence and false positive risk, and buttons to add it to the cart, copy it or download it.' },
 ]
 const article = articles.find(a => a.slug === `announcing-virtual-patching`)
 

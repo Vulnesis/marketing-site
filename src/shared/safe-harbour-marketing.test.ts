@@ -79,7 +79,7 @@ describe(`screenshots`, () => {
         const stems = sh.SH_SHOTS.map(s => s.stem)
 
         expect(new Set(stems).size).toBe(stems.length)
-        expect(stems).toEqual([`sh-containers`, `sh-image-compare`, `sh-image-verdict`, `sh-migrate-plan`, `sh-built-runs`, `sh-packages`, `sh-strix-checks`, `sh-strix-checks-session`])
+        expect(stems).toEqual([`sh-containers-v2`, `sh-image-compare-v2`, `sh-image-verdict-v2`, `sh-migrate-plan-v2`, `sh-built-runs`, `sh-packages`, `sh-strix-checks`, `sh-strix-checks-session`])
         for (const s of sh.SH_SHOTS) {
             expect(s.placeholder.name, s.stem).not.toMatch(/^sh-/)
             expect(s.placeholder.alt.length, s.stem).toBeGreaterThan(20)
@@ -93,7 +93,7 @@ describe(`screenshots`, () => {
             expect(s.height, s.stem).toBeGreaterThanOrEqual(1600)
             expect(s.height, s.stem).toBeLessThanOrEqual(1800)
         }
-        expect(sh.SH_SHOTS.filter(s => s.themes.length === 1).map(s => s.stem)).toEqual([`sh-migrate-plan`, `sh-strix-checks-session`])
+        expect(sh.SH_SHOTS.filter(s => s.themes.length === 1).map(s => s.stem)).toEqual([`sh-strix-checks-session`])
     })
 
     it(`says what must be on screen and describes it without numbers`, () => {

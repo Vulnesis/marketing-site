@@ -12,8 +12,8 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const policiesShots: ShowcaseShot[] = [
-    { name: 'triage-policy-spot', width: 2400, height: 1688, alt: 'The Remediation Policy page in the Resolve Platform. It shows the standard in force and cards for published standards such as a baseline CVSS policy, CISA BOD 19-02, Essential Eight and FedRAMP, each with days to remediate by severity and an adopt button.' },
-    { name: 'suppression-policies-spot', width: 2400, height: 1688, alt: 'The Suppression Policies page in the Resolve Platform. A chart shows when rules expire by month, beside a panel of what the rules cover. Below it, filters for active, expiring in 14 days, expired and inactive rules sit above a table of rules grouped by repository.' },
+    { name: 'triage-policy-spot-v2', width: 2400, height: 1688, alt: 'The Remediation Policy page in the Resolve Platform. It shows the standard in force and cards for published standards such as a baseline CVSS policy, CISA BOD 19-02, Essential Eight and FedRAMP, each with days to remediate by severity and an adopt button.' },
+    { name: 'suppression-policies-spot-v2', width: 2400, height: 1688, alt: 'The Suppression Policies page in the Resolve Platform. A chart shows when rules expire by month, beside a panel of what the rules cover. Below it, filters for active, expiring in 14 days, expired and inactive rules sit above a table of rules grouped by repository.' },
 ]
 
 let observer: IntersectionObserver | null = null

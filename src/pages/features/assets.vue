@@ -14,7 +14,7 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const assetsShots: ShowcaseShot[] = [
-    { name: 'graph', alt: 'The Tech Stack Graph page in the Resolve Platform. A dense node graph links repositories, packages and services, with node type filters across the top and a detail panel open on one repository showing its branch, scan history and cross-repo connections.' },
+    { name: 'graph-v2', alt: 'The Tech Stack Graph page in the Resolve Platform. A node graph links a repository to what its scans found, with node type filters and organisation metrics across the top and a detail panel open on the repository showing its branch, commit and what the graph holds for it.' },
     { name: 'repositories-inspector-spot', width: 2400, height: 1688, alt: 'The Repositories page in the Resolve Platform. A count of repositories in the estate sits above a weekly chart of scans and a filterable list, with the selected repository open in an inspector showing its scan state, open findings and last scan.' },
 ]
 

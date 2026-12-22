@@ -9,8 +9,8 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const aiBomShots: ShowcaseShot[] = [
-    { name: 'ai-inventory', alt: 'The AI Inventory page in the Resolve Platform. A summary row counts repositories, tools, MCP servers and models, and tabs switch between declared, observed and compliance views. Below it, each repository lists the tools, SDKs and models found in its latest snapshot.' },
-    { name: 'ai-inventory-detail-spot', width: 2400, height: 1688, alt: 'An AI inventory snapshot for one repository in the Resolve Platform. Tiles count components, AI agents, SDKs, models and evidence. Below, the AI coding agents found, such as opencode with its publisher and config evidence, and the AI SDKs and frameworks, such as Cloudflare Workers AI and OpenAI.' },
+    { name: 'ai-inventory-v2', alt: 'The AI Inventory page in the Resolve Platform. A summary row counts repositories, tools, MCP servers and models, and tabs switch between declared, observed and compliance views. Below it, each repository lists the tools, SDKs and models found in its latest snapshot.' },
+    { name: 'ai-inventory-detail-spot-v2', width: 2400, height: 1688, alt: 'An AI inventory snapshot for one repository in the Resolve Platform. Tiles count components, AI agents, SDKs, models and evidence. Below, filters show what the AI Firewall allows, denies and leaves ungoverned, then the AI coding agents found with their publisher and file evidence, and the AI SDKs and frameworks, such as the Vercel AI SDK.' },
 ]
 
 const ga4 = useGA4()

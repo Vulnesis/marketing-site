@@ -17,7 +17,7 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const virtualPatchingShots: ShowcaseShot[] = [
-    { name: 'virtual-patching', alt: 'The Virtual Patching page in the Resolve Platform. A rules cart sits beside tabs for your feeds, virtual patches, snort rules and web application firewalls. The feeds panel lists published feeds by format, and a detail panel shows a feed\'s rule count, publish date and schema.' },
+    { name: 'virtual-patching-v2', alt: 'The Virtual Patching page in the Resolve Platform. A rules cart sits beside tabs for your feeds, virtual patches, Snort rules and web application firewalls. Below it, the rule formats are grouped in the order a request meets them (edge, sensor, web server), and a bar splits your published feeds by format.' },
 ]
 const ga4 = useGA4()
 

@@ -36,9 +36,9 @@ describe('MarketingShot', () => {
 
         app.vuetify.theme.global.name.value = 'dark'
 
-        const w = mountReal(MarketingShot, { app, props: { name: 'jail-spot', alt, theme: 'light' } })
+        const w = mountReal(MarketingShot, { app, props: { name: 'jail-spot-v2', alt, theme: 'light' } })
 
-        expect(w.find('img').attributes('src')).toBe(`${BASE}/jail-spot-light.webp`)
+        expect(w.find('img').attributes('src')).toBe(`${BASE}/jail-spot-v2-light.webp`)
         w.unmount()
     })
 

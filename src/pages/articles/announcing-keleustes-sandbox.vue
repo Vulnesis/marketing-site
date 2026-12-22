@@ -28,7 +28,7 @@ const GA_LABEL = `article_pix_sandbox_launch`
 const MARKETING = `https://vulnes.is/marketing/images`
 
 const shots = {
-    riskStrategy: `${MARKETING}/risk-strategy-spot-light.webp`,
+    riskStrategy: `${MARKETING}/risk-strategy-spot-v2-light.webp`,
     campaign: `${MARKETING}/campaign-detail-spot-light.webp`,
     findings: `${MARKETING}/findings-spot-light.webp`,
     graph: `/images/screens/tech-stack-graph.webp`,
@@ -314,15 +314,15 @@ const cosignCmd = `cosign verify-blob-attestation \\
                     </div>
                     <div class="stack">
                         <div class="frame stack__back">
-                            <div class="frame-bar"><i /><i /><i /><div class="frame-url">vulnes.is/resolve/risk-strategy</div></div>
+                            <div class="frame-bar"><i /><i /><i /><div class="frame-url">resolve.vulnes.is/settings/risk-prioritization</div></div>
                             <img class="shot" :src="shots.riskStrategy" alt="Risk Prioritization page in the Resolve Platform, showing ordered rules across vendor CVSS, EPSS and exploit evidence" loading="lazy">
                         </div>
                         <div class="frame stack__mid">
-                            <div class="frame-bar"><i /><i /><i /><div class="frame-url">vulnes.is/resolve/campaigns</div></div>
+                            <div class="frame-bar"><i /><i /><i /><div class="frame-url">resolve.vulnes.is/campaigns</div></div>
                             <img class="shot" :src="shots.campaign" alt="A remediation campaign in the Resolve Platform with verified closures and burndown" loading="lazy">
                         </div>
                         <div class="frame floaty stack__front">
-                            <div class="frame-bar"><i /><i /><i /><div class="frame-url">vulnes.is/resolve/findings</div></div>
+                            <div class="frame-bar"><i /><i /><i /><div class="frame-url">resolve.vulnes.is/findings</div></div>
                             <img class="shot" :src="shots.findings" alt="What to fix first: every open finding ranked by the organisation's strategy" loading="lazy">
                         </div>
                     </div>
@@ -502,7 +502,7 @@ const cosignCmd = `cosign verify-blob-attestation \\
 
                 <div class="graph-shot">
                     <div class="frame">
-                        <div class="frame-bar"><i /><i /><i /><div class="frame-url">vulnes.is/resolve/graph · Tech Stack Graph</div></div>
+                        <div class="frame-bar"><i /><i /><i /><div class="frame-url">resolve.vulnes.is/graph · Tech Stack Graph</div></div>
                         <img class="shot" :src="shots.graph" alt="The Tech Stack Graph in the Resolve Platform: repositories, packages and findings linked as one graph" loading="lazy">
                     </div>
                     <div class="lens">

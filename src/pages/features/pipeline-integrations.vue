@@ -150,7 +150,7 @@ onUnmounted(() => {
                             class="fr-frame__bar"
                             aria-hidden="true"
                         >
-                            <i /><i /><i /><span class="fr-frame__url">app.vulnes.is/resolve/coverage</span>
+                            <i /><i /><i /><span class="fr-frame__url">resolve.vulnes.is/reports/coverage</span>
                         </div>
                         <MarketingShot
                             name="coverage-overview-spot"

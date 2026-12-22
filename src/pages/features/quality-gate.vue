@@ -18,7 +18,7 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const qualityGateShots: ShowcaseShot[] = [
-    { name: 'quality-gate', alt: 'The Quality Gate page in the Resolve Platform. The left side has severity threshold and exploit maturity controls and dependency switches such as block malware, block end of life and block unpinned. The right side lists ten sample dependencies marked pass or fail with the reason for each.' },
+    { name: 'quality-gate-v2', alt: 'The Quality Gate page in the Resolve Platform. The left side has severity threshold and exploit maturity controls and dependency switches such as block malware, block end of life and block unpinned. The right side lists ten sample dependencies marked pass or fail with the reason for each.' },
 ]
 
 const ga4 = useGA4()

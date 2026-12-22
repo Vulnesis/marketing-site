@@ -25,7 +25,7 @@ import { DOCS } from '@/shared/docs-links'
 import { VDB_SOURCES } from '@shared/marketing-counts'
 
 const riskShots: ShowcaseShot[] = [
-    { name: 'risk-strategy-spot', width: 2400, height: 1688, alt: 'The Risk Prioritization page in the Resolve Platform, marked as sample data. The same findings are ranked three ways side by side: by vendor CVSS, by EPSS, and by the organisation\'s own Exploit driven strategy, with lines joining each finding across the three columns.' },
+    { name: 'risk-strategy-spot-v2', width: 2400, height: 1688, alt: 'The Risk Prioritization page in the Resolve Platform, marked as sample data. The same findings are ranked three ways side by side: by vendor CVSS, by EPSS, and by the organisation\'s own Exploit driven strategy, with lines joining each finding across the three columns.' },
 ]
 
 // Marketing routes always render light (src/shared/app-theme.ts), so this page

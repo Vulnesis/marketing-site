@@ -327,7 +327,7 @@ const faqs = [
                     <figure class="mk-frame tmf-hero-shot">
                         <div class="mk-frame__bar">
                             <i /><i /><i />
-                            <span class="mk-frame__url">vulnes.is/resolve/threat-model</span>
+                            <span class="mk-frame__url">resolve.vulnes.is/threat-model</span>
                         </div>
                         <img
                             :src="threatModelScreenshot"
@@ -360,7 +360,7 @@ const faqs = [
                         <figure class="mk-frame">
                             <div class="mk-frame__bar">
                                 <i /><i /><i />
-                                <span class="mk-frame__url">vulnes.is/resolve/graph</span>
+                                <span class="mk-frame__url">resolve.vulnes.is/graph</span>
                             </div>
                             <img
                                 :src="graphScreenshot"
@@ -635,7 +635,7 @@ const faqs = [
                         <figure class="mk-frame mk-frame--dark">
                             <div class="mk-frame__bar">
                                 <i /><i /><i />
-                                <span class="mk-frame__url">vulnes.is/resolve/threat-model</span>
+                                <span class="mk-frame__url">resolve.vulnes.is/threat-model</span>
                             </div>
                             <img
                                 :src="threatModelCampaignsScreenshot"

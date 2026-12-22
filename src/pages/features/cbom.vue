@@ -9,8 +9,8 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const cbomShots: ShowcaseShot[] = [
-    { name: 'crypto-inventory', alt: 'The Crypto Inventory page in the Resolve Platform. Repositories are listed with their latest snapshot, counts of algorithms, certificates and libraries, red quantum-vulnerable and amber deprecated badges, and a post-quantum readiness bar.' },
-    { name: 'crypto-inventory-detail-spot', width: 2400, height: 1688, alt: 'A cryptography inventory snapshot for one repository in the Resolve Platform. A post-quantum readiness bar sits above counts of quantum-vulnerable, deprecated, hybrid and quantum-safe assets and a row of national compliance lenses, with the detected algorithms listed below.' },
+    { name: 'crypto-inventory-v2', alt: 'The Crypto Inventory page in the Resolve Platform. Repositories are listed with their latest snapshot, counts of algorithms, certificates and libraries, red quantum-vulnerable and amber deprecated badges, and a post-quantum readiness bar.' },
+    { name: 'crypto-inventory-detail-spot-v2', width: 2400, height: 1688, alt: 'A cryptography inventory snapshot for one repository in the Resolve Platform. A post-quantum readiness bar sits above counts of quantum-vulnerable, deprecated, hybrid and quantum-safe assets and a row of national compliance lenses, with the detected algorithms listed below.' },
 ]
 
 const ga4 = useGA4()

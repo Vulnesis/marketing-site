@@ -9,7 +9,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { DOCS } from '@/shared/docs-links'
 
-const cbomScreenshot = 'https://vulnes.is/marketing/images/crypto-inventory-detail-spot-light.webp'
+const cbomScreenshot = 'https://vulnes.is/marketing/images/crypto-inventory-detail-spot-v2-light.webp'
 
 const article = articles.find(a => a.slug === `announcing-cbom`)
 

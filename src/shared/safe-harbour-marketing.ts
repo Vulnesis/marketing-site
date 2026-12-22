@@ -49,7 +49,7 @@ const AXIOS_TABLE = { name: `safe-harbour-axios-table`, width: 2200, height: 100
 
 export const SH_SHOTS: ShShotSpec[] = [
     {
-        stem: `sh-containers`,
+        stem: `sh-containers-v2`,
         route: `/resolve/safe-harbour?lens=containers`,
         section: `in-the-console`,
         mustShow: `The Containers lens with the estate summary, the safety band counts today and after, and several images listed with a recommendation each`,
@@ -60,7 +60,7 @@ export const SH_SHOTS: ShShotSpec[] = [
         placeholder: { name: `containers-spot`, width: 2400, height: 1688, alt: `The container findings page in the Resolve Platform, with each image and the hardening issues found in its Dockerfile.` },
     },
     {
-        stem: `sh-image-compare`,
+        stem: `sh-image-compare-v2`,
         route: `/resolve/safe-harbour/image/:uuid`,
         section: `home`,
         mustShow: `The Compare step with hardened candidates side by side, each with its match type, safety score and what it removes`,
@@ -71,27 +71,25 @@ export const SH_SHOTS: ShShotSpec[] = [
         placeholder: AXIOS_TABLE,
     },
     {
-        stem: `sh-image-verdict`,
+        stem: `sh-image-verdict-v2`,
         route: `/resolve/safe-harbour/image/:uuid`,
         section: `pillar-base-image`,
         mustShow: `The safety dial with its band, the signature, vendor claim and SLSA pills, and the list of what you will have to change`,
-        alt: `The Verdict step of an image page, with a safety dial and its band, pills for the signature, whether the vendor claim matches what Vulnesis found and the SLSA level, and a list of what moving to the recommended base will change.`,
+        alt: `The Verdict step of an image page, with the safety dial of the base in use today beside the recommended base, the known vulnerabilities the move removes, notes on the signature and on what the vendor claim misses, and a list of what will have to change.`,
         width: 2880,
         height: 1800,
         themes: [`light`, `dark`],
         placeholder: { name: `safe-harbour-axios-spot`, width: 2400, height: 1688, alt: `The dependency page for npm axios in the Resolve Platform, with the Safe Harbour versions marked against every release.` },
     },
     {
-        stem: `sh-migrate-plan`,
+        stem: `sh-migrate-plan-v2`,
         route: `/resolve/safe-harbour/image/:uuid/migrate#safest`,
         section: `migration-plan`,
         mustShow: `The Your plan rail with its five steps and files to commit, the policy tabs, and the Dockerfile change with FROM pinned by digest`,
-        alt: `The migration plan for one image, with a rail that tracks the steps and lists the files to commit, tabs for each version policy, and the new Dockerfile with its base pinned by digest and its install lines pinned under the chosen policy.`,
+        alt: `The migration plan for one image, with a rail that tracks the steps and lists the files to commit, beside the new Dockerfile line with its base pinned by digest and the settings for registry access and CI.`,
         width: 2880,
         height: 1800,
-        // The published sh-migrate-plan-dark.webp is a light capture (the sync's --verify flags it), so the slot is
-        // pinned to light until a real dark capture lands under a new stem.
-        themes: [`light`],
+        themes: [`light`, `dark`],
         placeholder: { name: `packages-spot`, width: 2400, height: 1688, alt: `The Packages page in the Resolve Platform, with packages ranked across your scans and one open in an inspector with its versions, vulnerabilities and where it is used.` },
     },
     {
@@ -156,7 +154,7 @@ export const HOME_SH = {
     eyebrow: `Resolve Platform · Safe Harbour`,
     h2: `Start from a hardened base, not an endless patch queue.`,
     lede: `Most findings arrive with the base image and the versions you pinned. Safe Harbour moves both to sources with no known vulnerability, exploit or malware report, so those findings never arrive and the weekly patch run gets shorter.`,
-    shot: `sh-image-compare`,
+    shot: `sh-image-compare-v2`,
     badge: { label: `Safe Harbour`, value: `Hardened base`, note: `same runtime, libc and release, signed and verified` },
     pix: `Strix finds out why the checks failed on a Safe Harbour pull request, and upgrades a package to its Safe Harbour pick in a repository that uses it.`,
     links: [

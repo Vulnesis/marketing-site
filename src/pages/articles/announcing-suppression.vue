@@ -13,7 +13,7 @@ import { DOCS } from '@/shared/docs-links'
 const article = articles.find(a => a.slug === `announcing-suppression`)
 
 const suppressionShots: ShowcaseShot[] = [
-    { name: 'suppression-policies-spot', width: 2400, height: 1688, alt: 'The Suppression Policies page in the Resolve Platform. A chart shows when rules expire by month, beside a panel of what the rules cover. Below it, filters for active, expiring in 14 days, expired and inactive rules sit above a table of rules grouped by repository.' },
+    { name: 'suppression-policies-spot-v2', width: 2400, height: 1688, alt: 'The Suppression Policies page in the Resolve Platform. A chart shows when rules expire by month, beside a panel of what the rules cover. Below it, filters for active, expiring in 14 days, expired and inactive rules sit above a table of rules grouped by repository.' },
 ]
 
 const ga4 = useGA4()

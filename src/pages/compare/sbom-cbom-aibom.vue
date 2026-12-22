@@ -25,8 +25,8 @@ import { onMounted, onUnmounted } from 'vue'
 import MarketingShowcase, { type ShowcaseShot } from '@/components/marketing/marketing-showcase.vue'
 
 const bomShots: ShowcaseShot[] = [
-    { name: 'ai-inventory-snapshot-spot', width: 2400, height: 1688, alt: 'An AI Bill of Materials page in the Resolve Platform for one repository. A strip of snapshots sits above tiles counting components, AI assets, SDKs, models and evidence.' },
-    { name: 'crypto-inventory-snapshot-spot', width: 2400, height: 1688, alt: 'A Cryptography Bill of Materials page in the Resolve Platform for one repository. A strip of snapshots sits above tiles counting components, algorithms, certificates, libraries and evidence, with a post-quantum readiness bar.' },
+    { name: 'ai-inventory-snapshot-spot-v2', width: 2400, height: 1688, alt: 'An AI Bill of Materials page in the Resolve Platform for one repository. A strip of snapshots sits above tiles counting components, AI agents, SDKs, models and evidence, with the AI coding agents found listed below.' },
+    { name: 'crypto-inventory-snapshot-spot-v2', width: 2400, height: 1688, alt: 'A Cryptography Bill of Materials page in the Resolve Platform for one repository. A strip of snapshots sits above tiles counting components, algorithms, certificates, libraries and evidence, with a post-quantum readiness bar.' },
 ]
 const ga4 = useGA4()
 

@@ -26,7 +26,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { DOCS } from '@/shared/docs-links'
 
 const jailShots: ShowcaseShot[] = [
-    { name: 'jail-spot', width: 2400, height: 1688, alt: 'The Release Jails page in the Resolve Platform. Policy status shows enforcing, with enforcement set to enforce, stale or missing evidence set to fail and a staleness window of seven days. Below, a table of sample repositories shows what CI would report for each.' },
+    { name: 'jail-spot-v2', width: 2400, height: 1688, alt: 'The Release Jails page in the Resolve Platform. Policy status shows enforcing, with enforcement set to enforce, stale or missing evidence set to fail and a staleness window of seven days. Below, a table of sample repositories shows what CI would report for each.' },
 ]
 
 // Marketing routes always render light (src/shared/app-theme.ts), so this page

@@ -15,7 +15,7 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { axisTextColour, categoricalColours, gridlineColour, resolveToken } from '@shared/marketing-chart-palette'
 
 const kevShots: ShowcaseShot[] = [
-    { name: 'kev-spot', width: 2400, height: 1688, alt: 'The KEV Watch page in the Resolve Platform. A count of known exploited vulnerabilities that affect your estate sits above a list of CVEs, with the CISA, ENISA and Vulnesis catalogues as filters and the selected CVE open to show its dates, vendor, product and ransomware use.' },
+    { name: 'kev-spot-v2', width: 2400, height: 1688, alt: 'The KEV Watch page in the Resolve Platform. A count of known exploited CVEs, split by the list that carries each one, sits above a list of CVEs with the CISA, ENISA, Vulnesis and VulnCheck catalogues as filters and the selected CVE open to show its source and dates.' },
 ]
 const ga4 = useGA4()
 const vdbStore = useVdbConsoleStore()

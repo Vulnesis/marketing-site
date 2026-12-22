@@ -226,7 +226,7 @@ onUnmounted(() => {
                             class="fr-frame__bar"
                             aria-hidden="true"
                         >
-                            <i /><i /><i /><span class="fr-frame__url">app.vulnes.is/resolve/sca/finding</span>
+                            <i /><i /><i /><span class="fr-frame__url">resolve.vulnes.is/sca/finding</span>
                         </div>
                         <MarketingShot
                             name="reachability-finding-spot"

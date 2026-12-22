@@ -9,7 +9,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { DOCS } from '@/shared/docs-links'
 
-const aiBomScreenshot = 'https://vulnes.is/marketing/images/ai-inventory-detail-spot-light.webp'
+const aiBomScreenshot = 'https://vulnes.is/marketing/images/ai-inventory-detail-spot-v2-light.webp'
 const article = articles.find(a => a.slug === `announcing-ai-bom`)
 
 const ga4 = useGA4()
@@ -164,7 +164,7 @@ const runsNote = 'Authenticated upload posts to POST /v2/cli.ai-bom and lands in
                     <img
                         v-zoom-image
                         :src="aiBomScreenshot"
-                        alt="An AI inventory snapshot for one repository in the Resolve Platform. Tiles count components, AI agents, SDKs, models and evidence. Below, the AI coding agents found, such as opencode with its publisher and config evidence, and the AI SDKs and frameworks, such as Cloudflare Workers AI and OpenAI."
+                        alt="An AI inventory snapshot for one repository in the Resolve Platform. Tiles count components, AI agents, SDKs, models and evidence. Below, filters show what the AI Firewall allows, denies and leaves ungoverned, then the AI coding agents found with their publisher and file evidence, and the AI SDKs and frameworks, such as the Vercel AI SDK."
                         class="showcase__img"
                         width="2400"
                         height="1688"

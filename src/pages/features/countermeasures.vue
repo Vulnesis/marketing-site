@@ -17,8 +17,8 @@ import { onMounted, onUnmounted } from 'vue'
 import { DOCS } from '@/shared/docs-links'
 
 const countermeasureShots: ShowcaseShot[] = [
-    { name: 'countermeasures-catalogue-spot', alt: 'The Countermeasures page in the Resolve Platform. A cart counter and three tabs (Your Feeds, Countermeasures, YARA Rules) sit above four format groups (Sigma, YARA, STIX 2.1, OpenIOC), a searchable rule list, and the open Sigma rule with its confidence, what it catches, and Add to the cart, Copy rule and Download buttons.' },
-    { name: 'countermeasures-yara-spot', alt: 'The YARA Rules tab of Countermeasures. A searchable list of YARA rules sits beside the open rule, which shows its source repository, the CVEs it is linked to, what it matches, and an Add to the cart button.' },
+    { name: 'countermeasures-catalogue-spot-v2', width: 2400, height: 1688, alt: 'The Countermeasures page in the Resolve Platform. Four format groups (Sigma, YARA, STIX 2.1, OpenIOC) sit above a searchable rule list, with one YARA rule open to show its confidence, what it catches, how to start it safely, and Add to the cart, Copy rule and Download buttons.' },
+    { name: 'countermeasures-yara-spot-v2', width: 2400, height: 1688, alt: 'The YARA Rules tab of Countermeasures. A searchable list of YARA rules sits beside the open rule, which shows its source repository, the CVE it is linked to, its author and source file, the rule text, and an Add to the cart button.' },
 ]
 const ga4 = useGA4()
 

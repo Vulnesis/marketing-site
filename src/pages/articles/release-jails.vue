@@ -14,7 +14,7 @@ import { useRouter } from 'vue-router'
 import MarketingShowcase, { type ShowcaseShot } from '@/components/marketing/marketing-showcase.vue'
 
 const jailShots: ShowcaseShot[] = [
-    { name: 'jail-spot', width: 2400, height: 1688, alt: 'The Release Jails page in the Resolve Platform. Policy status shows enforcing, with enforcement set to enforce, stale or missing evidence set to fail and a staleness window of seven days. Below, a table of sample repositories shows what CI would report for each.' },
+    { name: 'jail-spot-v2', width: 2400, height: 1688, alt: 'The Release Jails page in the Resolve Platform. Policy status shows enforcing, with enforcement set to enforce, stale or missing evidence set to fail and a staleness window of seven days. Below, a table of sample repositories shows what CI would report for each.' },
 ]
 const ga4 = useGA4()
 const router = useRouter()

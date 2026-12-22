@@ -194,7 +194,7 @@ const matrixPackages = [
                 id="in-the-console"
                 tone="sand"
             >
-                <ShShot stem="sh-containers" />
+                <ShShot stem="sh-containers-v2" />
             </MkBand>
 
             <!-- Executive summary + pillar overview -->
@@ -295,7 +295,7 @@ const matrixPackages = [
                         </ul>
                     </div>
                     <div class="sp-split__media">
-                        <ShShot stem="sh-image-verdict" />
+                        <ShShot stem="sh-image-verdict-v2" />
                     </div>
                 </div>
             </MkBand>
@@ -350,7 +350,7 @@ const matrixPackages = [
                         </li>
                     </ol>
                     <div class="sp-split__media sp-split__media--stack">
-                        <ShShot stem="sh-migrate-plan" />
+                        <ShShot stem="sh-migrate-plan-v2" />
                         <ShShot stem="sh-built-runs" />
                     </div>
                 </div>

@@ -12,7 +12,7 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const secretsShots: ShowcaseShot[] = [
-    { name: 'secrets', alt: 'The Secrets Scanner page in the Resolve Platform. A tile counts open secret findings, a weekly chart shows how many were discovered, and a table lists each secret with severity, type, file, repository and triage state.' },
+    { name: 'secrets-v2', alt: 'The Secrets Scanner page in the Resolve Platform. Tiles count open and aged secret findings, a weekly chart splits them by severity, and filters by severity and triage state sit above a table that lists each secret with its rule and file.' },
 ]
 
 const ga4 = useGA4()

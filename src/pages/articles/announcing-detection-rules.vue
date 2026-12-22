@@ -8,7 +8,7 @@ import { useGA4 } from '@shared/ga4-client'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-const detectionRulesScreenshot = 'https://vulnes.is/marketing/images/virtual-patching-spot-light.webp'
+const detectionRulesScreenshot = 'https://vulnes.is/marketing/images/virtual-patching-spot-v2-light.webp'
 
 const article = articles.find(a => a.slug === `announcing-detection-rules`)
 
@@ -149,7 +149,7 @@ const comparisonRows = [
                     <img
                         v-zoom-image
                         :src="detectionRulesScreenshot"
-                        alt="The Virtual Patching page in the Resolve Platform. A rules cart sits beside tabs for your feeds, virtual patches, snort rules and web application firewalls. The feeds panel lists published feeds by format, and a detail panel shows a feed's rule count, publish date and schema."
+                        alt="The Virtual Patches tab of the Virtual Patching page in the Resolve Platform. Format groups for the edge, the sensor and the web server sit above a searchable list of blocking rules, with one Suricata rule open to show what it catches, how to start it safely, its confidence and false positive risk, and buttons to add it to the cart, copy it or download it."
                         class="fig__img"
                         width="2400"
                         height="1688"
@@ -167,8 +167,8 @@ const comparisonRows = [
                     id="showcase-caption"
                     class="fig__caption"
                 >
-                    The Virtual Patching page, where detection rules now live: published feeds by format, with
-                    each feed's rule count, publish date and schema, so "is there a detection for this?" is
+                    The Virtual Patching page, where detection rules now live: every rule with what it
+                    catches, its confidence and how to start it safely, so "is there a detection for this?" is
                     answered before anyone asks.
                 </figcaption>
             </figure>

@@ -67,10 +67,10 @@ const sources: Source[] = [
                     class="fr-frame__bar"
                     aria-hidden="true"
                 >
-                    <i /><i /><i /><span class="fr-frame__url">app.vulnes.is/ai-inventory</span>
+                    <i /><i /><i /><span class="fr-frame__url">resolve.vulnes.is/ai-inventory</span>
                 </div>
                 <MarketingShot
-                    name="ai-inventory-detail-spot"
+                    name="ai-inventory-detail-spot-v2"
                     theme="light"
                     frame="bare"
                     :width="2400"

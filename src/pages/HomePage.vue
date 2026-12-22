@@ -54,7 +54,7 @@ import { BROWSER_ID_SCHEME_COUNT, CICD_PLATFORM_COUNT, VDB_SOURCES } from '@shar
 // /platform, /vdb, /open-source, /features/sca, /integrations and /features/ai.
 const shot = (file: string): string => `https://vulnes.is/marketing/images/${file}`
 
-const riskStrategyScreenshot = shot('risk-strategy-spot-light.webp')
+const riskStrategyScreenshot = shot('risk-strategy-spot-v2-light.webp')
 const euCraReportScreenshot = shot('eu-cra-overview-spot-light.webp')
 const scannerCoverageScreenshot = shot('coverage-overview-spot-light.webp')
 const reachabilityScreenshot = shot('reachability-finding-spot-light.webp')
@@ -326,11 +326,11 @@ interface PlatformShot {
 }
 
 const platformShots: PlatformShot[] = [
-    { title: 'Detection rulesets', to: '/features/virtual-patching', image: shot('virtual-patching-spot-light.webp'), alt: 'Virtual Patching feeds and rule cart' },
+    { title: 'Detection rulesets', to: '/features/virtual-patching', image: shot('virtual-patching-spot-v2-light.webp'), alt: 'Virtual Patching rules with one open' },
     { title: 'Remediation campaigns', to: '/features/campaigns', image: shot('campaign-detail-spot-light.webp'), alt: 'A remediation campaign with verified closures' },
-    { title: 'AI bill of materials', to: '/features/ai-bom', image: shot('ai-inventory-detail-spot-light.webp'), alt: 'AI inventory snapshot for one repository' },
-    { title: 'Cryptography BOM', to: '/features/cbom', image: shot('crypto-inventory-detail-spot-light.webp'), alt: 'Cryptography inventory with post-quantum readiness' },
-    { title: 'Release jails', to: '/features/jails', image: shot('jail-spot-light.webp'), alt: 'Release jail policy settings' },
+    { title: 'AI bill of materials', to: '/features/ai-bom', image: shot('ai-inventory-detail-spot-v2-light.webp'), alt: 'AI inventory snapshot for one repository' },
+    { title: 'Cryptography BOM', to: '/features/cbom', image: shot('crypto-inventory-detail-spot-v2-light.webp'), alt: 'Cryptography inventory with post-quantum readiness' },
+    { title: 'Release jails', to: '/features/jails', image: shot('jail-spot-v2-light.webp'), alt: 'Release jail policy settings' },
     { title: 'Threat modelling', to: '/features/threat-model', image: shot('threat-model-path-spot-light.webp'), alt: 'Threat model with attack paths' },
     { title: 'Transparency exchange', to: '/features/transparency-exchange', image: shot('tea-insights-spot-light.webp'), alt: 'TEA Explorer insights' },
     { title: 'Exposure reporting', to: '/features/reports', image: shot('exposure-report-screenshot.png'), alt: 'Exposure and remediation performance report' },
@@ -723,8 +723,8 @@ onUnmounted(() => {
                 </div>
                 <div class="hm-split hm-categories__proof">
                     <div class="hm-frame hm-categories__shot reveal-on-scroll">
-                        <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">vulnes.is/resolve/risk-strategy</span></div>
-                        <img v-zoom-image :src="riskStrategyScreenshot" alt="The Risk Prioritization page: the same findings ranked by vendor CVSS, by EPSS and by the organisation's own Exploit driven strategy, with lines joining each finding across the columns" loading="lazy" width="2880" height="1800">
+                        <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">resolve.vulnes.is/settings/risk-prioritization</span></div>
+                        <img v-zoom-image :src="riskStrategyScreenshot" alt="The Risk Prioritization page: the same findings ranked by vendor CVSS, by EPSS and by the organisation's own Exploit driven strategy, with lines joining each finding across the columns" loading="lazy" width="2400" height="1688">
                     </div>
                     <p class="hm-pullquote reveal-on-scroll">Drag a rule above another and every open finding re-tiers against it, in the order your organisation decides.</p>
                 </div>
@@ -916,8 +916,8 @@ onUnmounted(() => {
                         </div>
                     </div>
                     <div class="hm-frame hm-split__media hm-split__media--wide reveal-on-scroll">
-                        <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">vulnes.is/resolve/eu-cra</span></div>
-                        <img v-zoom-image :src="euCraReportScreenshot" alt="The EU Cyber Resilience Act report with a statutory countdown, readiness bars for each annex section and a requirements queue" loading="lazy" width="2880" height="1800">
+                        <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">resolve.vulnes.is/reports/eu-cra</span></div>
+                        <img v-zoom-image :src="euCraReportScreenshot" alt="The EU Cyber Resilience Act report with a statutory countdown, readiness bars for each annex section and a requirements queue" loading="lazy" width="2400" height="1688">
                     </div>
                 </div>
                 <div class="hm-reports reveal-on-scroll">
@@ -1030,8 +1030,8 @@ onUnmounted(() => {
                         <RouterLink to="/integrations#ecosystem" class="hm-lk hm-lk--mint hm-lk--spaced reveal-on-scroll" @click="trackLink('integrations_ecosystem', 'enterprise')">See every integration and ecosystem</RouterLink>
                     </div>
                     <div class="hm-frame hm-split__media hm-split__media--wide reveal-on-scroll">
-                        <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">vulnes.is/resolve/coverage</span></div>
-                        <img v-zoom-image :src="scannerCoverageScreenshot" alt="The scan coverage report with a heatmap of volume, reach and recency for each scanner category, each with an active, stale or no coverage status" loading="lazy" width="2880" height="1800">
+                        <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">resolve.vulnes.is/reports/coverage</span></div>
+                        <img v-zoom-image :src="scannerCoverageScreenshot" alt="The scan coverage report with a heatmap of volume, reach and recency for each scanner category, each with an active, stale or no coverage status" loading="lazy" width="2400" height="1688">
                     </div>
                 </div>
 
