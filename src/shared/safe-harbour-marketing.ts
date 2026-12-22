@@ -32,20 +32,15 @@ export interface ShStep extends ShItem {
 
 /**
  * Captures of the Safe Harbour workspace, published as `<stem>-<theme>.webp` (whole window,
- * 2880 by 1800) to vdb-manager `terraform/marketing-images/`. Until a file is there the slot
- * draws its placeholder (an older capture named in `placeholder`), so a page never shows a
- * broken image. A capture that changes later gets a new stem: the bucket caches for a day.
+ * 2880 by 1800) to vdb-manager `terraform/marketing-images/`. Publish the file before adding
+ * its spec here: the slot draws it from the first paint. A capture that changes later gets a
+ * new stem: the bucket caches for a day.
  */
 export interface ShShotSpec extends SfShotSpec {
-
-    /** The published capture the slot shows until this one lands, and its size. */
-    placeholder: { name: string; width: number; height: number; alt: string }
 
     /** Taken by hand, because the capture script cannot reach it (a live session has no fixed address). */
     byHand?: boolean
 }
-
-const AXIOS_TABLE = { name: `safe-harbour-axios-table`, width: 2200, height: 1000, alt: `The version safety matrix for npm axios, with the clean releases marked Safe Harbour and the Latest, Safest and Stable picks on one row.` }
 
 export const SH_SHOTS: ShShotSpec[] = [
     {
@@ -57,7 +52,6 @@ export const SH_SHOTS: ShShotSpec[] = [
         width: 2880,
         height: 1800,
         themes: [`light`, `dark`],
-        placeholder: { name: `containers-spot`, width: 2400, height: 1688, alt: `The container findings page in the Resolve Platform, with each image and the hardening issues found in its Dockerfile.` },
     },
     {
         stem: `sh-image-compare-v2`,
@@ -68,7 +62,6 @@ export const SH_SHOTS: ShShotSpec[] = [
         width: 2880,
         height: 1800,
         themes: [`light`, `dark`],
-        placeholder: AXIOS_TABLE,
     },
     {
         stem: `sh-image-verdict-v2`,
@@ -79,7 +72,6 @@ export const SH_SHOTS: ShShotSpec[] = [
         width: 2880,
         height: 1800,
         themes: [`light`, `dark`],
-        placeholder: { name: `safe-harbour-axios-spot`, width: 2400, height: 1688, alt: `The dependency page for npm axios in the Resolve Platform, with the Safe Harbour versions marked against every release.` },
     },
     {
         stem: `sh-migrate-plan-v2`,
@@ -90,7 +82,6 @@ export const SH_SHOTS: ShShotSpec[] = [
         width: 2880,
         height: 1800,
         themes: [`light`, `dark`],
-        placeholder: { name: `packages-spot`, width: 2400, height: 1688, alt: `The Packages page in the Resolve Platform, with packages ranked across your scans and one open in an inspector with its versions, vulnerabilities and where it is used.` },
     },
     {
         stem: `sh-built-runs`,
@@ -101,7 +92,6 @@ export const SH_SHOTS: ShShotSpec[] = [
         width: 2880,
         height: 1800,
         themes: [`light`, `dark`],
-        placeholder: { name: `containers-spot`, width: 2400, height: 1688, alt: `The container findings page in the Resolve Platform, with each image and the hardening issues found in its Dockerfile.` },
     },
     {
         stem: `sh-packages`,
@@ -112,7 +102,6 @@ export const SH_SHOTS: ShShotSpec[] = [
         width: 2880,
         height: 1800,
         themes: [`light`, `dark`],
-        placeholder: AXIOS_TABLE,
     },
     {
         stem: `sh-strix-checks`,
@@ -123,7 +112,6 @@ export const SH_SHOTS: ShShotSpec[] = [
         width: 2880,
         height: 1800,
         themes: [`light`, `dark`],
-        placeholder: { name: `safe-harbour-axios-spot`, width: 2400, height: 1688, alt: `The dependency page for npm axios in the Resolve Platform, with the Safe Harbour versions marked against every release.` },
     },
     {
         // Agentic Fix, live: the session the migration plan's Open the pull request button started.
@@ -136,7 +124,6 @@ export const SH_SHOTS: ShShotSpec[] = [
         height: 1656,
         themes: [`dark`],
         byHand: true,
-        placeholder: { name: `belai-sessions-spot-v2`, width: 2400, height: 1688, alt: `Agent sessions in the Resolve Platform, each with its agent, the card it worked on and when it ended.` },
     },
 ]
 

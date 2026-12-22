@@ -75,15 +75,11 @@ describe(`links`, () => {
 })
 
 describe(`screenshots`, () => {
-    it(`requests each capture once, with a placeholder already published`, () => {
+    it(`requests each capture once`, () => {
         const stems = sh.SH_SHOTS.map(s => s.stem)
 
         expect(new Set(stems).size).toBe(stems.length)
         expect(stems).toEqual([`sh-containers-v2`, `sh-image-compare-v2`, `sh-image-verdict-v2`, `sh-migrate-plan-v2`, `sh-built-runs`, `sh-packages`, `sh-strix-checks`, `sh-strix-checks-session`])
-        for (const s of sh.SH_SHOTS) {
-            expect(s.placeholder.name, s.stem).not.toMatch(/^sh-/)
-            expect(s.placeholder.alt.length, s.stem).toBeGreaterThan(20)
-        }
     })
 
     it(`asks for whole window captures in both themes, or one theme for a capture supplied in one`, () => {

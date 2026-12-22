@@ -607,7 +607,7 @@ onUnmounted(() => {
 
         <!--
           3. Safe Harbour: avoidance before patching. A hardened base and clean pinned versions, with
-          the copy in @shared/safe-harbour-marketing and the capture probe-loaded over a placeholder.
+          the copy in @shared/safe-harbour-marketing and one workspace capture.
         -->
         <section :id="HOME_SH.id" class="hm-section">
             <div class="hm-wrap hm-split">
