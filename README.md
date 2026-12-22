@@ -94,3 +94,9 @@ is a small page that sends the browser on and names the new address as canonical
 `/sitemap.xml` is an index of `/sitemap-pages.xml` (this build) and
 `/sitemap-data.xml` (the Worker: vulnerability records, registry items, dated
 archive pages).
+
+## Licence
+
+Copyright Vulnesis. All rights reserved. No licence is granted to copy, change
+or republish the copy, designs, images or code in this repository. Report a
+security problem to security@vulnes.is, not in a pull request.
