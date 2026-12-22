@@ -252,7 +252,7 @@ const nosecExamples = [
                     For suppressions that belong with the code, Vulnesis reads gosec-compatible <code>nosec</code>
                     comments in <code>#</code>, <code>//</code>, <code>--</code> and <code>;</code> comment styles.
                     You never run a command for these: a SAST-family scan folds every directive it finds into
-                    <code>.vulnetix/memory.yaml</code> and, when you are authenticated, mints or updates the matching
+                    <code>.vulnesis/memory.yaml</code> and, when you are authenticated, mints or updates the matching
                     org rule automatically as part of the scan upload. Every scan reports how many findings the nosec
                     pass suppressed, so nothing disappears silently.
                 </p>
@@ -281,14 +281,14 @@ const nosecExamples = [
                     Offline first, shared when you want it.
                 </h2>
                 <p class="mk-lede">
-                    Rules are written to <code>.vulnetix/memory.yaml</code> under a <code>suppressions:</code> block,
+                    Rules are written to <code>.vulnesis/memory.yaml</code> under a <code>suppressions:</code> block,
                     so they work fully offline and travel with the repo alongside your triage history. When you
                     authenticate, sync makes them an organisation policy.
                 </p>
             </div>
             <div class="stores">
                 <div class="stores__row">
-                    <span class="stores__source">.vulnetix/memory.yaml</span>
+                    <span class="stores__source">.vulnesis/memory.yaml</span>
                     <p class="mk-body">
                         The offline store. Each rule keeps its uuid, rule id, category, type, reason, finding id, file path, line range, repository, branch, and created/expiry timestamps. Active, unexpired rules are applied on the next scan, no network required.
                     </p>

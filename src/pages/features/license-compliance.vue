@@ -47,12 +47,12 @@ const governance: Governance[] = [
     {
         cap: 'Policy',
         title: 'A policy file, not a flag list',
-        desc: 'Category assignments, severity per category, and per project overrides live in .vulnetix/license-policy.yaml. The built-in default reproduces the behaviour you had before policies existed, so adopting one never turns a build red for a decision nobody made.',
+        desc: 'Category assignments, severity per category, and per project overrides live in .vulnesis/license-policy.yaml. The built-in default reproduces the behaviour you had before policies existed, so adopting one never turns a build red for a decision nobody made.',
     },
     {
         cap: 'Exceptions',
         title: 'Exceptions that expire and explain themselves',
-        desc: 'An approved exception in .vulnetix/license-exceptions.yaml records who approved it, why, and until when. An expired exception stops applying and says so, rather than quietly becoming permanent.',
+        desc: 'An approved exception in .vulnesis/license-exceptions.yaml records who approved it, why, and until when. An expired exception stops applying and says so, rather than quietly becoming permanent.',
     },
     {
         cap: 'Matching',

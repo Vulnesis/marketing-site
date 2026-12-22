@@ -277,13 +277,13 @@ const runsNote = 'Authenticated upload posts to POST /v2/cli.ai-bom and lands in
                     One command. A human summary or a CycloneDX BOM.
                 </h2>
                 <p class="mk-lede code-lede">
-                    <code>vulnesis aibom</code> writes a CycloneDX AI-BOM to <code>.vulnetix/ai-bom.cdx.json</code>.
+                    <code>vulnesis aibom</code> writes a CycloneDX AI-BOM to <code>.vulnesis/ai-bom.cdx.json</code>.
                     Add <code>-o table</code> for a human-readable rollup of tools, SDKs and models, or narrow the
                     evidence with <code>--no-env</code>, <code>--no-source</code> or <code>--no-commits</code>. It also
                     runs automatically inside <code>vulnesis scan</code>; disable with <code>--no-aibom</code>.
                 </p>
             </div>
-            <pre class="mk-term term"><code><span class="tline tline--cmd">$ vulnesis aibom -o table</span><br><span class="tline tline--dim">Scanning ./myproject …</span><br><span class="tline tline--hdr"> AI BILL OF MATERIALS </span><br><span class="tline tline--res"> agent   Claude Code     env + .claude/ + commit trailers   high</span><br><span class="tline tline--res"> agent   Devin           commit author devin-ai-integration  high</span><br><span class="tline tline--res"> sdk     @anthropic-ai   src/agent/chat.ts                  high</span><br><span class="tline tline--res"> model   claude-opus-4-8 src/agent/chat.ts:31  via SDK      high</span><br><span class="tline tline--ok">3 agents · 4 SDKs · 6 models · written to .vulnetix/ai-bom.cdx.json</span></code></pre>
+            <pre class="mk-term term"><code><span class="tline tline--cmd">$ vulnesis aibom -o table</span><br><span class="tline tline--dim">Scanning ./myproject …</span><br><span class="tline tline--hdr"> AI BILL OF MATERIALS </span><br><span class="tline tline--res"> agent   Claude Code     env + .claude/ + commit trailers   high</span><br><span class="tline tline--res"> agent   Devin           commit author devin-ai-integration  high</span><br><span class="tline tline--res"> sdk     @anthropic-ai   src/agent/chat.ts                  high</span><br><span class="tline tline--res"> model   claude-opus-4-8 src/agent/chat.ts:31  via SDK      high</span><br><span class="tline tline--ok">3 agents · 4 SDKs · 6 models · written to .vulnesis/ai-bom.cdx.json</span></code></pre>
             <p class="note">
                 Full reference (every flag, the supported-agents catalog, the SDK model-parameter table, and the
                 CycloneDX component mapping) lives in the

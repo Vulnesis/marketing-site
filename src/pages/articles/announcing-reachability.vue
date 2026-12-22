@@ -303,7 +303,7 @@ const comparisonRows = [
             <pre class="mk-term cli-term"><code><span class="tline tline--cmd">$ vulnesis scan --reachability=both --severity high</span><br><span class="tline tline--dim">Scanning 1,067 packages…</span><br><span class="tline tline--hdr"> REACHABILITY </span><br><span class="tline tline--res"> CVE-2021-44228   log4j-core@2.14.1</span><br><span class="tline tline--res">   direct      src/api/Logger.java:47        matches JndiLookup.lookup call shape</span><br><span class="tline tline--res">   transitive  vendor/spring-jcl/.../LogAdapter.java:118</span><br><span class="tline tline--dim">Reachability merged into SARIF under properties.x_reachability</span></code></pre>
             <p class="mk-body note prose-code">
                 Full reference (every mode, performance characteristics, the on-disk
-                <code>.vulnetix/memory.yaml</code> schema, language-by-language coverage, and CI tuning)
+                <code>.vulnesis/memory.yaml</code> schema, language-by-language coverage, and CI tuning)
                 lives in the <a :href="DOCS.reachabilityOutput" target="_blank" rel="noopener noreferrer">reachability section of the CLI docs</a>.
             </p>
         </MkBand>

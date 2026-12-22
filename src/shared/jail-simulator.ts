@@ -171,8 +171,8 @@ export const simulateJail = (settings: JailSimSettings): JailSimResult => {
             `${STATUS_GLYPH[cell.status]} ${r.kind.padEnd(8)}${STATUS_WORD[cell.status].padEnd(16)}${describeCell(r, cell)}`),
         ...(settings.exemptKnownExploited ? ['  exemption: known exploited, 30 days, reason and approver on record'] : []),
         '',
-        'wrote .vulnetix/jail.vex.json',
-        'wrote .vulnetix/jail.sarif',
+        'wrote .vulnesis/jail.vex.json',
+        'wrote .vulnesis/jail.sarif',
         settings.noFail && verdictCode !== 0 ? `exit 0 (would have exited ${verdictCode})` : `exit ${exitCode}`,
     ]
 

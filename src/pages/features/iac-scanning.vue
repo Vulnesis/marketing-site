@@ -199,7 +199,7 @@ onUnmounted(() => {
 <span class="t-high">HIGH</span>  <span class="t-file">infra/iam.tf</span>:<span class="t-num">18</span>       policy grants Action "*" on Resource "*"
 <span class="t-warn">MED</span>   <span class="t-file">infra/data.tf</span>:<span class="t-num">7</span>       EBS volume created without encryption
 
-<span class="t-ok">SARIF</span> .vulnetix/sast.sarif</code></pre>
+<span class="t-ok">SARIF</span> .vulnesis/sast.sarif</code></pre>
                 </div>
             </MkBand>
 

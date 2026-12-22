@@ -176,7 +176,7 @@ const vendorProblems = [
         icon: 'mdi-server-network',
         problem: 'Does it know private registry URLs and credentials?',
         detail: 'If your team pulls packages from a private Artifactory, Nexus, or GitHub Packages registry, a git-clone scanner has no credentials. It fails silently or falls back to public registry metadata, producing an SBOM that does not match your actual software.',
-        vulnetixAnswer: 'Private registry configuration is supplied via .vulnetix/memory.yaml, which travels with the repo. The plugin gets the same access the developer\'s machine has.',
+        vulnetixAnswer: 'Private registry configuration is supplied via .vulnesis/memory.yaml, which travels with the repo. The plugin gets the same access the developer\'s machine has.',
     },
     {
         icon: 'mdi-alert-decagram-outline',
@@ -188,7 +188,7 @@ const vendorProblems = [
         icon: 'mdi-card-account-details-outline',
         problem: 'Why does the SBOM omit project metadata?',
         detail: 'An SBOM without an app name, git repo URL, or branch is nearly useless for cross-repo analysis. You cannot match a finding back to a team, a service, or a deployment if all you have is a list of package names.',
-        vulnetixAnswer: 'Every Vulnesis SBOM includes full project metadata: manifest path, git repo URL, branch, commit SHA, and timestamps, all sourced from the .vulnetix/memory.yaml config file that lives in the repo.',
+        vulnetixAnswer: 'Every Vulnesis SBOM includes full project metadata: manifest path, git repo URL, branch, commit SHA, and timestamps, all sourced from the .vulnesis/memory.yaml config file that lives in the repo.',
     },
     {
         icon: 'mdi-draw-pen',
@@ -200,7 +200,7 @@ const vendorProblems = [
         icon: 'mdi-cog-outline',
         problem: 'Can the SBOM tool be configured per-repo via a config file?',
         detail: 'Enterprise portfolios have hundreds of repos with different ecosystems, private registries, and build conventions. A tool that requires central configuration cannot scale. A tool with no configuration at all cannot handle real-world edge cases.',
-        vulnetixAnswer: 'The .vulnetix/memory.yaml file lives in the repo itself. It configures private registries, project metadata, ecosystems to include or exclude, and signing preferences, committed alongside the code it describes.',
+        vulnetixAnswer: 'The .vulnesis/memory.yaml file lives in the repo itself. It configures private registries, project metadata, ecosystems to include or exclude, and signing preferences, committed alongside the code it describes.',
     },
 ]
 
@@ -730,7 +730,7 @@ const comparisonRows = [
                 <li>
                     <VIcon size="16">
                         mdi-check
-                    </VIcon>Per-repo config via .vulnetix/memory.yaml
+                    </VIcon>Per-repo config via .vulnesis/memory.yaml
                 </li>
             </ul>
         </MkCta>

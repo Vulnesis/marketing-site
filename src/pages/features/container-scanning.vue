@@ -178,7 +178,7 @@ onUnmounted(() => {
 <span class="t-warn">MEDIUM</span>   Dockerfile:1   base image is not pinned to a digest
 <span class="t-high">HIGH</span>     /usr/local/bin/agent  setuid, no-pie, overlay-data
 
-<span class="t-ok">SARIF</span> .vulnetix/containers.sarif <span class="t-dim">·</span> <span class="t-ok">SBOM</span> .vulnetix/sbom.cdx.json</code></pre>
+<span class="t-ok">SARIF</span> .vulnesis/containers.sarif <span class="t-dim">·</span> <span class="t-ok">SBOM</span> .vulnesis/sbom.cdx.json</code></pre>
                 </div>
             </MkBand>
 

@@ -23,8 +23,8 @@ export interface ScanCategory {
 }
 
 export const SCAN_ARTEFACTS: Record<ScanArtefact, { label: string, detail: string }> = {
-    sarif: { label: 'SARIF 2.1.0', detail: '.vulnetix/sast.sarif' },
-    cdx: { label: 'CycloneDX 1.2 to 1.7', detail: '.vulnetix/sbom.cdx.json' },
+    sarif: { label: 'SARIF 2.1.0', detail: '.vulnesis/sast.sarif' },
+    cdx: { label: 'CycloneDX 1.2 to 1.7', detail: '.vulnesis/sbom.cdx.json' },
     vex: { label: 'VEX', detail: 'OpenVEX, CycloneDX VEX' },
     exit: { label: 'Exit code', detail: '--block-malware gate' },
 }

@@ -1,7 +1,7 @@
 // Belai agent builder: the web side of Belai's agent and crew definitions.
 //
 // Belai keeps agent profiles and crews as files on each host
-// (~/.vulnetix/belai/profiles/{agents,crews}); the website never writes them.
+// (~/.vulnesis/belai/profiles/{agents,crews}); the website never writes them.
 // This module builds a profile in the browser, checks it with the same rules
 // Belai's agentprofile.Validate applies, and renders it as the markdown or
 // JSON a host loads with `belai agent import FILE`. The host validates again

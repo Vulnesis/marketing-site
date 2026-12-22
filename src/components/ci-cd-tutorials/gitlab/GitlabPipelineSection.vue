@@ -61,7 +61,7 @@ license:
   extends: .vulnetix
   script:
     - vulnesis license --allow MIT,Apache-2.0,BSD-3-Clause
-    - cp .vulnetix/sbom.cdx.json dist/licenses.cdx.json
+    - cp .vulnesis/sbom.cdx.json dist/licenses.cdx.json
 
 cbom:
   extends: .vulnetix

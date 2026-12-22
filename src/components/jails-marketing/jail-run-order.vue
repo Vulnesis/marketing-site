@@ -63,7 +63,7 @@
             class="jro__m jro__m--file"
             x="376"
             y="135"
-        >.vulnetix/jail.vex.json</text>
+        >.vulnesis/jail.vex.json</text>
         <text
             class="jro__s"
             x="376"
@@ -81,7 +81,7 @@
             class="jro__m jro__m--file"
             x="376"
             y="235"
-        >.vulnetix/jail.sarif</text>
+        >.vulnesis/jail.sarif</text>
         <text
             class="jro__s"
             x="376"

@@ -270,7 +270,7 @@ const runsNote = 'Authenticated upload posts to POST /v2/cli.cbom and lands in t
                     One command. A gate when you want one.
                 </h2>
                 <p class="mk-lede">
-                    <code>vulnesis cbom</code> writes a CycloneDX CBOM to <code>.vulnetix/cbom.cdx.json</code> and prints
+                    <code>vulnesis cbom</code> writes a CycloneDX CBOM to <code>.vulnesis/cbom.cdx.json</code> and prints
                     a post-quantum posture rollup. Add <code>-o cyclonedx-json</code> to stream the BOM to stdout, or
                     <code>--fail-on quantum-vulnerable</code> (or <code>deprecated</code>) to turn it into a CI gate that
                     exits non-zero. Each pass is independently skippable: <code>--no-certs</code>, <code>--no-deps</code>,
@@ -293,7 +293,7 @@ const runsNote = 'Authenticated upload posts to POST /v2/cli.cbom and lands in t
                     </button>
                 </div>
             </div>
-            <pre class="mk-term term"><code><span class="tline tline--cmd">$ vulnesis cbom --fail-on quantum-vulnerable</span><br><span class="tline tline--dim">Scanning ./service …</span><br><span class="tline tline--hdr"> CRYPTOGRAPHY BILL OF MATERIALS </span><br><span class="tline tline--res"> RSA-2048      src/tls/server.go:41        quantum-vulnerable  Q0</span><br><span class="tline tline--res"> ECDSA-P256    internal/jwt/sign.go:88     quantum-vulnerable  Q0</span><br><span class="tline tline--res"> AES-256-GCM   internal/store/seal.go:23   quantum-safe        Q1</span><br><span class="tline tline--res"> ML-KEM-768    internal/kex/hybrid.go:15   quantum-safe        Q5</span><br><span class="tline tline--res"> X.509 cert    deploy/tls/server.crt       SHA256-RSA · expires 2027-02</span><br><span class="tline tline--ok">PQC readiness 38% · 2 quantum-vulnerable · written to .vulnetix/cbom.cdx.json</span><br><span class="tline tline--dim">exit status 1  (quantum-vulnerable crypto present)</span></code></pre>
+            <pre class="mk-term term"><code><span class="tline tline--cmd">$ vulnesis cbom --fail-on quantum-vulnerable</span><br><span class="tline tline--dim">Scanning ./service …</span><br><span class="tline tline--hdr"> CRYPTOGRAPHY BILL OF MATERIALS </span><br><span class="tline tline--res"> RSA-2048      src/tls/server.go:41        quantum-vulnerable  Q0</span><br><span class="tline tline--res"> ECDSA-P256    internal/jwt/sign.go:88     quantum-vulnerable  Q0</span><br><span class="tline tline--res"> AES-256-GCM   internal/store/seal.go:23   quantum-safe        Q1</span><br><span class="tline tline--res"> ML-KEM-768    internal/kex/hybrid.go:15   quantum-safe        Q5</span><br><span class="tline tline--res"> X.509 cert    deploy/tls/server.crt       SHA256-RSA · expires 2027-02</span><br><span class="tline tline--ok">PQC readiness 38% · 2 quantum-vulnerable · written to .vulnesis/cbom.cdx.json</span><br><span class="tline tline--dim">exit status 1  (quantum-vulnerable crypto present)</span></code></pre>
             <p class="mk-body mk-body--lead note">
                 Full reference (every flag, the catalog format, the <code>cryptoProperties</code> emitted per asset,
                 and the certificate metadata model) lives in the

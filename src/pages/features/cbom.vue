@@ -263,7 +263,7 @@ onUnmounted(() => {
 <span class="t-warn">DEPRECATED</span>          SHA-1        <span class="t-file">sshd_config</span>:<span class="t-num">31</span>
 <span class="t-ok">QUANTUM SAFE</span>        ML-KEM-768   <span class="t-file">internal/tls/config.go</span>:<span class="t-num">18</span>
 
-<span class="t-ok">CBOM</span> .vulnetix/cbom.cdx.json <span class="t-dim">·</span> exit <span class="t-num">1</span></code></pre>
+<span class="t-ok">CBOM</span> .vulnesis/cbom.cdx.json <span class="t-dim">·</span> exit <span class="t-num">1</span></code></pre>
                 </div>
             </MkBand>
 

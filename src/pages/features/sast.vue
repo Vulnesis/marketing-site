@@ -137,7 +137,7 @@ onUnmounted(() => {
 <span class="d">      CWE-79 · CAPEC-63 · T1059.007 · CWSS 91.0</span>
 
 <span class="d">suppressed</span>  <span class="n">3</span> <span class="d">·</span> <span class="d">test suite</span>  <span class="n">11</span> <span class="d">·</span> <span class="d">drifted</span>  <span class="n">1</span>
-<span class="o">SARIF</span> .vulnetix/sast.sarif</pre>
+<span class="o">SARIF</span> .vulnesis/sast.sarif</pre>
                     </div>
                 </template>
             </MkHero>
@@ -180,7 +180,7 @@ onUnmounted(() => {
                             SARIF 2.1.0, with the snippet that caused it
                         </h2>
                         <p class="cs-lead">
-                            Findings land in <code class="cs-i">.vulnetix/sast.sarif</code>, which GitHub code
+                            Findings land in <code class="cs-i">.vulnesis/sast.sarif</code>, which GitHub code
                             scanning, GitLab, your editor and every SARIF viewer already understand. Snippet width is
                             yours to set with <code class="cs-i">--snippet-context</code>, including turning snippets
                             off when the report travels somewhere source should not.
@@ -188,7 +188,7 @@ onUnmounted(() => {
                     </div>
                     <ul class="cs-flags cs-flags--one">
                         <li>
-                            <code>.vulnetix/sast.sarif</code>
+                            <code>.vulnesis/sast.sarif</code>
                             <p>One SARIF 2.1.0 file per run, with the rule, location, classification and snippet on each result.</p>
                         </li>
                         <li>

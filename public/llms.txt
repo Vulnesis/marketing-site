@@ -75,7 +75,7 @@ export VULNETIX_ORG_ID="your-organization-uuid"
 export VULNETIX_API_KEY="your-api-key-hex"
 ```
 
-Credential precedence: CLI flags → `VULNETIX_API_KEY`/`VULNETIX_ORG_ID` → `VVD_ORG`/`VVD_SECRET` → `.vulnetix/credentials.json` → `~/.vulnetix/credentials.json`
+Credential precedence: CLI flags → `VULNETIX_API_KEY`/`VULNETIX_ORG_ID` → `VVD_ORG`/`VVD_SECRET` → `.vulnesis/credentials.json` → `~/.vulnesis/credentials.json`
 
 ## Get a Free API Key (self-serve)
 
@@ -84,7 +84,7 @@ Authentication is optional, but a free **Community** key raises your limits. Sig
 ```bash
 vulnesis auth
 # prints: Approve this login: https://www.vulnes.is/cli-login-code?user_code=XXXX-YYYY
-# approve in the browser, and the CLI stores the key (default: ~/.vulnetix/credentials.json)
+# approve in the browser, and the CLI stores the key (default: ~/.vulnesis/credentials.json)
 
 vulnesis vdb vulns --package lodash
 ```
@@ -142,7 +142,7 @@ Emits `.netrc` credentials, `GOPROXY`/`GOAUTH`, or the relevant package-manager 
 ## Malware & Binary Scanning
 
 ```bash
-vulnesis malscan [path] -o sarif        # families: iocscan, detect, ioc, badhash → .vulnetix/malscan.sarif
+vulnesis malscan [path] -o sarif        # families: iocscan, detect, ioc, badhash → .vulnesis/malscan.sarif
 vulnesis malscan --fetch-definitions    # refresh badnet / STIX / TweetFeed threat-intel definitions
 vulnesis malscan --include-home --feeds feeds.json --no-upload
 ```
@@ -486,7 +486,7 @@ Guidance for AI coding agents querying the Vulnesis VDB.
 
 ## Session Initialisation
 
-At session start: read `.vulnetix/memory.yaml` if it exists. This file contains prior findings, triage decisions, and resolution status. Use it as context before making any new queries. Write triage decisions back to it after each session.
+At session start: read `.vulnesis/memory.yaml` if it exists. This file contains prior findings, triage decisions, and resolution status. Use it as context before making any new queries. Write triage decisions back to it after each session.
 
 ## Identifier Handling
 
@@ -563,7 +563,7 @@ These fire without user invocation. Interpret their output accordingly.
 | Pre-Commit Scan | Every commit | Surface any new findings before proceeding |
 | Post-Install Scan | After `npm install`, `pip install`, etc. | Alert on critical/high findings immediately |
 | Manifest Edit Gate | Any edit to a manifest file | Block write if `exploitationMaturity.level` is `WEAPONIZED` or higher unless user explicitly overrides |
-| Session Summary | Session start | Present vulnerability dashboard from `.vulnetix/memory.yaml` as a status overview |
+| Session Summary | Session start | Present vulnerability dashboard from `.vulnesis/memory.yaml` as a status overview |
 | Stop Reminder | Session end | List unresolved vulnerabilities; prompt user to triage or defer |
 | Vulnerability Context Injection | CVE/identifier mentioned in chat | Injects prior research context automatically; do not re-query |
 
@@ -571,10 +571,10 @@ These fire without user invocation. Interpret their output accordingly.
 
 | Path | Purpose |
 |---|---|
-| `.vulnetix/memory.yaml` | Prior findings, triage decisions, resolution status. Schema: https://docs.vulnes.is/strix/reference/repository-files.md |
-| `.vulnetix/*.cdx.json` | CycloneDX SBOMs from scans; use for dependency tree questions |
-| `.vulnetix/malscan.sarif` | Local malware-scan findings (SARIF) |
-| `.vulnetix/pocs/` | Cached PoC source; use for offline exploit analysis in air-gapped environments |
+| `.vulnesis/memory.yaml` | Prior findings, triage decisions, resolution status. Schema: https://docs.vulnes.is/strix/reference/repository-files.md |
+| `.vulnesis/*.cdx.json` | CycloneDX SBOMs from scans; use for dependency tree questions |
+| `.vulnesis/malscan.sarif` | Local malware-scan findings (SARIF) |
+| `.vulnesis/pocs/` | Cached PoC source; use for offline exploit analysis in air-gapped environments |
 
 ## Rate Limits and HTTP 429
 

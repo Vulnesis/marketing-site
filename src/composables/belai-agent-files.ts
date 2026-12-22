@@ -74,8 +74,8 @@ export const cleanListedPath = (p: string): string => {
 const syncProtected = (p: string): boolean => {
     const c = p.replace(/\/+$/, '')
 
-    return c === '.git' || c.startsWith('.git/') || c === '.vulnetix/belai' || c.startsWith('.vulnetix/belai/') ||
-        c === '.vulnetix/settings.json' || c === '.vulnetix/credentials.json'
+    return c === '.git' || c.startsWith('.git/') || c === '.vulnesis/belai' || c.startsWith('.vulnesis/belai/') ||
+        c === '.vulnesis/settings.json' || c === '.vulnesis/credentials.json'
 }
 
 /** A workspace.sync path: repository-relative, letters, digits and `. _ - /` only. */

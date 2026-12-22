@@ -22642,7 +22642,7 @@
  },
  "/articles/announcing-suppression": {
   "title": "Ignore rules are live | Vulnesis",
-  "description": "Announcing the Vulnesis suppression system: manage ignore rules with vulnesis ignore (add, list, remove, sync), suppress in source with gosec-compatible nosec comments, keep rules in a local .vulnetix/memory.yaml that works offline, and sync them to the backend so the whole organisation shares one policy. Anchor a rule by rego ruleId, finding id (CVE), or file path, scope it by scanner category, set a suppression type and reason, and auto-expire it.",
+  "description": "Announcing the Vulnesis suppression system: manage ignore rules with vulnesis ignore (add, list, remove, sync), suppress in source with gosec-compatible nosec comments, keep rules in a local .vulnesis/memory.yaml that works offline, and sync them to the backend so the whole organisation shares one policy. Anchor a rule by rego ruleId, finding id (CVE), or file path, scope it by scanner category, set a suppression type and reason, and auto-expire it.",
   "keywords": "suppression, ignore rules, vulnesis ignore, suppress findings, false positive, risk accepted, nosec, gosec nosec, inline suppression, ruleId, SARIF ruleId, memory.yaml, org-wide policy, suppression policies, finding triage, SAST, SCA, secrets, IaC, container, license, malware, Vulnesis CLI",
   "robots": "index, follow",
   "ogType": "article",
@@ -22653,7 +22653,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Ignore rules are live: suppress findings from the CLI, in code, and org-wide",
-    "description": "Announcing the Vulnesis suppression system: manage ignore rules with vulnesis ignore (add, list, remove, sync), suppress in source with gosec-compatible nosec comments, keep rules in a local .vulnetix/memory.yaml that works offline, and sync them to the backend so the whole organisation shares one policy. Anchor a rule by rego ruleId, finding id (CVE), or file path, scope it by scanner category, set a suppression type and reason, and auto-expire it.",
+    "description": "Announcing the Vulnesis suppression system: manage ignore rules with vulnesis ignore (add, list, remove, sync), suppress in source with gosec-compatible nosec comments, keep rules in a local .vulnesis/memory.yaml that works offline, and sync them to the backend so the whole organisation shares one policy. Anchor a rule by rego ruleId, finding id (CVE), or file path, scope it by scanner category, set a suppression type and reason, and auto-expire it.",
     "url": "https://www.vulnes.is/articles/announcing-suppression",
     "keywords": "suppression, ignore rules, vulnesis ignore, nosec, ruleId, memory.yaml, org-wide policy, Vulnesis CLI",
     "datePublished": "2026-07-17",

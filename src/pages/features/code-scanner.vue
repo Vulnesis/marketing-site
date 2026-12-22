@@ -219,8 +219,8 @@ const runnerUp = BENCHMARK[1]
  <span class="hi">SAST</span>      VNX-PY-003      <span class="f">src/utils.py:88</span>    insecure pickle deserialization
  <span class="hi">QUALITY</span>   VNX-PY-001      <span class="f">.</span>                  missing Python lock file
 
-<span class="d">SBOM written to</span> <span class="f">.vulnetix/sbom.cdx.json</span>
-<span class="d">SAST report:</span>    <span class="f">.vulnetix/sast.sarif</span>
+<span class="d">SBOM written to</span> <span class="f">.vulnesis/sbom.cdx.json</span>
+<span class="d">SAST report:</span>    <span class="f">.vulnesis/sast.sarif</span>
 <span class="d">VEX statements:</span> <span class="n">2 resolved</span>, <span class="n">3 in-triage</span>
 <span class="d">License findings:</span> <span class="n">1 GPL-3.0 flagged</span>
 
@@ -333,14 +333,14 @@ const runnerUp = BENCHMARK[1]
 <span class="d">      CWE-79 · CAPEC-63 · T1059.007 · CWSS 91.0</span>
 
 <span class="d">suppressed</span>  <span class="n">3</span> <span class="d">·</span> <span class="d">test suite</span>  <span class="n">11</span> <span class="d">·</span> <span class="d">drifted</span>  <span class="n">1</span>
-<span class="o">SARIF</span> .vulnetix/sast.sarif</pre>
+<span class="o">SARIF</span> .vulnesis/sast.sarif</pre>
                     </div>
                     <div>
                         <h3 class="cs-h3">
                             SARIF 2.1.0, with the snippet that caused it
                         </h3>
                         <p class="cs-lead cs-lead--sm">
-                            Findings land in <code class="cs-i">.vulnetix/sast.sarif</code>, which GitHub code
+                            Findings land in <code class="cs-i">.vulnesis/sast.sarif</code>, which GitHub code
                             scanning, your editor and every SARIF viewer already understand. Snippet width is yours
                             to set with <code class="cs-i">--snippet-context</code>, including turning snippets off
                             when the report travels somewhere source should not.

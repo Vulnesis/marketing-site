@@ -101,7 +101,7 @@
       ]
     },
     "ai-firewall apply": {
-      "short": "Reconcile the org's policy from .vulnetix/ai-firewall.yaml",
+      "short": "Reconcile the org's policy from .vulnesis/ai-firewall.yaml",
       "flags": [
         "base-url",
         "baseline-required",
@@ -1538,7 +1538,7 @@
       ]
     },
     "ignore sync": {
-      "short": "Pull remote suppression rules into .vulnetix/memory.yaml",
+      "short": "Pull remote suppression rules into .vulnesis/memory.yaml",
       "flags": [
         "disable-memory",
         "no-analytics",

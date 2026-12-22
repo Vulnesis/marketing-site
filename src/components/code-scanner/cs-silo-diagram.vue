@@ -195,7 +195,7 @@ const pick = (v: SiloView): void => {
                     d="M 830 276 L 930 356"
                 />
                 <g
-                    v-for="(out, i) in ['.vulnetix/sast.sarif', '.vulnetix/sbom.cdx.json', 'VEX statements']"
+                    v-for="(out, i) in ['.vulnesis/sast.sarif', '.vulnesis/sbom.cdx.json', 'VEX statements']"
                     :key="out"
                     class="store"
                 >

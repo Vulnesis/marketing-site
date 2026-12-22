@@ -41,8 +41,8 @@ vulnesis auth status`
                         <li>Command-line flags (<code>--org-id</code>, <code>--api-key</code>)</li>
                         <li>Environment: <code>VULNETIX_API_KEY</code> + <code>VULNETIX_ORG_ID</code></li>
                         <li>Environment: <code>VVD_ORG</code> + <code>VVD_SECRET</code> (SigV4)</li>
-                        <li>Project dotfile: <code>.vulnetix/credentials.json</code></li>
-                        <li>Home file: <code>~/.vulnetix/credentials.json</code></li>
+                        <li>Project dotfile: <code>.vulnesis/credentials.json</code></li>
+                        <li>Home file: <code>~/.vulnesis/credentials.json</code></li>
                     </ol>
                 </div>
 

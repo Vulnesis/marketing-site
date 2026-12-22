@@ -273,7 +273,7 @@ export const articles: ArticleMeta[] = [
         slug: 'announcing-suppression',
         path: '/articles/announcing-suppression',
         title: 'Ignore rules are live: suppress findings from the CLI, in code, and org-wide',
-        description: 'Announcing the Vulnesis suppression system: manage ignore rules with vulnesis ignore (add, list, remove, sync), suppress in source with gosec-compatible nosec comments, keep rules in a local .vulnetix/memory.yaml that works offline, and sync them to the backend so the whole organisation shares one policy. Anchor a rule by rego ruleId, finding id (CVE), or file path, scope it by scanner category, set a suppression type and reason, and auto-expire it. Every anchor must match before a finding is silenced.',
+        description: 'Announcing the Vulnesis suppression system: manage ignore rules with vulnesis ignore (add, list, remove, sync), suppress in source with gosec-compatible nosec comments, keep rules in a local .vulnesis/memory.yaml that works offline, and sync them to the backend so the whole organisation shares one policy. Anchor a rule by rego ruleId, finding id (CVE), or file path, scope it by scanner category, set a suppression type and reason, and auto-expire it. Every anchor must match before a finding is silenced.',
         keywords: 'suppression, ignore rules, vulnesis ignore, suppress findings, false positive, risk accepted, nosec, gosec nosec, inline suppression, ruleId, SARIF ruleId, memory.yaml, .vulnetix, org-wide policy, suppression policies, finding triage, SAST, SCA, secrets, IaC, container, license, malware, expire suppression, Vulnesis CLI',
         tags: ['Suppression', 'Ignore Rules', 'CLI', 'Announcement'],
         publishDate: '2026-07-17',

@@ -85,10 +85,10 @@ describe('simulateJail', () => {
 
     it('writes the artefacts before the exit line, on failing runs too', () => {
         const lines = run().explain
-        const vex = lines.indexOf('wrote .vulnetix/jail.vex.json')
+        const vex = lines.indexOf('wrote .vulnesis/jail.vex.json')
 
         expect(vex).toBeGreaterThan(-1)
-        expect(lines.indexOf('wrote .vulnetix/jail.sarif')).toBeGreaterThan(vex)
+        expect(lines.indexOf('wrote .vulnesis/jail.sarif')).toBeGreaterThan(vex)
         expect(lines[lines.length - 1]).toBe('exit 1')
     })
 })

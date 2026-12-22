@@ -113,7 +113,7 @@ const trackSocGuide = (slug: string) => {
 
 const parity = [
     { source: 'vulnesis scan',            body: 'Malscan runs as a default pass inside the scan you already run. Disable it with --no-malscan. Findings land in the same SARIF and the same Resolve Platform pages as everything else.' },
-    { source: 'vulnesis malscan [path]',  body: 'The standalone command for targeted sweeps: -o sarif writes SARIF 2.1.0 to .vulnetix/malscan.sarif, --include-home extends to home-directory installs, exit 1 on malware gates CI.' },
+    { source: 'vulnesis malscan [path]',  body: 'The standalone command for targeted sweeps: -o sarif writes SARIF 2.1.0 to .vulnesis/malscan.sarif, --include-home extends to home-directory installs, exit 1 on malware gates CI.' },
     { source: 'vulnesis sca --block-malware', body: 'Policy-level name-and-version blocking during SCA: the complement to Malscan\'s byte-level scanning, backed by the same malware intelligence.' },
     { source: '--fetch-definitions · --feeds', body: 'Refresh the local threat-intel definitions on demand (badnet blocklists plus the Vulnesis STIX index), or point --feeds at your own badnet-feeds/v1 JSON to fold private intel into the same engine.' },
 ]
@@ -202,7 +202,7 @@ const comparisonRows = [
                         <i /><i /><i />
                         <span class="mk-frame__url">vulnesis malscan</span>
                     </div>
-                    <pre class="term__code"><code><span class="tline tline--cmd">$ vulnesis malscan</span><br><span class="tline tline--dim">Scanning ./api: node_modules · site-packages · vendor · 10 ecosystems</span><br><span class="tline tline--dim">Definitions: Vulnesis STIX index + badnet blocklists (refreshed 12 min ago)</span><br><br><span class="tline tline--hdr"> MALWARE FINDINGS </span><br><span class="tline tline--bad"> IOC-STIX-MATCH    node_modules/htp-request/dist/loader.js        beacon domain on npm DNS feed</span><br><span class="tline tline--bad"> P-CURL-PIPE       node_modules/color-strings/package.json        postinstall: curl … | bash</span><br><span class="tline tline--bad"> B-KNOWN-BAD-HASH  vendor/cache/streamer-0.4.2.gem                artifact hash on blocklist</span><br><br><span class="tline tline--res"> evidence · trigger · context attached to every finding</span><br><span class="tline tline--ok">3 findings · SARIF 2.1.0 written to .vulnetix/malscan.sarif · exit 1</span></code></pre>
+                    <pre class="term__code"><code><span class="tline tline--cmd">$ vulnesis malscan</span><br><span class="tline tline--dim">Scanning ./api: node_modules · site-packages · vendor · 10 ecosystems</span><br><span class="tline tline--dim">Definitions: Vulnesis STIX index + badnet blocklists (refreshed 12 min ago)</span><br><br><span class="tline tline--hdr"> MALWARE FINDINGS </span><br><span class="tline tline--bad"> IOC-STIX-MATCH    node_modules/htp-request/dist/loader.js        beacon domain on npm DNS feed</span><br><span class="tline tline--bad"> P-CURL-PIPE       node_modules/color-strings/package.json        postinstall: curl … | bash</span><br><span class="tline tline--bad"> B-KNOWN-BAD-HASH  vendor/cache/streamer-0.4.2.gem                artifact hash on blocklist</span><br><br><span class="tline tline--res"> evidence · trigger · context attached to every finding</span><br><span class="tline tline--ok">3 findings · SARIF 2.1.0 written to .vulnesis/malscan.sarif · exit 1</span></code></pre>
                 </div>
                 <figcaption
                     id="showcase-caption"

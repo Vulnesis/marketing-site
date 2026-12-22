@@ -344,7 +344,7 @@ export interface BelaiRcModels {
 
 /**
  * A custom slash command a host holds (a library item of kind `command`, in
- * `~/.vulnetix/belai/commands` or the project's `.vulnetix/belai/commands`) and
+ * `~/.vulnesis/belai/commands` or the project's `.vulnesis/belai/commands`) and
  * advertises in its rc info. `name` is the file's name without the slash.
  * The host expands it from its own file; the page only names it and sends args.
  */
