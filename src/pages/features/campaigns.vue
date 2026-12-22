@@ -14,7 +14,7 @@ import { nextTick, onMounted, onUnmounted } from 'vue'
 import { DOCS } from '@/shared/docs-links'
 
 const campaignShots: ShowcaseShot[] = [
-    { name: 'campaigns-lens-spot', width: 2400, height: 1688, alt: 'The Campaigns page in the Resolve Platform. A progress bar shows 26% of items closed across active campaigns, with 365 of 1,409 closed and none past deadline. Below, a campaign named Blitz is open beside the list with its progress and a vulnerabilities target.' },
+    { name: 'campaigns-lens-spot-v2', width: 2400, height: 1688, alt: 'The Campaigns page in the Resolve Platform. A progress bar shows 26% of items closed across active campaigns, with 367 of 1,409 closed and none past deadline. Below, a campaign named Blitz is open beside the list with its progress and a vulnerabilities target.' },
     { name: 'campaign-detail-spot', width: 2400, height: 1688, alt: 'A campaign detail page titled Blitz with a frozen scope, showing 365 of 1,409 items closed, tiles reading 0 of 365 verified closures, 21.5 days mean time to remediate, 1044 still open and a remediation policy of Essential 8 adjusted, with an amber notice that no later scan has confirmed any closure.' },
 ]
 const ga4 = useGA4()
