@@ -581,7 +581,6 @@ const matrixPackages = [
                         </div>
                     </div>
                     <div class="sp-split__media sp-split__media--stack">
-                        <ShShot stem="sh-strix-checks" />
                         <ShShot stem="sh-strix-checks-session" />
                     </div>
                 </div>

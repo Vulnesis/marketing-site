@@ -104,16 +104,6 @@ export const SH_SHOTS: ShShotSpec[] = [
         themes: [`light`, `dark`],
     },
     {
-        stem: `sh-strix-checks`,
-        route: `/resolve/safe-harbour/image/:uuid/migrate`,
-        section: `pix`,
-        mustShow: `The migration plan's five steps, the files it will commit and the Open the pull request button that hands the change to Strix`,
-        alt: `A container migration plan in the Safe Harbour workspace: five steps from reviewing what changes to checking the result, the Dockerfile's FROM line replaced by a base pinned by digest, the files the change will commit, and the Open the pull request button that has Strix apply the Dockerfile, build the image and open a draft pull request.`,
-        width: 2880,
-        height: 1800,
-        themes: [`light`, `dark`],
-    },
-    {
         // Agentic Fix, live: the session the migration plan's Open the pull request button started.
         stem: `sh-strix-checks-session`,
         route: `/resolve/factory-session`,

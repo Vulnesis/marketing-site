@@ -79,7 +79,7 @@ describe(`screenshots`, () => {
         const stems = sh.SH_SHOTS.map(s => s.stem)
 
         expect(new Set(stems).size).toBe(stems.length)
-        expect(stems).toEqual([`sh-containers-v2`, `sh-image-compare-v2`, `sh-image-verdict-v2`, `sh-migrate-plan-v2`, `sh-built-runs`, `sh-packages`, `sh-strix-checks`, `sh-strix-checks-session`])
+        expect(stems).toEqual([`sh-containers-v2`, `sh-image-compare-v2`, `sh-image-verdict-v2`, `sh-migrate-plan-v2`, `sh-built-runs`, `sh-packages`, `sh-strix-checks-session`])
     })
 
     it(`asks for whole window captures in both themes, or one theme for a capture supplied in one`, () => {

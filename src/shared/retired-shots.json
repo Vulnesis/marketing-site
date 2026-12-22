@@ -129,6 +129,7 @@
     "sh-migrate-plan",
     "sh-pix-checks",
     "sh-pix-checks-session",
+    "sh-strix-checks",
     "smart-queue-screenshot",
     "suppression-policies-spot",
     "tea-component-spot",
