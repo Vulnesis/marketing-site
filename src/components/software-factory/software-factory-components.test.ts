@@ -376,7 +376,7 @@ describe(`screenshot slot`, () => {
     it(`draws nothing at all without a fallback slot, so there is no empty frame`, async () => {
         loads(() => false)
 
-        const w = await mountShots([`sf-workflow-builder`, `sf-templates`])
+        const w = await mountShots([`sf-workflow-builder-v2`, `sf-templates-v2`])
 
         await flushPromises()
         expect(w.find(`[data-sf-shots]`).exists()).toBe(false)

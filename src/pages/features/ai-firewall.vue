@@ -10,7 +10,7 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const aiFirewallShots: ShowcaseShot[] = [
-    { name: 'ai-firewall', alt: 'The AI Firewall page in the Resolve Platform. A banner says the policy is enforcing. Below are the gateway endpoint to copy, tabs for connect, govern, guardrails, MCP, tool calls and clients, a posture panel counting providers and models, and a gateway activity chart.' },
+    { name: 'ai-firewall-v2', alt: 'The Models page of the AI Firewall console. A table lists 13 providers with the number of models each offers, whether it is open, on an allow list or denied, whether a key is stored, how many requests it served and refused, and a Default, Allow or Deny choice.' },
 ]
 const ga4 = useGA4()
 

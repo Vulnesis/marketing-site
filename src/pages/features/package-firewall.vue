@@ -16,14 +16,17 @@ import { packageFirewallEcosystems, type PackageFirewallEcosystem } from '@/shar
 import { PACKAGE_FIREWALL_REGISTRY_COUNT } from '@shared/marketing-counts'
 import { useGA4 } from '@shared/ga4-client'
 import { computed, onMounted, onUnmounted } from 'vue'
+import { useTheme } from 'vuetify'
 import MarketingShowcase, { type ShowcaseShot } from '@/components/marketing/marketing-showcase.vue'
 import { DOCS } from '@/shared/docs-links'
 import { addonPriceLine } from '@/shared/addons'
 
 const firewallShots: ShowcaseShot[] = [
-    { name: 'package-firewall-policy-spot', width: 2400, height: 1688, alt: 'The Policies tab of the Package Firewall page in the Resolve Platform. A threat signals list has a switch for malware, CISA KEV, weaponized exploits, active exploitation, public proof of concept, bad actors and end of life, with score thresholds for CVSS, EPSS and CESS below it. A panel to the right shows the same policy as a vulnesis config command.' },
-    { name: 'package-firewall-mirrors-spot', width: 2400, height: 1688, alt: 'The Mirrors tab of the Package Firewall page in the Resolve Platform for the Go ecosystem. A list of ecosystems sits on the left. On the right, each upstream in the chain has its own switch, with an add upstream button and a list of known public Go mirrors below.' },
+    { name: 'package-firewall-policy-spot-v2', width: 2400, height: 1688, alt: 'The Rules page of the Package Firewall console. A threat signals list has a switch for malware, vulnerabilities on the CISA KEV list, ready-made exploits, active attacks, public proof of concept, known threat actors and packages no longer maintained, each with the HTTP status it returns and how many requests it blocked in 30 days. Score thresholds for CVSS, EPSS and CESS sit below it.' },
+    { name: 'package-firewall-mirrors-spot-v2', width: 2400, height: 1688, alt: 'The Registries page of the Package Firewall console with PyPI open. A list of ecosystems sits on the left. On the right, the upstream chain has a switch for each upstream and an Add upstream button, and known public PyPI mirrors are listed below.' },
 ]
+const { global: themeNow } = useTheme()
+const shotSrc = (name: string): string => `https://vulnes.is/marketing/images/${name}-${themeNow.current.value.dark ? 'dark' : 'light'}.webp`
 const ga4 = useGA4()
 
 onMounted(() => {
@@ -298,12 +301,14 @@ const FIREWALL_PRICE = addonPriceLine('package_firewall')
                         class="mk-frame__bar"
                         aria-hidden="true"
                     >
-                        <i /><i /><i /><span class="mk-frame__url">app.vulnes.is/resolve/logs</span>
+                        <i /><i /><i /><span class="mk-frame__url">package-firewall.vulnes.is/requests</span>
                     </div>
                     <img
                         v-zoom-image
-                        src="/attachments/vulnetix-package-firewall-decision-logs.png"
-                        alt="Vulnesis Package Firewall decision logs showing blocked Go module requests with timestamps, actions, versions, endpoints, and policy reasons."
+                        :src="shotSrc('package-firewall-requests-spot-v2')"
+                        width="2400"
+                        height="1688"
+                        alt="The Requests page of the Package Firewall console: blocked npm requests, newest first, each with its time, package version and reason, and one request open with the rule that refused it and what the client saw."
                         loading="lazy"
                     >
                     <figcaption>
@@ -487,21 +492,23 @@ const FIREWALL_PRICE = addonPriceLine('package_firewall')
                         Manage the same controls as the dashboard with <code class="fw-code">vulnesis config set package-firewall</code>, then read the whole configuration back for CI with <code class="fw-code">vulnesis config get package-firewall</code>. Every <code class="fw-code">set</code> is a partial update, only the flags you pass change, and the org is resolved from your authenticated session.
                     </p>
                 </div>
-                <figure class="mk-frame fw-shot">
+                <figure class="mk-frame fw-shot fw-shot--rules">
                     <div
                         class="mk-frame__bar"
                         aria-hidden="true"
                     >
-                        <i /><i /><i /><span class="mk-frame__url">app.vulnes.is/resolve/package-firewall</span>
+                        <i /><i /><i /><span class="mk-frame__url">package-firewall.vulnes.is/rules</span>
                     </div>
                     <img
                         v-zoom-image
-                        src="/attachments/vulnetix-package-firewall-policy-config.png"
-                        alt="Vulnesis Package Firewall security policy configuration dashboard with score thresholds, threat signal toggles, cooldown and version lag controls, and upstream mirrors."
+                        :src="shotSrc('package-firewall-thresholds-spot-v2')"
+                        width="2400"
+                        height="1340"
+                        alt="The Rules page of the Package Firewall console: CVSS, EPSS and CESS score thresholds, a waiting period for new releases set to three days, and a version lag control."
                         loading="lazy"
                     >
                     <figcaption>
-                        Dashboard controls mirror the CLI: score thresholds, threat-signal toggles, timing heuristics, and upstream mirrors stay visible in one place.
+                        The console sets the same policy as the CLI: score thresholds, how long to wait before trusting a new release, and how far to stay behind the newest version.
                     </figcaption>
                 </figure>
                 <div class="mk-g2 fw-terms">
@@ -781,7 +788,9 @@ const FIREWALL_PRICE = addonPriceLine('package_firewall')
 .fw-shot {
     margin-top: 40px;
 
-    img { aspect-ratio: 16 / 7.5; object-fit: cover; object-position: center top; }
+    // Each crop ends on the edge of a row or card in its capture.
+    img { aspect-ratio: 1600 / 838; object-fit: cover; object-position: left top; }
+    &--rules img { aspect-ratio: 1600 / 798; }
 
     figcaption {
         padding: 14px 18px;
@@ -895,6 +904,6 @@ const FIREWALL_PRICE = addonPriceLine('package_firewall')
 }
 
 @media (max-width: 640px) {
-    .fw-shot img { aspect-ratio: 4 / 3; }
+    .fw-shot img, .fw-shot--rules img { aspect-ratio: 4 / 3; }
 }
 </style>

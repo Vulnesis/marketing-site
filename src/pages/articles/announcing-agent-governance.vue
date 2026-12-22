@@ -12,7 +12,7 @@ import { DOCS } from '@/shared/docs-links'
 const article = articles.find(a => a.slug === `announcing-agent-governance`)
 
 const governanceShots: ShowcaseShot[] = [
-    { name: 'ai-firewall-spot', width: 2400, height: 1688, alt: 'The AI Firewall page in the Resolve Platform. A banner says the policy is enforcing. Below are the gateway endpoint to copy, tabs for connect, govern, guardrails, MCP, tool calls and clients, a posture panel counting providers and models, and a gateway activity chart.' },
+    { name: 'ai-firewall-agents-spot-v2', width: 2400, height: 1688, alt: 'The Agents page of the AI Firewall console. An inventory of the clients and tools the gateway has seen in requests, filtered by MCP servers, tools, skills and clients, with how each was seen, when it was last seen, how often, and whether a rule covers it.' },
 ]
 const ga4 = useGA4()
 const router = useRouter()

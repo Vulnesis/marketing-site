@@ -48,7 +48,7 @@ const marqueeShots: ScreenShot[] = [
     { url: 'vulnes.is/resolve/bug-bounty', src: '/images/screens/bug-bounty.webp', alt: 'Bug Bounty Intelligence: 26,310 bug bounty reports on record' },
     { url: 'vulnes.is/articles/redhat-archive', src: '/images/screens/redhat-archive-chart.webp', alt: 'Red Hat archive: 305 months of RHSA history with exploited CVEs charted' },
     { url: 'docs.vulnes.is/vdb-api/sources/overview', src: 'https://vulnes.is/marketing/images/vdb-sources-v2-dark.webp', alt: `Intelligence Sources: ${VDB_SOURCES} sources across seven categories` },
-    { url: 'vulnes.is/rules-registry', src: '/images/screens/rules-registry.webp', alt: 'Rules Registry of community Rego rulesets' },
+    { url: 'vulnes.is/rules-registry', src: 'https://vulnes.is/marketing/images/rules-registry-v2-light.webp', alt: 'Rules Registry of community Rego rulesets' },
 ]
 
 const comparison = [
@@ -696,7 +696,7 @@ onUnmounted(() => {
                             x="598"
                             y="40"
                             font-size="13"
-                        >vulnetix community</text>
+                        >vulnesis community</text>
                         <g>
                             <rect
                                 class="cm-f-ink3"
@@ -844,7 +844,7 @@ onUnmounted(() => {
                                 y="311"
                                 font-size="11"
                                 text-anchor="middle"
-                            >vulnetix</text>
+                            >vulnesis</text>
                             <g class="cm-mover">
                                 <rect
                                     class="cm-f-sand"
@@ -1032,7 +1032,7 @@ onUnmounted(() => {
                             </div>
                             <img
                                 class="cm-frame__shot"
-                                src="/images/screens/rules-registry.webp"
+                                src="https://vulnes.is/marketing/images/rules-registry-v2-light.webp"
                                 alt="The Rules Registry listing community Rego rulesets you load with vulnesis scan --rule"
                                 loading="lazy"
                             >

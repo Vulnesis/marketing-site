@@ -532,7 +532,7 @@ onBeforeUnmount(() => {
                         >OpenVEX</a>.
                     </p>
                     <div class="sf__shots">
-                        <SfShots :stems="['sf-workflow-builder', 'sf-templates']" />
+                        <SfShots :stems="['sf-workflow-builder-v2', 'sf-templates-v2']" />
                     </div>
                 </div>
             </section>

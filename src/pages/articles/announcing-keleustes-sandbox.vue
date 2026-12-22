@@ -31,7 +31,7 @@ const shots = {
     riskStrategy: `${MARKETING}/risk-strategy-spot-v2-light.webp`,
     campaign: `${MARKETING}/campaign-detail-spot-light.webp`,
     findings: `${MARKETING}/findings-spot-light.webp`,
-    graph: `/images/screens/tech-stack-graph.webp`,
+    graph: `${MARKETING}/graph-v2-light.webp`,
     belaiSite: `${MARKETING}/belai-site-v2-light.webp`,
     featurePage: `/images/screens/pix-sandbox-page.webp`,
 }
@@ -903,7 +903,7 @@ const cosignCmd = `cosign verify-blob-attestation \\
     position: absolute; right: -24px; bottom: -40px; width: 230px; height: 230px; border-radius: 50%;
     overflow: hidden; border: 4px solid var(--vx-mint); box-shadow: mk.$frame-shadow; background: var(--vx-white);
 }
-.lens img { position: absolute; max-width: none; width: 1400px; left: -907px; top: -413px; }
+.lens img { position: absolute; max-width: none; width: 1400px; left: -692px; top: -536px; }
 .graph-shot__cap { position: absolute; right: 230px; bottom: -36px; background: var(--vx-ink); color: var(--vx-mint); padding: 8px 12px; border-radius: 6px; }
 
 .compare { margin-top: 56px; border-radius: 14px; overflow: hidden; border: 1px solid mk.$hair; }
