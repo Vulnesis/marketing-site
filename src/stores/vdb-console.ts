@@ -241,6 +241,12 @@ export const useVdbConsoleStore = defineStore('vdb-console', () => {
      */
     async function fetchToken(): Promise<boolean> {
         if (visitorCredential.value) return true
+
+        // A page asks as it mounts, before the app shell has read the stored session.
+        // The cookie is the copy the consoles share, for a visitor who signed in there.
+        auth.initFromStorage()
+        if (!visitorCredential.value) auth.hydrateFromCookie()
+        if (visitorCredential.value) return true
         addLog('auth', 'Sign in to query the Vulnesis VDB. A free account is enough.')
 
         return false

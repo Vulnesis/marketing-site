@@ -115,7 +115,7 @@ const totalAdvisories = computed(() => {
             v-else-if="errored"
             class="project-grid__error"
         >
-            Project portfolio is currently unreachable.
+            {{ vdbStore.signInRequired ? 'Sign in to see the project portfolio.' : 'The project portfolio is currently unreachable.' }}
         </p>
 
         <div

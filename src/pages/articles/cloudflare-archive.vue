@@ -323,6 +323,12 @@ useIntersectionObserver(detailRef, ([{ isIntersecting }]) => { detailVisible.val
                     :detail="activeDetail"
                 />
                 <div
+                    v-else-if="listErrored && vdbStore.signInRequired"
+                    class="pt-empty"
+                >
+                    <p>Sign in with a free account to read the Cloudflare advisory archive.</p>
+                </div>
+                <div
                     v-else-if="listErrored"
                     class="pt-error"
                 >

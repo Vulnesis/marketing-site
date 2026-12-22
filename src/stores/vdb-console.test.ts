@@ -53,7 +53,9 @@ describe('the console store token', () => {
         expect(await store.fetchToken()).toBe(false)
         expect(store.token).toBeNull()
         expect(store.signInRequired).toBe(true)
-        expect(fetch).not.toHaveBeenCalled()
+
+        // The development server's own session check is not an API request.
+        expect(vi.mocked(fetch).mock.calls.map(c => String(c[0])).filter(u => u.includes('/api/'))).toEqual([])
     })
 
     it('is the visitor\'s own token on the Community plan too', async () => {
@@ -69,6 +71,31 @@ describe('the console store token', () => {
         expect(store.token).toBe(jwt)
         expect(store.signInRequired).toBe(false)
         expect(fetch).not.toHaveBeenCalled()
+    })
+
+    it('reads the stored session itself, for a page that mounts before the app shell has', async () => {
+        const jwt = sessionJwt(inAnHour())
+
+        localStorage.setItem('vdb_user_jwt', jwt)
+
+        const store = useVdbConsoleStore()
+
+        expect(await store.fetchToken()).toBe(true)
+        expect(store.token).toBe(jwt)
+        localStorage.removeItem('vdb_user_jwt')
+    })
+
+    it('takes the session a console left in the shared cookie', async () => {
+        const jwt = sessionJwt(inAnHour())
+
+        document.cookie = `vdb_token=${jwt}`
+
+        const store = useVdbConsoleStore()
+
+        expect(await store.fetchToken()).toBe(true)
+        expect(store.token).toBe(jwt)
+        document.cookie = 'vdb_token=; max-age=0'
+        localStorage.removeItem('vdb_user_jwt')
     })
 
     it('follows sign-out: no token is left behind', () => {
