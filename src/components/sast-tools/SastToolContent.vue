@@ -148,7 +148,8 @@ const uploadCommand = computed(() => {
             <div class="mk-wrap">
                 <div class="tool-content__prose">
                     <h2 class="tool-content__h2 mk-h2 mk-h2--sm">{{ section.heading }}</h2>
-                    <p class="tool-content__body" v-html="section.body"></p>
+                    <!-- A div, not a p: a section body may hold a list, which HTML does not allow inside a paragraph. -->
+                    <div class="tool-content__body" v-html="section.body"></div>
                     <TutorialCodeBlock
                         v-if="section.code"
                         :code="section.code"
