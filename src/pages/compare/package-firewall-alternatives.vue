@@ -15,7 +15,7 @@ const features = FIREWALL_COMPARE_FEATURES
 const keywords = `${FIREWALL_ALTERNATIVES_HUB.keywords}, ${FIREWALL_COMPETITOR_KEYWORDS}`
 
 const consoleShots: ShowcaseShot[] = [
-    { name: `package-firewall-policy-spot-v2`, width: 2400, height: 1688, alt: `The Rules page of the Package Firewall console. A threat signals list has a switch for malware, vulnerabilities on the CISA KEV list, ready-made exploits, active attacks, public proof of concept, known threat actors and packages no longer maintained, each with the HTTP status it returns and how many requests it blocked in 30 days. Score thresholds for CVSS, EPSS and CESS sit below it.` },
+    { name: `package-firewall-policy-spot-v3`, width: 2400, height: 1376, alt: `The Threat signals page of the Package Firewall console. The list has a switch for malware, vulnerabilities on the CISA KEV list, ready-made exploits, active attacks, public proof of concept, known threat actors and packages no longer maintained, each with the HTTP status it returns and how many requests it blocked in 30 days.` },
 ]
 
 // A verdict is a word and a glyph, never colour alone.

@@ -22,7 +22,7 @@ import { DOCS } from '@/shared/docs-links'
 import { addonPriceLine } from '@/shared/addons'
 
 const firewallShots: ShowcaseShot[] = [
-    { name: 'package-firewall-policy-spot-v2', width: 2400, height: 1688, alt: 'The Rules page of the Package Firewall console. A threat signals list has a switch for malware, vulnerabilities on the CISA KEV list, ready-made exploits, active attacks, public proof of concept, known threat actors and packages no longer maintained, each with the HTTP status it returns and how many requests it blocked in 30 days. Score thresholds for CVSS, EPSS and CESS sit below it.' },
+    { name: 'package-firewall-policy-spot-v3', width: 2400, height: 1376, alt: 'The Threat signals page of the Package Firewall console. The list has a switch for malware, vulnerabilities on the CISA KEV list, ready-made exploits, active attacks, public proof of concept, known threat actors and packages no longer maintained, each with the HTTP status it returns and how many requests it blocked in 30 days.' },
     { name: 'package-firewall-mirrors-spot-v2', width: 2400, height: 1688, alt: 'The Registries page of the Package Firewall console with PyPI open. A list of ecosystems sits on the left. On the right, the upstream chain has a switch for each upstream and an Add upstream button, and known public PyPI mirrors are listed below.' },
 ]
 const { global: themeNow } = useTheme()
@@ -497,18 +497,18 @@ const FIREWALL_PRICE = addonPriceLine('package_firewall')
                         class="mk-frame__bar"
                         aria-hidden="true"
                     >
-                        <i /><i /><i /><span class="mk-frame__url">package-firewall.vulnes.is/rules</span>
+                        <i /><i /><i /><span class="mk-frame__url">package-firewall.vulnes.is/rules/thresholds</span>
                     </div>
                     <img
                         v-zoom-image
-                        :src="shotSrc('package-firewall-thresholds-spot-v2')"
+                        :src="shotSrc('package-firewall-thresholds-spot-v3')"
                         width="2400"
-                        height="1340"
-                        alt="The Rules page of the Package Firewall console: CVSS, EPSS and CESS score thresholds, a waiting period for new releases set to three days, and a version lag control."
+                        height="1240"
+                        alt="The Score thresholds page of the Package Firewall console: a number box and a slider each for CVSS, EPSS and CESS. CVSS is off. EPSS and CESS are on and show how much they blocked in the last 30 days."
                         loading="lazy"
                     >
                     <figcaption>
-                        The console sets the same policy as the CLI: score thresholds, how long to wait before trusting a new release, and how far to stay behind the newest version.
+                        The console sets the same policy as the CLI. Score thresholds have their own page, next to the other rules.
                     </figcaption>
                 </figure>
                 <div class="mk-g2 fw-terms">
