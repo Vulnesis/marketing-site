@@ -82,11 +82,22 @@ export const resolveToken = (token: ChartToken, root?: Element | null): string =
     return TOKEN_FALLBACKS[token]
 }
 
-/** `rgb(r, g, b)` (or `rgba`) at a new alpha; any other string is returned as is. */
+/**
+ * `rgb(r, g, b)` (or `rgba`), `#rgb` or `#rrggbb` at a new alpha; any other string is
+ * returned as is. The production build writes the tokens as hex, whatever `_brand.scss` says.
+ */
 export const withAlpha = (colour: string, alpha: number): string => {
-    const m = colour.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/)
+    const rgb = colour.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/)
 
-    return m ? `rgba(${m[1]}, ${m[2]}, ${m[3]}, ${alpha})` : colour
+    if (rgb) return `rgba(${rgb[1]}, ${rgb[2]}, ${rgb[3]}, ${alpha})`
+
+    const hex = colour.match(/^#([\da-f]{3}|[\da-f]{6})$/i)?.[1]
+
+    if (!hex) return colour
+
+    const [r, g, b] = (hex.length === 3 ? [...hex].map(c => c + c) : hex.match(/../g)!).map(c => Number.parseInt(c, 16))
+
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
 /** The first `count` categorical colours, resolved. */

@@ -82,6 +82,12 @@ describe(`gridlines and axis text`, () => {
         expect(axisTextColour()).toBe(`rgba(10, 20, 30, 0.7)`)
     })
 
+    it('makes the hex colours of a production build see-through too', () => {
+        expect(withAlpha('#05080d', 0.14)).toBe('rgba(5, 8, 13, 0.14)')
+        expect(withAlpha('#fff', 0.5)).toBe('rgba(255, 255, 255, 0.5)')
+        expect(withAlpha('currentColor', 0.5)).toBe('currentColor')
+    })
+
     it(`leaves a colour it cannot parse alone`, () => {
         expect(withAlpha(`currentColor`, 0.5)).toBe(`currentColor`)
     })
