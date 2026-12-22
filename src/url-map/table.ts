@@ -191,14 +191,24 @@ export const ROUTES: Record<string, [HostKey, string]> = {
     '/resolve/attack-surface': ['guardian', '/attack-surface'],
     '/resolve/api-specs': ['guardian', '/settings/api-specs'],
 
-    // ── Package Firewall ───────────────────────────────────────────────────
+    // ── Package Firewall: one page per job ─────────────────────────────────
     '/resolve/package-firewall': ['packageFirewall', '/'],
-    '/resolve/malware-curation': ['packageFirewall', '/malware-curation'],
-    '/resolve/package-firewall-logs': ['packageFirewall', '/decision-log'],
+    '/resolve/package-firewall-requests': ['packageFirewall', '/requests'],
+    '/resolve/package-firewall-review': ['packageFirewall', '/review'],
+    '/resolve/package-firewall-rules': ['packageFirewall', '/rules'],
+    '/resolve/package-firewall-lists': ['packageFirewall', '/lists'],
+    '/resolve/package-firewall-registries': ['packageFirewall', '/registries'],
+    '/resolve/package-firewall-setup': ['packageFirewall', '/setup'],
+    '/resolve/malware-verdicts': ['packageFirewall', '/malware-verdicts'],
 
-    // ── AI Firewall ────────────────────────────────────────────────────────
+    // ── AI Firewall: one page per job ──────────────────────────────────────
     '/resolve/ai-firewall': ['aiFirewall', '/'],
-    '/resolve/ai-firewall-logs': ['aiFirewall', '/request-log'],
+    '/resolve/ai-firewall-connect': ['aiFirewall', '/connect'],
+    '/resolve/ai-firewall-models': ['aiFirewall', '/models'],
+    '/resolve/ai-firewall-content-rules': ['aiFirewall', '/content-rules'],
+    '/resolve/ai-firewall-agents': ['aiFirewall', '/agents'],
+    '/resolve/ai-firewall-approvals': ['aiFirewall', '/approvals'],
+    '/resolve/ai-firewall-requests': ['aiFirewall', '/requests'],
 
     // ── Admin (Vulnesis staff) ─────────────────────────────────────────────
     '/resolve/admin': ['admin', '/'],
@@ -223,39 +233,18 @@ export const ROUTES: Record<string, [HostKey, string]> = {
 }
 
 /**
- * Pages whose tabs lived in the URL hash and are now pages of their own.
- * `/resolve/ai-firewall#govern` is `https://ai-firewall.vulnes.is/govern`.
+ * Pages whose tabs lived in the URL hash and are now pages of their own:
+ * old path, then hash name to the tab's path on the product host.
  *
  * A server never sees a hash, so the www redirect sends such a link to the
  * product's root with the hash kept, and that console's router finishes the
  * move (`hashRedirect`).
+ *
+ * No page uses this today. The two firewalls did until each of their jobs
+ * became a page with a key of its own in ROUTES; their tab hashes and the
+ * older aliases were removed then, with no redirect.
  */
-export const HASH_TABS: Record<string, Record<string, string>> = {
-    '/resolve/package-firewall': {
-        overview: '/',
-        policies: '/policies',
-        curation: '/curation',
-        mirrors: '/mirrors',
-    },
-    '/resolve/ai-firewall': {
-        overview: '/',
-        connect: '/connect',
-        govern: '/govern',
-        guardrails: '/guardrails',
-        mcp: '/mcp',
-        tools: '/tools',
-        clients: '/clients',
-        skills: '/skills',
-
-        // Hashes from before the tabs were split, still in runbooks and tickets.
-        usage: '/connect',
-        byok: '/connect',
-        providers: '/govern',
-        models: '/govern',
-        context: '/mcp',
-        agents: '/mcp',
-    },
-}
+export const HASH_TABS: Record<string, Record<string, string>> = {}
 
 /**
  * Retired paths that an older redirect already covers. The product console

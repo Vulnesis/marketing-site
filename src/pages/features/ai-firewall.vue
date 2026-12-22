@@ -735,7 +735,7 @@ tool        apply_patch                 <span class="t-err">unknown</span>      
                         Works with any OpenAI-compatible client
                     </h2>
                     <p class="mk-lede reveal-on-scroll">
-                        Add each provider key once on the <RouterLink to="/resolve/ai-firewall#connect" class="pf-link">Connect tab</RouterLink> (for Kiro, a Kiro sign-in instead of a key), then swap the base URL and use your Vulnesis API key. Your org UUID and API key are both on the <RouterLink to="/resolve/ai-firewall" class="pf-link">AI Firewall dashboard</RouterLink> after you sign in.
+                        Add each provider key once on the <RouterLink to="/resolve/ai-firewall-connect" class="pf-link">Connect page</RouterLink> (for Kiro, a Kiro sign-in instead of a key), then swap the base URL and use your Vulnesis API key. Your org UUID and API key are both on the <RouterLink to="/resolve/ai-firewall" class="pf-link">AI Firewall dashboard</RouterLink> after you sign in.
                     </p>
                 </div>
                 <div class="mk-g4">

@@ -102,24 +102,60 @@ describe('urlFor', () => {
         expect(urlFor('/resolve/integrations?category=logs&buy=guardian')).toBe('https://resolve.vulnes.is/settings/integrations?category=logs&buy=guardian')
     })
 
-    it('turns a tab hash into the tab page', () => {
-        expect(urlFor('/resolve/package-firewall#curation')).toBe('https://package-firewall.vulnes.is/curation')
-        expect(urlFor('/resolve/ai-firewall#govern')).toBe('https://ai-firewall.vulnes.is/govern')
+    it('gives each firewall job its own address', () => {
+        expect(urlFor('/resolve/package-firewall')).toBe('https://package-firewall.vulnes.is/')
+        expect(urlFor('/resolve/package-firewall-lists?pkg=npm%3Aleft-pad&add=deny')).toBe('https://package-firewall.vulnes.is/lists?pkg=npm%3Aleft-pad&add=deny')
+        expect(urlFor('/resolve/package-firewall-requests?decision=BLOCK')).toBe('https://package-firewall.vulnes.is/requests?decision=BLOCK')
+        expect(urlFor('/resolve/malware-verdicts')).toBe('https://package-firewall.vulnes.is/malware-verdicts')
         expect(urlFor('/resolve/ai-firewall')).toBe('https://ai-firewall.vulnes.is/')
+        expect(urlFor('/resolve/ai-firewall-approvals?kind=mcp')).toBe('https://ai-firewall.vulnes.is/approvals?kind=mcp')
+        expect(urlFor('/resolve/ai-firewall-requests')).toBe('https://ai-firewall.vulnes.is/requests')
     })
 
-    it('follows a hash from before the tabs were split', () => {
-        expect(urlFor('/resolve/ai-firewall#byok')).toBe('https://ai-firewall.vulnes.is/connect')
-        expect(urlFor('/resolve/ai-firewall#agents')).toBe('https://ai-firewall.vulnes.is/mcp')
-    })
-
-    it('keeps a hash that names no tab', () => {
+    it('keeps a hash: no page has a tab in its hash', () => {
+        expect(HASH_TABS).toEqual({})
         expect(urlFor('/resolve/package-firewall#how-it-works')).toBe('https://package-firewall.vulnes.is/#how-it-works')
         expect(resolveRef('/resolve/package-firewall?x=1#how-it-works')).toMatchObject({ query: 'x=1', hash: 'how-it-works' })
+        expect(urlFor('/resolve/ai-firewall#constructor')).toBe('https://ai-firewall.vulnes.is/#constructor')
+    })
+})
+
+// A clean break: the tab addresses, their hashes and the older aliases are gone,
+// with no redirect on the firewall hosts or from www.
+describe('the firewall addresses that were removed', () => {
+    const GONE_KEYS = ['/resolve/package-firewall-logs', '/resolve/malware-curation', '/resolve/ai-firewall-logs']
+    const GONE_PATHS = ['/policies', '/curation', '/mirrors', '/decision-log', '/malware-curation', '/govern', '/guardrails', '/mcp', '/tools', '/clients', '/skills', '/request-log']
+    const GONE_HASHES = ['overview', 'policies', 'curation', 'mirrors', 'connect', 'govern', 'guardrails', 'mcp', 'tools', 'clients', 'skills', 'usage', 'byok', 'providers', 'models', 'context', 'agents']
+    const firewalls: HostKey[] = ['packageFirewall', 'aiFirewall']
+
+    it('are not pages of any host', () => {
+        for (const key of GONE_KEYS) {
+            expect(ROUTES[key], key).toBeUndefined()
+            expect(locate(key), key).toEqual({ host: 'www', path: key, key })
+            expect(redirectRules().some(r => r.from === key), key).toBe(false)
+            for (const host of firewalls) expect(isLocal(key, host), `${key} on ${host}`).toBe(false)
+        }
     })
 
-    it('does not read a prototype name as a tab', () => {
-        expect(urlFor('/resolve/ai-firewall#constructor')).toBe('https://ai-firewall.vulnes.is/#constructor')
+    it('are not addresses on the firewall hosts', () => {
+        for (const host of firewalls) {
+            const served = routesFor(host).map(r => r.path)
+
+            for (const path of GONE_PATHS) {
+                expect(served, `${host} ${path}`).not.toContain(path)
+                expect(toInternal(host, path), `${host} ${path}`).toBe(path)
+                expect(toInternal(host, `${path}?x=1`), `${host} ${path}`).toBe(`${path}?x=1`)
+            }
+        }
+    })
+
+    it('are not tabs: a hash is left alone and nothing redirects it', () => {
+        for (const [home, host] of [['/resolve/package-firewall', 'packageFirewall'], ['/resolve/ai-firewall', 'aiFirewall']] as [string, HostKey][]) {
+            for (const hash of GONE_HASHES) {
+                expect(resolveRef(`${home}#${hash}`), `${home}#${hash}`).toMatchObject({ host, path: '/', hash })
+                expect(hashRedirect(host, '/', `#${hash}`), `${host} #${hash}`).toBeNull()
+            }
+        }
     })
 })
 
@@ -128,8 +164,8 @@ describe('links inside a console', () => {
         expect(linkFor('/resolve/factory-board?lane=review', 'factory')).toEqual({ local: true, to: '/board?lane=review' })
         expect(linkFor('/resolve/vault', 'factory')).toEqual({ local: false, href: 'https://resolve.vulnes.is/settings/vault' })
         expect(linkFor('/resolve/billing#addons', 'packageFirewall')).toEqual({ local: false, href: 'https://www.vulnes.is/resolve/billing#addons' })
-        expect(isLocal('/resolve/malware-curation', 'packageFirewall')).toBe(true)
-        expect(isLocal('/resolve/malware-curation', 'resolve')).toBe(false)
+        expect(isLocal('/resolve/malware-verdicts', 'packageFirewall')).toBe(true)
+        expect(isLocal('/resolve/malware-verdicts', 'resolve')).toBe(false)
     })
 
     it('knows a console by its hostname', () => {
@@ -140,9 +176,26 @@ describe('links inside a console', () => {
 })
 
 describe('a console\'s routes', () => {
-    it('lists a product\'s pages with its tab pages', () => {
-        expect(routesFor('aiFirewall').map(r => r.path)).toEqual(['/', '/connect', '/govern', '/guardrails', '/mcp', '/tools', '/clients', '/skills', '/request-log'])
-        expect(routesFor('packageFirewall').map(r => r.path)).toEqual(['/', '/policies', '/curation', '/mirrors', '/malware-curation', '/decision-log'])
+    it('lists a product\'s pages, one for each job', () => {
+        expect(routesFor('aiFirewall')).toEqual([
+            { path: '/', key: '/resolve/ai-firewall' },
+            { path: '/connect', key: '/resolve/ai-firewall-connect' },
+            { path: '/models', key: '/resolve/ai-firewall-models' },
+            { path: '/content-rules', key: '/resolve/ai-firewall-content-rules' },
+            { path: '/agents', key: '/resolve/ai-firewall-agents' },
+            { path: '/approvals', key: '/resolve/ai-firewall-approvals' },
+            { path: '/requests', key: '/resolve/ai-firewall-requests' },
+        ])
+        expect(routesFor('packageFirewall')).toEqual([
+            { path: '/', key: '/resolve/package-firewall' },
+            { path: '/requests', key: '/resolve/package-firewall-requests' },
+            { path: '/review', key: '/resolve/package-firewall-review' },
+            { path: '/rules', key: '/resolve/package-firewall-rules' },
+            { path: '/lists', key: '/resolve/package-firewall-lists' },
+            { path: '/registries', key: '/resolve/package-firewall-registries' },
+            { path: '/setup', key: '/resolve/package-firewall-setup' },
+            { path: '/malware-verdicts', key: '/resolve/malware-verdicts' },
+        ])
     })
 
     it('keeps the Guardian Intel+ pages with Guardian', () => {
@@ -163,12 +216,9 @@ describe('a console\'s routes', () => {
         expect(legacyFor('resolve')).toEqual(['/resolve/curator', '/resolve/container-curation*', '/resolve/compute'])
     })
 
-    it('finishes a tab link that arrived as a hash', () => {
-        expect(hashRedirect('packageFirewall', '/', '#curation')).toBe('/curation')
-        expect(hashRedirect('aiFirewall', '/', '#byok')).toBe('/connect')
-        expect(hashRedirect('aiFirewall', '/', '#overview')).toBeNull()
+    it('has no tab hash to finish', () => {
         expect(hashRedirect('aiFirewall', '/', '#no-such-tab')).toBeNull()
-        expect(hashRedirect('aiFirewall', '/govern', '#connect')).toBeNull()
+        expect(hashRedirect('aiFirewall', '/', '')).toBeNull()
         expect(hashRedirect('resolve', '/', '#curation')).toBeNull()
     })
 })
@@ -201,10 +251,13 @@ describe('toInternal', () => {
         expect(toInternal('admin', '/review/batch/9f')).toBe('/resolve/admin-review-batch/9f')
     })
 
-    it('reads a tab page as its page and hash', () => {
-        expect(toInternal('aiFirewall', '/govern')).toBe('/resolve/ai-firewall#govern')
+    it('reads a firewall page as its own key, query and hash kept', () => {
+        expect(toInternal('aiFirewall', '/models')).toBe('/resolve/ai-firewall-models')
         expect(toInternal('aiFirewall', '/')).toBe('/resolve/ai-firewall')
-        expect(toInternal('packageFirewall', '/curation?pkg=left-pad')).toBe('/resolve/package-firewall?pkg=left-pad#curation')
+        expect(toInternal('aiFirewall', '/requests')).toBe('/resolve/ai-firewall-requests')
+        expect(toInternal('packageFirewall', '/lists?pkg=left-pad#npm')).toBe('/resolve/package-firewall-lists?pkg=left-pad#npm')
+        expect(toInternal('packageFirewall', '/requests')).toBe('/resolve/package-firewall-requests')
+        expect(toInternal('packageFirewall', '/')).toBe('/resolve/package-firewall')
     })
 
     it('leaves an address it does not know, so an old path still finds its page', () => {

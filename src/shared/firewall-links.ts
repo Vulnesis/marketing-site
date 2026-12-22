@@ -29,23 +29,28 @@ export type FirewallDecision = `allow` | `deny`
 /** A card on the board. */
 export const boardLink = (p: { card: string }): string => `/resolve/factory-board${query([[`card`, p.card]])}`
 
-/** Package Firewall Curation at a package; `add` opens the inline confirm for an allow or deny entry. */
+/** The Package Firewall's allow and deny lists at a package; `add` opens the inline confirm for an allow or deny entry. */
 export const packageFirewallLink = (p: { ecosystem: string; name: string; version?: string; add?: FirewallDecision; from?: string }): string =>
-    `/resolve/package-firewall${query([[`pkg`, `${p.ecosystem}:${p.name}`], [`version`, p.version], [`add`, p.add], [`from`, p.from]])}#curation`
-
-/** The AI firewall tab for a capability kind. */
-export const aiFirewallTab = (kind: string): string =>
-    ({ mcp_server: `mcp`, tool: `tools`, skill: `skills`, client: `clients` } as Record<string, string>)[kind] ?? `govern`
+    `/resolve/package-firewall-lists${query([[`pkg`, `${p.ecosystem}:${p.name}`], [`version`, p.version], [`add`, p.add], [`from`, p.from]])}`
 
 /**
- * The capability's row on its AI firewall tab. `review=approve` records the
- * approval on the hold, never as an allow rule (which would turn the family
- * into an allowlist); `review=deny` writes a deny rule.
+ * The `kind` value the AI Firewall's Agents and Approvals pages filter by, for
+ * a capability kind: mcp, tools, clients or skills. Empty for a kind those
+ * pages do not list, and the link then carries no `kind`.
+ */
+export const aiFirewallKind = (kind: string): string =>
+    ({ mcp_server: `mcp`, tool: `tools`, skill: `skills`, client: `clients` } as Record<string, string>)[kind] ?? ``
+
+/**
+ * The capability's row. With a decision it is the held request on the
+ * Approvals page: `review=approve` records the approval on the hold, never as
+ * an allow rule (which would turn the family into an allowlist), and
+ * `review=deny` writes a deny rule. Without one it is the row on the Agents page.
  */
 export const aiFirewallLink = (p: { kind: string; identity: string; client?: string; decision?: FirewallDecision; from?: string }): string => {
     const review = p.decision === `allow` ? `approve` : p.decision === `deny` ? `deny` : undefined
 
-    return `/resolve/ai-firewall${query([[`identity`, p.identity], [`client`, p.client], [`review`, review], [`from`, p.from]])}#${aiFirewallTab(p.kind)}`
+    return `/resolve/ai-firewall-${review ? `approvals` : `agents`}${query([[`kind`, aiFirewallKind(p.kind)], [`identity`, p.identity], [`client`, p.client], [`review`, review], [`from`, p.from]])}`
 }
 
 /** A sandbox's Egress tab at a host; `decision` opens the confirm. */
@@ -118,12 +123,14 @@ export const reviewParam = (v: unknown): FirewallDecision | null => (v === `appr
 
 /**
  * A checkpoint's `ai-firewall` target (`<kind>:<identity>`) as a route: the
- * capability's tab at its row, without a decision, so the review strip asks
- * before anything is written. Null when the id does not name a capability.
+ * capability's row on the Agents page, without a decision, so the review strip
+ * asks before anything is written. Null when the id does not name a capability.
  */
-export const aiFirewallTarget = (id: string): { path: string; query: Record<string, string>; hash: string } | null => {
+export const aiFirewallTarget = (id: string): { path: string; query: Record<string, string> } | null => {
     const i = id.indexOf(`:`)
     if (i < 1 || i === id.length - 1) return null
 
-    return { path: `/resolve/ai-firewall`, query: { identity: id.slice(i + 1) }, hash: `#${aiFirewallTab(id.slice(0, i))}` }
+    const kind = aiFirewallKind(id.slice(0, i))
+
+    return { path: `/resolve/ai-firewall-agents`, query: { ...(kind ? { kind } : {}), identity: id.slice(i + 1) } }
 }

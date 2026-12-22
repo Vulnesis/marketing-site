@@ -547,7 +547,7 @@ export const publicRoutePaths = [
     '/resolve/lookup',
     '/resolve/exploit-database',
     '/resolve/malware',
-    '/resolve/malware-curation',
+    '/resolve/malware-verdicts',
     '/resolve/safe-harbour/image/:uuid',
     '/resolve/safe-harbour/image/:uuid/migrate',
     '/resolve/malware-threat',

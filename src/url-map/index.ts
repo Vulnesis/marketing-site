@@ -248,8 +248,8 @@ const reverseFor = (host: HostKey): Compiled[] => {
 
 /**
  * The old reference for an address on `host` (path, query and hash, no origin).
- * A tab page comes back as its page and hash: `/govern` on the AI Firewall is
- * `/resolve/ai-firewall#govern`. An address the table does not know is
+ * A tab page (HASH_TABS) comes back as its page and hash: the tab's path is
+ * `<old path>#<tab>`. An address the table does not know is
  * returned as it came, so an old path typed on a console still finds its page.
  */
 export const toInternal = (host: HostKey, ref: string): string => {

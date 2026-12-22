@@ -16,7 +16,7 @@
         "name": "@scope/fast-csv",
         "version": "2.3.9"
       },
-      "want": "/resolve/package-firewall?pkg=npm%3A%40scope%2Ffast-csv\u0026version=2.3.9\u0026add=allow\u0026from=%2Fresolve%2Ffactory-board%3Fcard%3DK-1a2b3c#curation"
+      "want": "/resolve/package-firewall-lists?pkg=npm%3A%40scope%2Ffast-csv\u0026version=2.3.9\u0026add=allow\u0026from=%2Fresolve%2Ffactory-board%3Fcard%3DK-1a2b3c"
     },
     {
       "fn": "packageFirewall",
@@ -24,7 +24,7 @@
         "ecosystem": "pypi",
         "name": "flask-login"
       },
-      "want": "/resolve/package-firewall?pkg=pypi%3Aflask-login#curation"
+      "want": "/resolve/package-firewall-lists?pkg=pypi%3Aflask-login"
     },
     {
       "fn": "aiFirewall",
@@ -34,7 +34,7 @@
         "identity": "example-org/postgres-mcp",
         "kind": "mcp_server"
       },
-      "want": "/resolve/ai-firewall?identity=example-org%2Fpostgres-mcp\u0026client=cursor\u0026review=approve#mcp"
+      "want": "/resolve/ai-firewall-approvals?kind=mcp\u0026identity=example-org%2Fpostgres-mcp\u0026client=cursor\u0026review=approve"
     },
     {
       "fn": "aiFirewall",
@@ -44,7 +44,7 @@
         "identity": "execute_sql",
         "kind": "tool"
       },
-      "want": "/resolve/ai-firewall?identity=execute_sql\u0026review=deny\u0026from=%2Fresolve%2Ffactory-board%3Fcard%3DK-9#tools"
+      "want": "/resolve/ai-firewall-approvals?kind=tools\u0026identity=execute_sql\u0026review=deny\u0026from=%2Fresolve%2Ffactory-board%3Fcard%3DK-9"
     },
     {
       "fn": "aiFirewall",
@@ -52,7 +52,7 @@
         "identity": "unknown-cli",
         "kind": "client"
       },
-      "want": "/resolve/ai-firewall?identity=unknown-cli#clients"
+      "want": "/resolve/ai-firewall-agents?kind=clients\u0026identity=unknown-cli"
     },
     {
       "fn": "sandboxEgress",

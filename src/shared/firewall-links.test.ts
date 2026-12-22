@@ -45,7 +45,11 @@ describe(`sighting links`, () => {
     })
 
     it(`approves an AI capability on review, never as an allow rule`, () => {
-        expect(sightingLinks({ source: `ai`, facts: { kind: `mcp_server`, identity: `x/y` } })?.allow).toContain(`review=approve`)
+        const l = sightingLinks({ source: `ai`, facts: { kind: `mcp_server`, identity: `x/y` } })
+
+        expect(l?.allow).toBe(`/resolve/ai-firewall-approvals?kind=mcp&identity=x%2Fy&review=approve`)
+        expect(l?.deny).toBe(`/resolve/ai-firewall-approvals?kind=mcp&identity=x%2Fy&review=deny`)
+        expect(l?.manage).toBe(`/resolve/ai-firewall-agents?kind=mcp&identity=x%2Fy`)
     })
 
     it(`is null when the facts do not name the row`, () => {
@@ -83,8 +87,9 @@ describe(`the back link`, () => {
 })
 
 describe(`a held capability's checkpoint`, () => {
-    it(`opens the capability's tab at its row, asking before any decision`, () => {
-        expect(aiFirewallTarget(`mcp_server:pub/db`)).toEqual({ path: `/resolve/ai-firewall`, query: { identity: `pub/db` }, hash: `#mcp` })
+    it(`opens the capability's row on the Agents page, asking before any decision`, () => {
+        expect(aiFirewallTarget(`mcp_server:pub/db`)).toEqual({ path: `/resolve/ai-firewall-agents`, query: { kind: `mcp`, identity: `pub/db` } })
+        expect(aiFirewallTarget(`model:gpt`)).toEqual({ path: `/resolve/ai-firewall-agents`, query: { identity: `gpt` } })
         expect(aiFirewallTarget(`tool:a:b`)?.query.identity).toBe(`a:b`)
         expect(aiFirewallTarget(`nocolon`)).toBeNull()
         expect(aiFirewallTarget(`tool:`)).toBeNull()

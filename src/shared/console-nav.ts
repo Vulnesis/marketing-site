@@ -202,7 +202,7 @@ export const consoleNavGroups: ConsoleNavGroup[] = [
                 icon: 'mdi-skull-outline',
 
                 // Prefix-matching /resolve/malware would also light this up on
-                // /resolve/malware-curation, which lives under Configuration.
+                // /resolve/malware-verdicts, which lives under Configuration.
                 match: p => p === '/resolve/malware'
                     || p.startsWith('/resolve/malware-threat')
                     || p.startsWith('/resolve/threat-actor'),
@@ -486,7 +486,7 @@ export const consoleNavGroups: ConsoleNavGroup[] = [
             },
             {
                 label: 'Malware Curation',
-                to: '/resolve/malware-curation',
+                to: '/resolve/malware-verdicts',
                 icon: 'mdi-shield-bug-outline',
             },
             {
@@ -863,7 +863,7 @@ export type SettingsProduct = 'resolve' | 'factory' | 'guardian'
 export const productSettings: Record<SettingsProduct, ConsoleNavItem[]> = {
     resolve: pages(
         '/resolve/quality-gate', '/resolve/triage-policy', '/resolve/risk-strategy', '/resolve/ssvc', '/resolve/suppression-policies',
-        '/resolve/jail', '/resolve/package-firewall', '/resolve/malware-curation', '/resolve/ai-firewall', '/resolve/sensor-provisioning',
+        '/resolve/jail', '/resolve/package-firewall', '/resolve/malware-verdicts', '/resolve/ai-firewall', '/resolve/sensor-provisioning',
         '/resolve/api-specs', '/resolve/integrations', '/resolve/messaging', '/resolve/registries', '/resolve/vault',
         '/resolve/github-posture', '/resolve/github-risk',
     ),
@@ -878,7 +878,7 @@ export const productSettings: Record<SettingsProduct, ConsoleNavItem[]> = {
     guardian: [
         { label: 'Guardian settings', to: '/resolve/guardian/settings', icon: 'mdi-cog-outline' },
         { label: 'Sources', to: '/resolve/guardian/sources', icon: 'mdi-database-import-outline' },
-        page('/resolve/malware-curation'),
+        page('/resolve/malware-verdicts'),
         page('/resolve/sensor-provisioning'),
     ],
 }
