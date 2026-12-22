@@ -3,6 +3,7 @@
 // card and structured data written in.
 import template from './shell.html?raw'
 import heads from '../data/head.json'
+import { articles } from '@/shared/articles'
 
 export const SITE = 'https://www.vulnes.is'
 
@@ -28,8 +29,18 @@ const setMeta = (html: string, attr: 'name' | 'property', key: string, value: st
 /** JSON for a <script> block: a closing tag or comment opener inside a string cannot end the block. */
 const jsonForScript = (value: unknown): string => JSON.stringify(value).replace(/</g, '\\u003c')
 
+/**
+ * An article with no entry in head.json (the live-data pieces, whose crawler
+ * page the Worker used to write) takes its head from the article list.
+ */
+const articleHead = (path: string): PageHead | undefined => {
+    const a = articles.find(x => x.path === path)
+
+    return a && { title: `${a.title} | Vulnesis`, description: a.description, keywords: a.keywords, ogType: 'article' }
+}
+
 export const headFor = (path: string, opts: { noindex?: boolean } = {}): string => {
-    const page = (heads as Record<string, PageHead>)[path]
+    const page = (heads as Record<string, PageHead>)[path] ?? articleHead(path)
     const canonical = `${SITE}${path === '/' ? '' : path}`
     let html = STANDARD.replace(/<!--[\s\S]*?-->\s*/g, '')
 
