@@ -2,6 +2,7 @@
 import MkInk from '@/components/marketing/mk-ink.vue'
 import { severityVar } from '@shared/marketing-chart-palette'
 import CveLookup from '@/components/CveLookup.vue'
+import ArchiveShowMore from '@/components/articles/ArchiveShowMore.vue'
 import SafeHarbourBadge from '@/components/articles/SafeHarbourBadge.vue'
 import VulnPriorityControls from '@/components/articles/VulnPriorityControls.vue'
 import {
@@ -12,6 +13,7 @@ import {
     type OrderableAdvisory,
     type OrderingStrategy,
 } from '@/shared/vendor-risk-ordering'
+import { useSteppedAdvisories } from '@/shared/stepped-list'
 import { useVdbConsoleStore } from '@/stores/vdb-console'
 import { computed, ref, watch } from 'vue'
 
@@ -70,6 +72,10 @@ const orderAccessor = (a: GoogleAdvisory): OrderableAdvisory => ({
 
 const orderedAdvisories = computed(
     () => orderAdvisories(props.detail.advisories, orderAccessor, orderStrategy.value),
+)
+
+const { shown: shownAdvisories, left, next, more, products, cves } = useSteppedAdvisories(
+    orderedAdvisories, a => advisoryAnchor(a.advisoryId), () => [orderStrategy.value, props.detail.month],
 )
 
 const SEVERITY_ORDER = ['Critical', 'High', 'Medium', 'Low', 'Unrated']
@@ -156,6 +162,8 @@ const maxSeverityCount = computed(
 const exploitedAdvisories = computed(
     () => props.detail.advisories.filter(a => a.isExploited),
 )
+
+const exploitedCves = computed(() => [...new Set(exploitedAdvisories.value.flatMap(a => a.cveAliases))])
 
 // Distinct affected packages for an exploited advisory, which drives the per-item
 // Safe Harbour check. Deduped by ecosystem+name; items without a package name
@@ -582,16 +590,19 @@ function advisoryAnchor(id: string): string {
                 CISA KEV, EU KEV, or VulnCheck KEV. Hover any chip for live exploit intelligence.
             </p>
             <div class="pt-exploited__chips">
-                <template
-                    v-for="adv in exploitedAdvisories"
-                    :key="`exp-${adv.advisoryId}`"
+                <CveLookup
+                    v-for="cveId in cves.cut('exploited', exploitedCves)"
+                    :key="`exp-${cveId}`"
+                    :cve="cveId"
+                />
+                <VBtn
+                    v-if="cves.hidden('exploited', exploitedCves)"
+                    size="small"
+                    variant="text"
+                    @click="cves.showAll('exploited')"
                 >
-                    <CveLookup
-                        v-for="cveId in adv.cveAliases"
-                        :key="`exp-${adv.advisoryId}-${cveId}`"
-                        :cve="cveId"
-                    />
-                </template>
+                    Show all {{ exploitedCves.length }}
+                </VBtn>
             </div>
         </div>
 
@@ -791,7 +802,7 @@ function advisoryAnchor(id: string): string {
 
         <div class="pt-advisories">
             <article
-                v-for="adv in orderedAdvisories"
+                v-for="adv in shownAdvisories"
                 :id="advisoryAnchor(adv.advisoryId)"
                 :key="adv.advisoryId"
                 class="pt-advisory"
@@ -865,10 +876,18 @@ function advisoryAnchor(id: string): string {
                 >
                     <span class="rh-advisory__cves-label">CVEs:</span>
                     <CveLookup
-                        v-for="cveId in adv.cveAliases"
+                        v-for="cveId in cves.cut(adv.advisoryId, adv.cveAliases)"
                         :key="`${adv.advisoryId}-${cveId}`"
                         :cve="cveId"
                     />
+                    <VBtn
+                        v-if="cves.hidden(adv.advisoryId, adv.cveAliases)"
+                        size="small"
+                        variant="text"
+                        @click="cves.showAll(adv.advisoryId)"
+                    >
+                        Show all {{ adv.cveAliases.length }} CVEs
+                    </VBtn>
                 </div>
 
                 <div
@@ -877,11 +896,19 @@ function advisoryAnchor(id: string): string {
                 >
                     <span style="font-size:.78rem;font-weight:600;color:var(--vx-fg-muted)">Safe Harbour:</span>
                     <SafeHarbourBadge
-                        v-for="p in shPackages(adv)"
+                        v-for="p in products.cut(`sh-${adv.advisoryId}`, shPackages(adv))"
                         :key="`${adv.advisoryId}-sh-${p.ecosystem}-${p.name}`"
                         :package-name="p.name"
                         :ecosystem="p.ecosystem"
                     />
+                    <VBtn
+                        v-if="products.hidden(`sh-${adv.advisoryId}`, shPackages(adv))"
+                        size="small"
+                        variant="text"
+                        @click="products.showAll(`sh-${adv.advisoryId}`)"
+                    >
+                        Show all {{ shPackages(adv).length }}
+                    </VBtn>
                 </div>
 
                 <div
@@ -903,7 +930,7 @@ function advisoryAnchor(id: string): string {
                         </thead>
                         <tbody>
                             <tr
-                                v-for="(prod, i) in adv.products"
+                                v-for="(prod, i) in products.cut(adv.advisoryId, adv.products)"
                                 :key="`${adv.advisoryId}-${i}-${prod.productName}`"
                             >
                                 <td>{{ prod.productName }}</td>
@@ -925,6 +952,15 @@ function advisoryAnchor(id: string): string {
                             </tr>
                         </tbody>
                     </table>
+                    <VBtn
+                        v-if="products.hidden(adv.advisoryId, adv.products)"
+                        size="small"
+                        variant="text"
+                        class="mt-2"
+                        @click="products.showAll(adv.advisoryId)"
+                    >
+                        Show all {{ adv.products.length }} products
+                    </VBtn>
                 </div>
 
                 <footer class="pt-advisory__downloads">
@@ -963,6 +999,13 @@ function advisoryAnchor(id: string): string {
                 </footer>
             </article>
         </div>
+
+        <ArchiveShowMore
+            :next="next"
+            :left="left"
+            :total="detail.advisories.length"
+            @more="more"
+        />
     </div>
 </template>
 

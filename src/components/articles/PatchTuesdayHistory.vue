@@ -2,6 +2,7 @@
 import MkInk from '@/components/marketing/mk-ink.vue'
 import { severityVar } from '@shared/marketing-chart-palette'
 import CveLookup from '@/components/CveLookup.vue'
+import ArchiveShowMore from '@/components/articles/ArchiveShowMore.vue'
 import VulnPriorityControls from '@/components/articles/VulnPriorityControls.vue'
 import {
     DEFAULT_ORDERING_STRATEGY,
@@ -11,6 +12,7 @@ import {
     type OrderableAdvisory,
     type OrderingStrategy,
 } from '@/shared/vendor-risk-ordering'
+import { useSteppedAdvisories } from '@/shared/stepped-list'
 import { useVdbConsoleStore } from '@/stores/vdb-console'
 import { computed, ref, watch } from 'vue'
 
@@ -94,6 +96,10 @@ const orderAccessor = (a: Advisory): OrderableAdvisory => ({
 
 const orderedAdvisories = computed(
     () => orderAdvisories(props.detail.advisories, orderAccessor, orderStrategy.value),
+)
+
+const { shown: shownAdvisories, left, next, more, products, cves } = useSteppedAdvisories(
+    orderedAdvisories, a => a.cveId, () => [orderStrategy.value, props.detail.dateSlug],
 )
 
 function severityColor(sev: string | null | undefined): string {
@@ -786,10 +792,18 @@ function whenClass(dateStr: string): string {
             </h3>
             <div class="pt-exploited__chips">
                 <CveLookup
-                    v-for="adv in exploitedAdvisories"
+                    v-for="adv in cves.cut('exploited', exploitedAdvisories)"
                     :key="`exp-${adv.cveId}`"
                     :cve="adv.cveId"
                 />
+                <VBtn
+                    v-if="cves.hidden('exploited', exploitedAdvisories)"
+                    size="small"
+                    variant="text"
+                    @click="cves.showAll('exploited')"
+                >
+                    Show all {{ exploitedAdvisories.length }}
+                </VBtn>
             </div>
         </div>
 
@@ -801,7 +815,7 @@ function whenClass(dateStr: string): string {
 
         <div class="pt-advisories">
             <article
-                v-for="adv in orderedAdvisories"
+                v-for="adv in shownAdvisories"
                 :id="adv.cveId"
                 :key="adv.cveId"
                 class="pt-advisory"
@@ -885,7 +899,7 @@ function whenClass(dateStr: string): string {
                         </thead>
                         <tbody>
                             <tr
-                                v-for="prod in family.products"
+                                v-for="prod in products.cut(`${adv.cveId}-${family.familyName}`, family.products)"
                                 :key="prod.csafProductId"
                             >
                                 <td>{{ prod.productName }}</td>
@@ -917,6 +931,15 @@ function whenClass(dateStr: string): string {
                             </tr>
                         </tbody>
                     </table>
+                    <VBtn
+                        v-if="products.hidden(`${adv.cveId}-${family.familyName}`, family.products)"
+                        size="small"
+                        variant="text"
+                        class="mt-2"
+                        @click="products.showAll(`${adv.cveId}-${family.familyName}`)"
+                    >
+                        Show all {{ family.products.length }} products
+                    </VBtn>
                 </div>
 
                 <footer class="pt-advisory__downloads">
@@ -955,6 +978,13 @@ function whenClass(dateStr: string): string {
                 </footer>
             </article>
         </div>
+
+        <ArchiveShowMore
+            :next="next"
+            :left="left"
+            :total="detail.advisories.length"
+            @more="more"
+        />
     </div>
 </template>
 
