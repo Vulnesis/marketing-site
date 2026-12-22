@@ -266,7 +266,18 @@
   <script>
     // Phase 2 2025 Brand Colors - Theme Detection
     (function() {
-      const storedTheme = localStorage.getItem('/member/theme');
+      let storedTheme = null;
+      try { storedTheme = localStorage.getItem('/member/theme'); } catch (e) { /* storage blocked */ }
+
+      // The product consoles are on their own hosts and read the choice from the
+      // vx_theme cookie. Only this host can read what was saved before that
+      // cookie, so pass it on once. These pages always render light themselves.
+      if ((storedTheme === 'light' || storedTheme === 'dark')
+        && location.hostname.endsWith('.vulnes.is')
+        && !/(?:^|;\s*)vx_theme=/.test(document.cookie)) {
+        document.cookie = 'vx_theme=' + storedTheme + '; Domain=.vulnes.is; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
+      }
+
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const theme = storedTheme || (prefersDark ? 'dark' : 'light');
 
