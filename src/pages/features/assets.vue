@@ -15,7 +15,7 @@ import { DOCS } from '@/shared/docs-links'
 
 const assetsShots: ShowcaseShot[] = [
     { name: 'graph-v2', alt: 'The Tech Stack Graph page in the Resolve Platform. A node graph links a repository to what its scans found, with node type filters and organisation metrics across the top and a detail panel open on the repository showing its branch, commit and what the graph holds for it.' },
-    { name: 'repositories-inspector-spot', width: 2400, height: 1688, alt: 'The Repositories page in the Resolve Platform. A count of repositories in the estate sits above a weekly chart of scans and a filterable list, with the selected repository open in an inspector showing its scan state, open findings and last scan.' },
+    { name: 'repositories-inspector-spot-v2', width: 2400, height: 1688, alt: 'The Repositories page in the Resolve Platform. The summary counts the repositories in the estate, how many are scanned, how many have findings but no scan, and how many have malware, above a weekly chart of scans. Below it, a list searched for one repository shows its open findings and which scanners have run, with that repository open in an inspector.' },
 ]
 
 const ga4 = useGA4()

@@ -106,6 +106,8 @@
     "pix-phone-work",
     "quality-gate",
     "quality-gate-spot",
+    "repositories-inspector",
+    "repositories-inspector-spot",
     "repositories-spot",
     "repository-detail",
     "repository-detail-spot",
