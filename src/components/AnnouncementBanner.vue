@@ -378,10 +378,8 @@ function dismiss(config: AnnouncementConfig) {
 
 .announcement__text {
     color: rgba(255, 255, 255, 0.8);
-    white-space: nowrap;
 
     @media (max-width: 600px) {
-        white-space: normal;
         text-align: center;
     }
 }
@@ -390,8 +388,11 @@ function dismiss(config: AnnouncementConfig) {
     color: var(--c-accent);
     font-weight: 600;
     text-decoration: none;
-    white-space: nowrap;
     transition: opacity 0.15s;
+
+    @media (max-width: 600px) {
+        text-align: center;
+    }
 
     &:hover {
         opacity: 0.8;
