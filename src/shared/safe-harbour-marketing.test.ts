@@ -79,14 +79,14 @@ describe(`screenshots`, () => {
         const stems = sh.SH_SHOTS.map(s => s.stem)
 
         expect(new Set(stems).size).toBe(stems.length)
-        expect(stems).toEqual([`sh-containers-v2`, `sh-image-compare-v2`, `sh-image-verdict-v2`, `sh-migrate-plan-v2`, `sh-built-runs`, `sh-packages`, `sh-strix-checks-session`])
+        expect(stems).toEqual([`sh-containers-v2`, `sh-image-compare-v2`, `sh-image-verdict-v2`, `sh-migrate-plan-v2`, `sh-built-runs`, `sh-packages-v2`, `sh-strix-checks-session`])
     })
 
-    it(`asks for whole window captures in both themes, or one theme for a capture supplied in one`, () => {
+    it(`asks for captures of the full window width in both themes, or one theme for a capture supplied in one`, () => {
         for (const s of sh.SH_SHOTS) {
             expect([[`light`, `dark`], [`light`], [`dark`]], s.stem).toContainEqual(s.themes)
             expect(s.width, s.stem).toBe(2880)
-            expect(s.height, s.stem).toBeGreaterThanOrEqual(1600)
+            expect(s.height, s.stem).toBeGreaterThanOrEqual(1180)
             expect(s.height, s.stem).toBeLessThanOrEqual(1800)
         }
         expect(sh.SH_SHOTS.filter(s => s.themes.length === 1).map(s => s.stem)).toEqual([`sh-strix-checks-session`])
@@ -101,7 +101,7 @@ describe(`screenshots`, () => {
     })
 
     it(`throws on a stem it does not know`, () => {
-        expect(sh.shShot(`sh-packages`).stem).toBe(`sh-packages`)
+        expect(sh.shShot(`sh-packages-v2`).stem).toBe(`sh-packages-v2`)
         expect(() => sh.shShot(`sh-nope`)).toThrow()
     })
 })

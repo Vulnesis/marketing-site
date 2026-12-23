@@ -145,6 +145,7 @@
     "sh-image-compare",
     "sh-image-verdict",
     "sh-migrate-plan",
+    "sh-packages",
     "sh-pix-checks",
     "sh-pix-checks-session",
     "sh-strix-checks",

@@ -94,13 +94,13 @@ export const SH_SHOTS: ShShotSpec[] = [
         themes: [`light`, `dark`],
     },
     {
-        stem: `sh-packages`,
+        stem: `sh-packages-v2`,
         route: `/resolve/safe-harbour?lens=packages`,
         section: `pillar-safe-harbour`,
-        mustShow: `The Packages lens with a policy chosen across a manifest set, the version moves listed and the pull request ready to open`,
-        alt: `The Packages lens of the Safe Harbour workspace, with one version policy applied across a set of manifests, each dependency move listed, and a pull request ready to open.`,
+        mustShow: `The Packages lens with a policy chosen across a manifest set, the changes each policy makes and the regenerated lockfile`,
+        alt: `The Packages lens of the Safe Harbour workspace. Four version policies sit side by side, each with the number of changes it makes, and the safest one is chosen. A panel beside them counts the changes and what is held back for a decision, and shows the lockfile regenerated for the pull request.`,
         width: 2880,
-        height: 1800,
+        height: 1180,
         themes: [`light`, `dark`],
     },
     {

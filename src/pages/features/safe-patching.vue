@@ -443,7 +443,7 @@ const matrixPackages = [
                 </div>
 
                 <div class="sp__shot">
-                    <ShShot stem="sh-packages" />
+                    <ShShot stem="sh-packages-v2" />
                 </div>
 
                 <p class="mk-body mk-body--lead sp__matrix-lead">
