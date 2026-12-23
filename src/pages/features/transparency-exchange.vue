@@ -168,7 +168,7 @@ const componentReleaseResponse = `{
 // visible in the picture or it is not being made.
 const SHOTS = 'https://vulnes.is/marketing/images'
 
-const explorerShot = `${SHOTS}/tea-provider-spot-v3-light.webp`
+const explorerShot = `${SHOTS}/tea-provider-spot-v4-light.webp`
 const celShot = `${SHOTS}/tea-query-spot-v3-light.webp`
 const ossShot = `${SHOTS}/tea-open-source-spot-v2-light.webp`
 const releaseShot = `${SHOTS}/tea-release-spot-v2-light.webp`
@@ -879,11 +879,11 @@ const celExamples = [
                     <div class="mk-frame">
                         <img
                             :src="explorerShot"
-                            alt="The TEA Explorer in the Resolve Platform: a provider selector with the endpoint root, specification version and auth scheme, cards for the open source, first party and component catalogues and for publishing, and five Insights tiles each labelled with the CEL predicate that produces its number"
+                            alt="The TEA Explorer in the Resolve Platform: a provider selector with the endpoint root, specification version and auth scheme, a search box, cards for the open source, first party and component catalogues and for publishing, and five Insights tiles each labelled with the CEL predicate that produces its number"
                             loading="lazy"
                             decoding="async"
                             width="2400"
-                            height="1712"
+                            height="1880"
                         >
                     </div>
                     <figcaption class="tea-figcaption">
