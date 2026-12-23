@@ -38,7 +38,7 @@ interface NavItem { text: string, link: string, external?: boolean }
 
 const nav: NavItem[] = [
     { text: 'Software Factory', link: '/features/software-factory' },
-    { text: 'Vulnerability database', link: '/vdb' },
+    { text: 'AI features', link: '/features/ai' },
     { text: 'Free tier', link: '/features/community' },
     { text: 'Research Lab', link: '/articles' },
 ]

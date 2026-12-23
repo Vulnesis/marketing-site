@@ -119,10 +119,10 @@ describe('NavigationHeader full-screen menu', () => {
         expect(wrapper.findAll('#site-mobile-menu .mobile-link-title').map(n => n.text())).toContain('Free tier')
     })
 
-    it('keeps only Software Factory, the database, the free tier and the Research Lab as links', async () => {
+    it('keeps only Software Factory, AI features, the free tier and the Research Lab as links', async () => {
         const { wrapper } = await mountHeader()
 
-        expect(wrapper.findAll('.nav-links .nav-link').map(n => n.text())).toEqual(['Software Factory', 'Vulnerability database', 'Free tier', 'Research Lab'])
+        expect(wrapper.findAll('.nav-links .nav-link').map(n => n.text())).toEqual(['Software Factory', 'AI features', 'Free tier', 'Research Lab'])
     })
 
     it('links Software Factory from the top bar and the full-screen menu', async () => {
