@@ -686,7 +686,7 @@ export const comparisonRows: ComparisonRow[] = [
         values: { community: false, pro: true, teams: true, enterprise: true },
     },
     {
-        label: 'TEA sharing: private, named-organisation, or public visibility',
+        label: 'TEA sharing: your organisation, named organisations, any signed-in user, or public',
         values: { community: false, pro: true, teams: true, enterprise: true },
     },
     {

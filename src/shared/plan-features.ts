@@ -129,25 +129,24 @@ export const pagePlanFeatures: Record<string, PlanSection[]> = {
     // TEA Explorer. Split deliberately: a signed-in community user sees REAL
     // Insights data from the Vulnesis transparency log, because showing a mock
     // to someone who has an account teaches them nothing, and browses the
-    // open-source catalogue and every public first-party record for real. What
-    // is Pro is the organisation's own PRIVATE and SHARED records, publishing,
+    // open-source catalogue and every record opened to them for real. What is
+    // Pro is the organisation's own INTERNAL records, publishing,
     // and registering other organisations' TEA endpoints.
     'vdb-tea': [
         // Listed first, and at the lowest tier, because it is the one part of
         // TEA that is not ours to gate. A publisher's public records are
         // readable by anyone: that is what makes TEA an exchange rather than a
         // portal, and a pricing page that implied otherwise would be claiming a
-        // restriction the protocol does not have. Two roots serve them. The
-        // first-party root (www.vulnes.is/tea) answers with no credential at
-        // all and returns public objects only. The open-source catalogue
-        // (www.vulnes.is/tea/public) needs an API key but no plan: the
-        // server checks no plan on a read, so the free community tier reads all
-        // of it, and so does the CLI with its built-in community credential.
+        // restriction the protocol does not have. Two roots serve them, the
+        // first-party one (www.vulnes.is/tea) and the open-source catalogue
+        // (www.vulnes.is/tea/public), and both answer with no credential at all.
+        // Signed out, the catalogue is limited per visitor. Signing in, on any
+        // plan, adds the records publishers opened to every signed-in user.
         {
             key: 'tea-public',
             label: 'Open-source catalogue and public records',
             requiredPlan: 'community',
-            description: 'Read any publisher’s public TEA records: products, releases, collections, SBOMs, VEX and download links. Vulnesis’s own public records need no account at www.vulnes.is/tea. The open-source catalogue needs an API key on any plan, and the Explorer and the CLI browse it on the free tier.',
+            description: 'Read any publisher’s public TEA records: products, releases, collections, SBOMs, VEX and download links. None of it needs an account, in the Explorer or over the API, and that includes the open-source catalogue. A free account adds the records publishers opened to every signed-in user.',
         },
         {
             key: 'tea-insights',
@@ -159,13 +158,13 @@ export const pagePlanFeatures: Record<string, PlanSection[]> = {
             key: 'tea-publish',
             label: 'Publishing & sharing',
             requiredPlan: 'pro',
-            description: 'Publish your own products, releases and artifacts, and choose who may read them: your organisation, named counterparties, or anyone.',
+            description: 'Publish your own products, releases and artifacts, and choose who may read them: your organisation, named counterparties, any signed-in user, or anyone.',
         },
         {
             key: 'tea-explorer',
-            label: 'Private first-party records & providers',
+            label: 'Your own records & providers',
             requiredPlan: 'pro',
-            description: 'Explore your own organisation’s private and shared records in the log (public first-party records are open to everyone), and register other organisations’ TEA endpoints to browse theirs through the same client.',
+            description: 'Explore your own organisation’s internal records in the log (public records are open to everyone), and register other organisations’ TEA endpoints to browse theirs through the same client.',
         },
     ],
     // Guardian (the SIEM): search, alert rules, triggers and scheduled sends

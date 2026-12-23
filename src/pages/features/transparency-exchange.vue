@@ -1092,20 +1092,19 @@ const celExamples = [
                         Authentication, and when it applies
                     </h3>
                     <p class="mk-body tea-guide-body">
-                        On the Vulnesis root, authentication is optional and only widens what you
-                        can see: a credential gets you objects shared with your organisation in
-                        addition to the public ones, and you need none to read a public record. If
-                        you do send a credential it must be valid. An unrecognised one is refused
-                        with <code>401</code> rather than quietly downgraded to anonymous, so a
-                        stale key fails loudly instead of silently hiding your private releases.
-                        The open-source catalogue at <code>/tea/public</code> is the exception: it
-                        asks for an API key, and any plan will do, including the
+                        Authentication is optional and only widens what you can see. You need no
+                        credential to read a public record, or anything in the open-source
+                        catalogue at <code>/tea/public</code>. A credential, on any plan including the
                         <RouterLink
                             to="/features/community"
                             class="free-tier-link"
                         >
                             free community tier
-                        </RouterLink>.
+                        </RouterLink>, adds the records their publishers opened to every signed-in
+                        user and those shared with your organisation. If you do send a credential
+                        it must be valid. An unrecognised one is refused with <code>401</code>
+                        rather than quietly downgraded to anonymous, so a stale key fails loudly
+                        instead of silently hiding your own releases.
                     </p>
 
                     <h3 class="mk-h3 tea-step">
