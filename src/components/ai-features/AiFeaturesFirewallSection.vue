@@ -102,7 +102,11 @@ const trackExplore = (): void => {
                 >
                     <div class="demo__end">
                         <span class="demo__label">Your app or agent sends</span>
-                        <span class="demo__text demo__sent">{{ current.sent }}</span>
+                        <!-- The @ is its own element: Cloudflare rewrites a whole address in the page into a protected link. -->
+                        <span class="demo__text demo__sent"><template
+                            v-for="(part, i) in current.sent.split('@')"
+                            :key="i"
+                        ><span v-if="i > 0">@</span>{{ part }}</template></span>
                     </div>
                     <AifArrow />
                     <ol class="demo__gates">

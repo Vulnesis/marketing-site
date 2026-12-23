@@ -1842,7 +1842,7 @@
       "name": "Which clients work with it?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Four request surfaces are served, which covers most of the ecosystem: OpenAI Chat Completions for the OpenAI SDKs and LangChain, OpenAI Responses for Codex CLI, Anthropic Messages for the Anthropic SDKs, Claude Code and Claude Desktop, and Kiro for the Kiro IDE and CLI, which sign in with a stored Kiro login rather than an API key. Each is a base URL change and nothing else. No proxy to run, no certificate to install, no agent on the machine."
+       "text": "Four request surfaces are served, which covers most of the ecosystem: OpenAI Chat Completions for the OpenAI SDKs and LangChain, OpenAI Responses for Codex CLI, Anthropic Messages for the Anthropic SDKs, Claude Code and Claude Desktop, and Kiro for Belai, using a stored Kiro login rather than an API key. Each is a base URL change and nothing else. No proxy to run, no certificate to install, no agent on the machine."
       }
      },
      {
