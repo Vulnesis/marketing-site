@@ -16,8 +16,9 @@ The product documentation is docs.vulnes.is. Every page there has a Markdown twi
 - **CLI**: single static Go binary, no runtime: SCA, SAST, secrets, IaC, container, binary and malware scanning, license, SBOM and VEX in one `vulnesis scan`.
 - **VDB**: the vulnerability + exploit database behind it all. 150+ sources, one API, normalised and enriched. Free Community tier.
 - **MCP server**: `https://mcp.vulnes.is/mcp`, MCP revision 2026-07-28. 31 tools and 18 workflow prompts over live VDB data. One URL and one header, nothing to install, no local binary. The broadest way for any agent to reach Vulnesis.
-- **Agent guard**: `vulnesis agent install` wires the coding agents on a machine: a PreToolUse hook that answers when an agent adds a dependency, in the agent's own context.
+- **Agent guard**: `vulnesis agent install` wires Claude Code and Codex on a machine: a PreToolUse hook that answers when an agent adds a dependency, in the agent's own context.
 - **Software Factory**: `https://www.vulnes.is/features/software-factory`: findings, issues and failing builds go through decision steps, 58 built-in agents in 6 crews and plain-rule quality gates. People approve the changes that matter, and each run ends in a draft pull request with its run trace and evidence. It has a checkpoint queue for everything that waits on a person, a merge-conflict resolver agent, agent memory, delivery estimates with a measured, derived or assumed basis on every figure, and Strix Call to run it by phone.
+- **AI Firewall**: `https://www.vulnes.is/features/ai-firewall`: one gateway in front of 13 model providers. Change the base URL and use your own provider key. The gateway, key vault and inventory of the tools, MCP servers, skills and clients agents carry are on every plan, including free Community; provider and model policy and metadata-only decision logs start on Pro; content rules, personal data redaction, agent rules and approvals start on Business. Prompts are never stored.
 - **Guardian**: `https://www.vulnes.is/features/guardian`: the Vulnesis SIEM. Keleustes Sandbox egress, firewall and runtime sensor decisions are already rows, not counted against the ingest pack; one CloudFormation stack and Logpush jobs add AWS and Cloudflare logs. A search language and Sigma in one editor, rules about every two minutes, triggers that start a Software Factory investigation on a Keleustes Sandbox, and a remediator that, after a person approves, writes a draft pull request. Three ingest packs on the Business or Enterprise plan.
 - **Keleustes Sandbox**: `https://www.vulnes.is/features/keleustes-sandbox`: Belai hosted by Vulnesis, an isolated machine that runs agent sessions and Software Factory work around the clock with controlled egress, so you do not have to host Belai yourself.
 - **Keleustes**: `https://www.vulnes.is/features/keleustes`: the Software Factory as an open source desktop app (Apache-2.0) for Linux, macOS and Windows. It starts 25 coding agent CLIs (Claude Code, Codex, GitHub Copilot CLI, Gemini CLI, Cursor, opencode, Goose, Aider and others) on machines you own and detects 23 more. One queue routes work by agent, model and host; agents message each other over A2A; Belai's agents share memory. It serves self-hosted models (llama.cpp, vLLM, Ollama, LM Studio, LiteLLM), works with GitHub, GitLab, Gitea, Forgejo and Codeberg, recommends git hooks, keeps its library as files in git, and changes its own setup on request through Tune. No sign-in; hosts join with a single-use token over mutual TLS, and the data stays on your disk. Source: https://github.com/Vulnesis/keleustes.
@@ -198,10 +199,12 @@ One page each, because the skills directory a host reads and the hook contract i
 accepts differ per agent: https://www.vulnes.is/agents
 
 Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Pi, Gemini CLI, opencode,
-Windsurf, Zed, Amp. Wire them all with one command:
+Windsurf, Zed, Amp. Two commands: guard hooks for Claude Code and Codex, and
+skills for the rest as well:
 
 ```bash
-vulnesis agent install        # detects what is installed, wires each one
+vulnesis agent install        # guard hooks in Claude Code and Codex
+vulnesis skills install       # skills for every supported agent it finds
 vulnesis agent hosts          # the support matrix the installer acts on
 ```
 
@@ -214,11 +217,12 @@ active exploitation, and silent whenever the repository's policy is satisfied.
 ## AI governance: build, observe, govern, prove
 
 The compliance evidence is a by-product of developers working, not a separate
-exercise: https://www.vulnes.is/ai-features
+exercise: https://www.vulnes.is/features/ai
 
 - **Observe**: `vulnesis aibom` emits a CycloneDX AI-BOM of every AI SDK, model,
   coding agent, MCP server, skill and hook in a repository. The AI Firewall
-  records what agents actually reached for at runtime. The gap is the finding.
+  lists the tools, MCP servers, skills and clients agents carry in their
+  requests. The gap is the finding.
 - **Govern**: allow and deny at provider, model, tool, MCP server, skill and
   client granularity: https://www.vulnes.is/features/ai-firewall
 - **Prove**: EU AI Act, NIST AI RMF and ISO/IEC 42001 reports assembled from the

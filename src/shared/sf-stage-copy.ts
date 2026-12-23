@@ -24,6 +24,7 @@ export const PLATFORM_REMEDIATE = {
         { label: `Campaigns`, to: `/features/campaigns` },
         { label: `Virtual patching`, to: `/features/virtual-patching` },
         { label: `Package Firewall`, to: `/features/package-firewall` },
+        { label: `AI Firewall`, to: `/features/ai-firewall` },
     ] as StageLink[],
 }
 

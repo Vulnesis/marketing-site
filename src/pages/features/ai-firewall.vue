@@ -43,11 +43,11 @@ onMounted(() => {
                 name: 'Vulnesis AI Firewall',
                 applicationCategory: 'SecurityApplication',
                 operatingSystem: 'Cross-platform',
-                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Gateway and BYOK vault free on the Community plan; policy and guardrails on Pro and Business' },
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Gateway, BYOK vault and AI inventory free on the Community plan; provider and model policy from Pro; content and agent rules from Business' },
                 featureList: [
                     'OpenAI-compatible LLM gateway (Chat Completions and Responses)',
                     'Anthropic Messages API: firewall Claude Code and Claude Desktop',
-                    'Kiro IDE and CLI through a stored Kiro sign-in, no API key to hand out',
+                    'Kiro models in Belai through a stored Kiro sign-in, no API key to hand out',
                     'Four request surfaces: OpenAI Chat, OpenAI Responses, Anthropic Messages and Kiro',
                     'Coding agents wired in one command: Claude Code, Codex, Continue, Aider',
                     'Provider allow / deny policies',
@@ -60,6 +60,8 @@ onMounted(() => {
                     'Agent tool allow / deny policy: govern which tools an agent offers the model',
                     'MCP server allow / deny policy, including remote MCP by URL',
                     'Skill and client allow / deny policy',
+                    'Hold a new tool or MCP server for a person to approve',
+                    'Custom providers: your own endpoint behind the same policy',
                     'Strip a tool or MCP server from a request without breaking the session',
                     'Runtime AI inventory: every tool, MCP server, skill and client your agents actually use',
                     'Client identification: Claude Code, Codex CLI, Cursor, Claude Desktop, SDKs',
@@ -114,7 +116,7 @@ const providers = [
                 </template>
                 <template #lede>
                     <p class="mk-hero__lede hero-sub">
-                        One gateway in front of <strong>13 LLM providers</strong> over <strong>4 request surfaces</strong>: OpenAI, Anthropic, Mistral, Groq, DeepSeek, xAI, OpenRouter, Together&nbsp;AI, Fireworks&nbsp;AI, Alibaba&nbsp;Cloud, Moonshot&nbsp;AI, MiniMax, and Kiro. Your apps carry <strong>one Vulnesis API key</strong>; each provider key (for Kiro, a stored sign-in) is stored once in a <strong>KMS-encrypted vault</strong> and injected by the gateway after every request clears your provider, model, content and <strong>agent-capability</strong> policies, with <strong>zero prompts logged</strong>. It is the only gateway that will tell you which <strong>MCP servers</strong> your developers have wired into Claude Code, and refuse the ones you have not approved.
+                        One gateway in front of <strong>13 LLM providers</strong> over <strong>4 request surfaces</strong>: OpenAI, Anthropic, Mistral, Groq, DeepSeek, xAI, OpenRouter, Together&nbsp;AI, Fireworks&nbsp;AI, Alibaba&nbsp;Cloud, Moonshot&nbsp;AI, MiniMax, and Kiro. Your apps carry <strong>one Vulnesis API key</strong>; each provider key (for Kiro, a stored sign-in) is stored once in a <strong>KMS-encrypted vault</strong> and injected by the gateway after every request clears your provider, model, content and <strong>agent-capability</strong> policies, with <strong>zero prompts logged</strong>. It tells you which <strong>MCP servers</strong> your developers have wired into Claude Code, and refuses the ones you have not approved.
                         <strong>The gateway and the key vault are <RouterLink to="/features/community" class="free-tier-link">free on every plan</RouterLink></strong>, across all 13 providers. Policy is included on Pro, and guardrails and agent governance on Business.
                     </p>
                     <div
@@ -163,7 +165,7 @@ const providers = [
                         <pre class="term-body"><code><span class="t-dim"># One-time: store your OpenAI key in the BYOK vault (dashboard)
 # Then: same SDK, one Vulnesis key: swap one URL</span>
 <span class="t-prompt">$</span> <span class="t-cmd">export OPENAI_BASE_URL=https://guardrails.vulnes.is/openai/&lt;org-uuid&gt;/v1</span>
-<span class="t-prompt">$</span> <span class="t-cmd">export OPENAI_API_KEY=$VULNETIX_API_KEY</span>
+<span class="t-prompt">$</span> <span class="t-cmd">export OPENAI_API_KEY=$VULNESIS_API_KEY</span>
 
 <span class="t-prompt">$</span> <span class="t-cmd">python chat.py "summarise our Q3 incident report"</span>
 <span class="t-ok">✓ 200 OK, forwarded to api.openai.com with your vaulted key</span>
@@ -177,10 +179,9 @@ const providers = [
 <span class="t-err">✗ 403 Forbidden</span>
 {
   <span class="t-key">"error"</span>: {
-    <span class="t-key">"message"</span>: <span class="t-str">"request blocked by AI firewall policy:
-                model gpt-4o is denied by organisation policy"</span>,
+    <span class="t-key">"message"</span>: <span class="t-str">"model gpt-4o is denied by organisation policy"</span>,
     <span class="t-key">"type"</span>: <span class="t-str">"policy_violation"</span>,
-    <span class="t-key">"code"</span>: <span class="t-str">"request_blocked"</span>
+    <span class="t-key">"code"</span>: <span class="t-str">"model_denied"</span>
   }
 }</code></pre>
                     </div>
@@ -207,18 +208,18 @@ const providers = [
                     <p class="mk-lede mk-lede--on-dark reveal-on-scroll">
                         Whatever speaks to an LLM in your organization (an SDK, an agent framework, a coding
                         assistant, a shell script) resolves through the same gateway, and the same policy stack
-                        runs before anything leaves your perimeter.
+                        runs before the request reaches a provider.
                     </p>
                 </div>
                 <AiGatewayDiagram />
                 <div class="pf-stats reveal-on-scroll">
                     <div class="pf-stat">
-                        <span class="mk-stat mk-stat--mint">12</span>
+                        <span class="mk-stat mk-stat--mint">{{ providers.length }}</span>
                         <span class="pf-stat__label">Providers, every plan</span>
                     </div>
                     <div class="pf-stat">
-                        <span class="mk-stat mk-stat--mint">7</span>
-                        <span class="pf-stat__label">Rule types</span>
+                        <span class="mk-stat mk-stat--mint">4</span>
+                        <span class="pf-stat__label">Request surfaces</span>
                     </div>
                     <div class="pf-stat">
                         <span class="mk-stat mk-stat--mint">0</span>
@@ -311,7 +312,7 @@ const providers = [
                             </div>
                             <pre class="term-body"><code><span class="t-dim"># Provider allowed (default), Mistral key in the vault, request passes</span>
 <span class="t-prompt">$</span> <span class="t-cmd">curl https://guardrails.vulnes.is/mistral/&lt;org-uuid&gt;/v1/chat/completions \
-  -H "Authorization: Bearer $VULNETIX_API_KEY" \
+  -H "Authorization: Bearer $VULNESIS_API_KEY" \
   -d '{"model":"mistral-small-latest","messages":[…]}'</span>
 <span class="t-ok">✓ 200 OK, forwarded to api.mistral.ai with your vaulted key</span>
 
@@ -361,7 +362,7 @@ const providers = [
                             </div>
                             <pre class="term-body"><code><span class="t-dim"># Org allowlist for OpenRouter: gpt-4o-mini only</span>
 <span class="t-prompt">$</span> <span class="t-cmd">curl https://guardrails.vulnes.is/openrouter/&lt;org-uuid&gt;/v1/models \
-  -H "Authorization: Bearer $VULNETIX_API_KEY"</span>
+  -H "Authorization: Bearer $VULNESIS_API_KEY"</span>
 {
   <span class="t-key">"object"</span>: <span class="t-str">"list"</span>,
   <span class="t-key">"data"</span>: [ { <span class="t-key">"id"</span>: <span class="t-str">"openai/gpt-4o-mini"</span>, … } ]
@@ -478,7 +479,7 @@ const providers = [
  [REDACTED], callback [REDACTED]"</span>
 
 <span class="t-ok">✓ 200 OK, response streams back as normal</span>
-<span class="t-dim"># The model answers, the PII never left your perimeter</span></code></pre>
+<span class="t-dim"># The model answers, and the provider never saw the PII</span></code></pre>
                         </div>
                     </div>
                 </div>
@@ -667,7 +668,7 @@ tool        apply_patch                 <span class="t-err">unknown</span>      
 
 <span class="t-dim"># Your apps only ever carry the Vulnesis API key:</span>
 <span class="t-prompt">$</span> <span class="t-cmd">curl https://guardrails.vulnes.is/groq/&lt;org-uuid&gt;/v1/chat/completions \
-  -H "Authorization: Bearer $VULNETIX_API_KEY" \
+  -H "Authorization: Bearer $VULNESIS_API_KEY" \
   -d '{"model":"llama-3.3-70b-versatile","messages":[…]}'</span>
 
 <span class="t-dim"># Gateway: authenticate → evaluate policy → decrypt → forward</span>
@@ -691,7 +692,7 @@ tool        apply_patch                 <span class="t-err">unknown</span>      
                 tone="ink"
             >
                 <div class="mk-head mk-head--center">
-                    <span class="mk-ey mk-ey--mint reveal-on-scroll">Three tiers</span>
+                    <span class="mk-ey mk-ey--mint reveal-on-scroll">By plan</span>
                     <h2 class="mk-h2 mk-h2--on-dark reveal-on-scroll">
                         The gateway is free. Policy is what you pay for.
                     </h2>
@@ -706,15 +707,15 @@ tool        apply_patch                 <span class="t-err">unknown</span>      
                     </div>
                     <div class="mk-card mk-card--dark plan-cell">
                         <span class="mk-stat mk-stat--mint">Pro</span>
-                        <span class="mk-card__desc">+ provider and model allow / deny lists, and inference logging (metadata only, never prompts)</span>
+                        <span class="mk-card__desc">+ provider and model allow / deny lists, custom providers, and inference logging (metadata only, never prompts)</span>
                     </div>
                     <div class="mk-card mk-card--dark plan-cell">
                         <span class="mk-stat mk-stat--mint">Business</span>
-                        <span class="mk-card__desc">+ content guardrails for secrets and PII, and agent governance over tools, MCP servers, skills and clients</span>
+                        <span class="mk-card__desc">+ content guardrails for secrets and PII, agent governance over tools, MCP servers, skills and clients, and approval for new ones</span>
                     </div>
                     <div class="mk-card mk-card--dark plan-cell">
-                        <span class="mk-stat mk-stat--mint">0</span>
-                        <span class="mk-card__desc">prompts logged, and no markup on your tokens, at every tier</span>
+                        <span class="mk-stat mk-stat--mint">Enterprise</span>
+                        <span class="mk-card__desc">Everything in Business, with the Package Firewall included on every supported registry</span>
                     </div>
                 </div>
                 <div class="mk-actions mk-actions--center reveal-on-scroll">
@@ -751,7 +752,7 @@ client = OpenAI(
     .vulnes.is/openai
     /&lt;org-uuid&gt;/v1"</span>,
   <span class="t-key">api_key</span>=os.environ[
-    <span class="t-str">"VULNETIX_API_KEY"</span>],
+    <span class="t-str">"VULNESIS_API_KEY"</span>],
 )</code></pre>
                     </div>
                     <div class="mk-frame mk-frame--dark reveal-on-scroll">
@@ -766,7 +767,7 @@ const client = new OpenAI({
     .vulnes.is/openrouter
     /&lt;org-uuid&gt;/v1"</span>,
   <span class="t-key">apiKey</span>: process.env
-    .<span class="t-cmd">VULNETIX_API_KEY</span>,
+    .<span class="t-cmd">VULNESIS_API_KEY</span>,
 })</code></pre>
                     </div>
                     <div class="mk-frame mk-frame--dark reveal-on-scroll">
@@ -777,7 +778,7 @@ const client = new OpenAI({
                         <pre class="term-body"><code><span class="t-prompt">$</span> <span class="t-cmd">curl https://guardrails
   .vulnes.is/anthropic
   /&lt;org-uuid&gt;/v1/messages \
-  -H "x-api-key: $VULNETIX_API_KEY" \
+  -H "x-api-key: $VULNESIS_API_KEY" \
   -d '{"model":"claude-sonnet-5",
        "max_tokens":1024,
        "messages":[…]}'</span></code></pre>

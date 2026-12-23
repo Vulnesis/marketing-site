@@ -1,175 +1,99 @@
 <script setup lang="ts">
-// AI coding agents (#agents): the MCP server, the skills plugin, the one-command
-// installer and a guide per agent. Counts come from @shared/agent-surface and the
-// agent list from @shared/coding-agents, so this section cannot drift from the
-// MCP page, the plugin docs or /agents.
+// AI coding agents (#agents) and how to set them up (#mcp-server).
+import MkBand from '@/components/marketing/mk-band.vue'
 import { MCP_SURFACE, PIX_SURFACE } from '@shared/agent-surface'
-import { CODING_AGENTS } from '@shared/coding-agents'
+import { PLAN_STEPS } from '@shared/ai-features-copy'
+import AifFlow, { type FlowStep } from './AifFlow.vue'
+import AifLinks from './AifLinks.vue'
+import AifMore from './AifMore.vue'
+import AifPlanSteps from './AifPlanSteps.vue'
+import AifTerminal from './AifTerminal.vue'
 
-const agents = CODING_AGENTS.map(a => ({ name: a.name, to: `/agents/${a.slug}` }))
+const flow: FlowStep[] = [
+    { nodes: [{ kicker: 'Your agent', title: 'Runs an install', code: 'npm install <package>' }] },
+    {
+        grow: 1.5,
+        nodes: [{
+            kicker: 'Free on every plan',
+            title: 'Dependency guard hook',
+            verdicts: [
+                { mark: '✕', text: 'Known malware', result: 'Blocked', tone: 'bad' },
+                { mark: '!', text: 'High severity', result: 'Warned', tone: 'warn' },
+                { mark: '✓', text: 'Nothing to report', result: 'Silent', tone: 'ok' },
+            ],
+        }],
+    },
+    { nodes: [{ kicker: 'Included in Enterprise', title: 'Package Firewall', body: 'Your organisation\'s policy, at the registry, for people and agents alike.' }] },
+    { nodes: [{ kicker: 'Result', title: 'Package installed', end: true }] },
+]
+
+const more = [
+    { title: `${MCP_SURFACE.tools} MCP tools, ${MCP_SURFACE.prompts} prompts`, body: 'KEV deadlines, exploit intelligence, EPSS, SSVC, ranked fixes and pre-install checks.' },
+    { title: `${PIX_SURFACE.skills} skills, ${PIX_SURFACE.agents} subagents, ${PIX_SURFACE.hooks} hooks`, body: 'Open source under Apache-2.0. Subagents come with the Claude Code plugin.' },
+    { title: 'Package Firewall on other plans', body: 'pkg.go.dev API and AUR are free on every plan. Other registries are an add-on below Enterprise.' },
+]
 </script>
 
 <template>
-    <section
-        id="agents"
-        class="agents mk-section mk-section--short-top"
-        data-band="cream"
-    >
-        <div class="fr-wrap">
-            <p class="fr-ey fr-ey--teal">
-                AI coding agents
-            </p>
-            <h2 class="fr-h2 agents__title">
-                Your agent installs the dependency. Something should check it first.
-            </h2>
-            <p class="fr-mut agents__lede">
-                <RouterLink to="/agents">
-                    A guide per agent
-                </RouterLink>, because the path each one reads is different. An agent only knows what its tools tell it. Vulnesis answers at the moment it adds a package, in the agent's own context, and stays silent when your policy is already satisfied. Reach it through the <RouterLink to="/features/mcp-server">
-                    MCP server
-                </RouterLink> with no install, or wire hooks and skills locally with one command.
-            </p>
+    <MkBand id="agents">
+        <div class="agents">
+            <div class="aif-head">
+                <span class="mk-ey">AI coding agents</span>
+                <h2 class="mk-h2">
+                    Block malicious packages <em>before your agent installs them</em>
+                </h2>
+                <p class="mk-lede">
+                    Guard hooks check each package in Claude Code and Codex. Other agents check through skills or the MCP server.
+                </p>
+            </div>
+            <AifFlow
+                label="How a package install is checked"
+                :steps="flow"
+            />
             <div
                 id="mcp-server"
-                class="fr-split fr-split--stretch agents__row"
+                class="aif-split"
             >
-                <div class="fr-card agents__card">
-                    <div class="fr-big">
-                        {{ MCP_SURFACE.tools }}
-                    </div>
-                    <h3 class="agents__card-title">
-                        MCP tools and {{ MCP_SURFACE.prompts }} workflow prompts
+                <div class="agents__copy">
+                    <h3 class="mk-h3">
+                        Install the hooks and skills
                     </h3>
-                    <p class="fr-mut agents__card-body">
-                        KEV deadlines, exploit intelligence, EPSS and SSVC, ranked remediation and pre-install risk checks, answered from live data. One URL, one header, in twelve MCP clients.
+                    <p class="mk-body">
+                        Two commands after the CLI. To install nothing, connect your agent to the hosted MCP server.
                     </p>
-                    <RouterLink
-                        to="/features/mcp-server"
-                        class="agents__card-link"
-                    >
-                        MCP server
-                    </RouterLink>
+                    <AifLinks
+                        :links="[
+                            { text: 'Find your agent\'s guide', to: '/agents' },
+                            { text: 'MCP server', to: '/features/mcp-server' },
+                        ]"
+                    />
                 </div>
-                <div class="fr-card agents__card">
-                    <div class="fr-big">
-                        {{ PIX_SURFACE.skills }}
-                    </div>
-                    <h3 class="agents__card-title">
-                        Skills, {{ PIX_SURFACE.agents }} subagents and {{ PIX_SURFACE.hooks }} guard hooks
-                    </h3>
-                    <p class="fr-mut agents__card-body">
-                        Typosquat checks, safe fixes, VEX publishing, PR security review and a dependency guard at the tool call. Apache-2.0.
-                    </p>
-                    <a
-                        :href="PIX_SURFACE.docs"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="agents__card-link"
-                    >Skill docs</a>
-                </div>
-                <div class="agents__install">
-                    <div class="fr-term">
-                        $ vulnesis agent install
-                        <div class="fr-mutd agents__install-note">
-                            Detects the agents you have, wires each one.
-                        </div>
-                    </div>
-                    <p class="fr-mutd agents__install-tier">
-                        Free on every plan. AI analysis on the MCP server unlocks on Pro.
-                    </p>
-                </div>
+                <AifTerminal
+                    class="agents__term"
+                    caption="Free, no account needed"
+                    :commands="['brew install vulnesis/tap/vulnesis', 'vulnesis agent install', 'vulnesis skills install']"
+                />
             </div>
-            <ul class="fr-g5 agents__list">
-                <li
-                    v-for="a in agents"
-                    :key="a.to"
-                >
-                    <RouterLink
-                        :to="a.to"
-                        class="fr-card agents__agent"
-                    >
-                        {{ a.name }}
-                    </RouterLink>
-                </li>
-            </ul>
+            <AifPlanSteps :steps="PLAN_STEPS.agents" />
+            <AifMore
+                title="What the agent gets"
+                :items="more"
+            />
         </div>
-    </section>
+    </MkBand>
 </template>
 
 <style scoped lang="scss">
-@use "@styles/feature-redesign" as fr;
-@use "@styles/marketing" as mk;
+@use "@styles/ai-features" as aif;
 
-@include mk.section;
+.agents { @include aif.section; }
 
-.agents {
-    @include fr.type;
-    @include fr.layout;
-    @include fr.parts;
-}
-
-.agents__title { max-width: 900px; }
-
-.agents__lede {
-    font-size: 17px;
-    line-height: 1.65;
-    margin: 16px 0 0;
-    max-width: 860px;
-}
-
-.agents__row { margin-top: 32px; }
-
-.agents__card,
-.agents__install { flex: 1 1 0; }
-
-.agents__card-title {
-    font-family: fr.$sans;
-    font-size: 16px;
-    font-weight: 600;
-    margin: 6px 0 0;
-}
-
-.agents__card-body {
-    font-size: 14px;
-    line-height: 1.55;
-    margin: 6px 0 0;
-}
-
-.agents__card-link {
-    display: inline-block;
-    margin-top: 12px;
-    font-weight: 600;
-}
-
-.agents__install {
-    background: var(--vx-ink);
-    border-radius: 16px;
-    padding: 24px;
+.agents__copy {
     display: flex;
+    flex: 1 1 380px;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
+    gap: 8px;
 }
 
-.agents__install-note {
-    font-size: 12px;
-    margin-top: 6px;
-}
-
-.agents__install-tier {
-    font-size: 13px;
-    margin: 0;
-}
-
-.agents .agents__list {
-    margin: 20px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.agents .agents__agent {
-    padding: 14px;
-    font-weight: 600;
-    font-size: 14px;
-}
+.agents__term { flex: 1 1 480px; }
 </style>

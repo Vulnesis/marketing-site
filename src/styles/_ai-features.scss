@@ -1,0 +1,99 @@
+// What the /features/ai sections share beyond the marketing design system:
+// large buttons, the section heading block, sub-headings and split rows.
+//   @use "@styles/ai-features" as aif;
+//   .my-section { @include aif.section; }
+
+@use "marketing" as mk;
+
+@mixin buttons {
+    .aif-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .aif-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-height: 52px;
+        padding: 0 24px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: filter 0.2s ease;
+
+        &:hover { filter: brightness(1.08); }
+        &:focus-visible { outline: 2px solid var(--vx-mint-strong); outline-offset: 3px; }
+
+        &--gold { background: var(--vx-mint); color: var(--vx-ink); }
+        &--ink { background: var(--vx-ink); color: var(--vx-cream); }
+        &--line { border-color: var(--vx-mint-40); color: var(--vx-mint); }
+
+        &--gold:focus-visible,
+        &--line:focus-visible { outline-color: var(--vx-mint); }
+
+        @media (prefers-reduced-motion: reduce) { transition: none; }
+    }
+}
+
+@mixin section {
+    @include mk.type;
+    @include buttons;
+
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+
+    .mk-h2 {
+        text-wrap: balance;
+
+        em { display: inline-block; }
+    }
+
+    .mk-lede {
+        max-width: 60ch;
+        margin-top: 16px;
+        text-wrap: pretty;
+    }
+
+    .aif-head {
+        max-width: 860px;
+
+        .mk-ey { display: block; }
+    }
+
+    .aif-head-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px;
+
+        > .aif-head { flex: 1 1 620px; min-width: 0; }
+    }
+
+    .aif-split {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 32px 56px;
+
+        > * { min-width: 0; }
+    }
+
+    .aif-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .mk-h3 { margin: 0; }
+    .mk-body { font-size: 16px; }
+
+    // Screenshots are cropped to one shape, so a tall capture does not outgrow its text.
+    .aif-shot :deep(.ms__img) {
+        aspect-ratio: 1.75;
+        object-fit: cover;
+        object-position: top left;
+    }
+}

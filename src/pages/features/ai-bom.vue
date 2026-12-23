@@ -49,6 +49,11 @@ const passes: Pass[] = [
         title: 'Agents that leave no trace in the working tree',
         desc: 'Commit history is matched against author and committer identity and message conventions: co-author trailers, session markers and agent bot accounts. It is the only pass that finds an agent which touched the repository and left nothing behind.',
     },
+    {
+        cap: 'Infrastructure',
+        title: 'The servers and services that run models',
+        desc: 'Kubernetes manifests, compose files, Dockerfiles and Terraform are read for serving runtimes, vector databases, training frameworks, GPU requests and managed AI services.',
+    },
 ]
 
 const observeReveal = (): void => {
@@ -101,7 +106,7 @@ onUnmounted(() => {
 <template>
     <SeoPageLayout
         title="AI Bill of Materials: an inventory of the AI already in your codebase"
-        description="Vulnesis discovers AI coding agents, assistants, SDKs, models and inference infrastructure across four evidence passes, and emits a CycloneDX AI bill of materials. Environment variable names only, never values."
+        description="Vulnesis discovers AI coding agents, assistants, SDKs, models and inference infrastructure across five evidence passes, and emits a CycloneDX AI bill of materials. Environment variable names only, never values."
         keywords="AI BOM, AI bill of materials, CycloneDX AIBOM, AI inventory, AI coding agents, LLM SDK detection, model inventory, EU AI Act, ISO 42001, NIST AI RMF, vulnesis aibom"
     >
         <div class="aib-page">
@@ -155,7 +160,7 @@ onUnmounted(() => {
                         Evidence passes
                     </p>
                     <h2 class="section-headline reveal-on-scroll">
-                        Four passes, because one is never enough
+                        Five passes, because one is never enough
                     </h2>
                     <p class="section-sub reveal-on-scroll">
                         A dependency scan finds the SDK and stops. It misses the agent configured through a

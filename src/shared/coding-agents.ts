@@ -1,3 +1,4 @@
+import { PIX_SURFACE } from './agent-surface'
 import { VDB_SOURCES } from './marketing-counts'
 // Manifest of AI coding-agent integration pages (/agents/<slug>). Drives the
 // Vue pages, the SSR blocks in src/ssr/pages.ts and the sitemap entries in
@@ -199,7 +200,7 @@ export const CODING_AGENTS: CodingAgentMeta[] = [
         brandMarkId: 'claude',
         tagline: 'Hooks, skills and MCP, the full surface verified end to end.',
         description:
-            `Wire Claude Code to Vulnesis: a dependency guard that answers at the moment the agent adds a package, 33 Agent Skills, and 31 MCP tools over a vulnerability database aggregating ${VDB_SOURCES} sources.`,
+            `Wire Claude Code to Vulnesis: a dependency guard that answers at the moment the agent adds a package, ${PIX_SURFACE.skills} Agent Skills, and 31 MCP tools over a vulnerability database aggregating ${VDB_SOURCES} sources.`,
         keywords:
             'Claude Code security, Claude Code hooks, Claude Code MCP server, Agent Skills, dependency guard, Vulnesis, SCA for AI agents',
         surfaces: ['skills', 'hooks', 'mcp'],

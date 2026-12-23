@@ -44,7 +44,7 @@ const clients: { id: string; label: string; wire: string; img?: string }[] = [
     { id: 'langchain', label: 'LangChain', wire: 'chat' },
     { id: 'codex', label: 'Codex CLI', wire: 'responses' },
     { id: 'claude', label: 'Claude Code', wire: 'messages' },
-    { id: 'kiro-ide', label: 'Kiro IDE', wire: 'kiro', img: KIRO_MARK },
+    { id: 'belai', label: 'Belai, for Kiro', wire: 'kiro', img: KIRO_MARK },
     { id: 'curl', label: 'curl, anything else', wire: 'chat' },
 ]
 
@@ -134,7 +134,7 @@ const sStackY = (i: number) => 358 + i * 52
         >
             <title id="aigw-title">The Vulnesis AI Firewall between your clients and thirteen LLM providers</title>
             <desc id="aigw-desc">
-                OpenAI SDKs, LangChain, Codex CLI, Claude Code, Kiro IDE and curl send requests to the Vulnesis
+                OpenAI SDKs, LangChain, Codex CLI, Claude Code, Belai and curl send requests to the Vulnesis
                 gateway, which applies provider policy, model allow and deny lists, regex guardrails,
                 PII redaction and a KMS-encrypted key vault before forwarding to OpenAI, Anthropic,
                 Mistral, Groq, DeepSeek, xAI, OpenRouter, Together AI, Fireworks AI, Alibaba Cloud,
@@ -300,7 +300,7 @@ const sStackY = (i: number) => 358 + i * 52
 
         <figcaption class="gw__caption">
             One gateway, thirteen providers, four wire surfaces. Provider keys stay in a KMS-encrypted
-            vault; policy runs before anything leaves your perimeter.
+            vault; policy runs before a request reaches a provider.
         </figcaption>
     </figure>
 </template>

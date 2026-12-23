@@ -59,7 +59,7 @@ export const FIREWALL_PROTOCOLS: FirewallProtocol[] = [
         label: 'Kiro',
         path: '/v1/generateAssistantResponse',
         summary: 'Kiro\'s own call, answered as an AWS event stream.',
-        clients: 'Kiro IDE and CLI',
+        clients: 'Belai, signed in to Kiro',
         credential: 'login',
     },
 ]

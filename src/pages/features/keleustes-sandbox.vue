@@ -184,7 +184,7 @@ const nixBullets = [
 
 const aifBullets = [
     'Provider keys sync from the Resolve Platform straight into the firewall vault and stay off the machine',
-    'Blocked patterns, PII redaction, model allowlists and spend limits from your firewall policy',
+    'Blocked patterns, PII redaction and model allowlists from your firewall policy',
     'Belai\'s permission rules, OS sandbox and classifier stay on for every session on the machine',
     'Every decision appears in the session transcript, live in the Resolve Platform',
 ]

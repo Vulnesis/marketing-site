@@ -202,9 +202,9 @@ interface LinkCard {
 
 const aiCards: LinkCard[] = [
     { eyebrow: 'Software Factory', title: `${BELAI_BUILTIN_COUNTS.profiles} built-in agents in ${BELAI_BUILTIN_COUNTS.crews} crews`, description: 'Findings in, verified pull requests out, with people approving.', to: '/features/software-factory', dark: true },
-    { eyebrow: 'Strix Call', title: 'Run the factory by phone', description: 'Strix reads the plan back and acts on a plain yes.', to: '/features/software-factory#call' },
+    { eyebrow: 'AI Firewall', title: 'One gateway for every model call', description: 'Set model policy, redact personal data and list the tools your agents carry.', to: '/features/ai-firewall' },
     { eyebrow: 'MCP server', title: `${MCP_SURFACE.tools} tools in any coding agent`, description: 'One URL and one header, with live KEV, EPSS and exploit data.', to: '/features/mcp-server' },
-    { eyebrow: 'All AI features', title: 'AI-BOM, AI inventory and governance', description: 'See every model, agent and MCP server your teams actually use.', to: '/features/ai' },
+    { eyebrow: 'All AI features', title: 'AI-BOM, AI inventory and governance', description: 'See the models your code declares and the tools your agents carry.', to: '/features/ai' },
 ]
 
 interface SurfaceCount {
