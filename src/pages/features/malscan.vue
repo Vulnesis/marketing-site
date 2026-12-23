@@ -24,7 +24,6 @@ import { DOCS } from '@/shared/docs-links'
 
 const malscanShots: ShowcaseShot[] = [
     { name: 'malware-curation-spot-v2', width: 2400, height: 1688, alt: 'The Malware verdicts page of the Package Firewall console. Three panels say how far a decision reaches: all customers, all customers with escalation, or only your organisation. A table of example detections below shows your decision, its reach and what scans now see for each.' },
-    { name: 'malware-threat-spot', width: 2400, height: 1688, alt: 'A malware threat case file in the Resolve Platform for a malicious PyPI package. Counts show the repositories exposed, installed versions, indicators and threat actors, above a diagram linking the package to the repositories that use it, and a table of where it was detected.' },
 ]
 
 const ga4 = useGA4()

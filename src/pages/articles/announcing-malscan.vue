@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import MalscanStixDownloads from '@/components/MalscanStixDownloads.vue'
-import MarketingShowcase, { type ShowcaseShot } from '@/components/marketing/marketing-showcase.vue'
 import MkBand from '@/components/marketing/mk-band.vue'
 import MkCta from '@/components/marketing/mk-cta.vue'
 import MkHero from '@/components/marketing/mk-hero.vue'
@@ -11,10 +10,6 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { PACKAGE_FIREWALL_REGISTRY_COUNT } from '@shared/marketing-counts'
 
-const malscanShots: ShowcaseShot[] = [
-    { name: 'malware-spot', width: 2400, height: 1688, alt: 'The Malware page in the Resolve Platform. Tiles count total threats, infected packages, infected repositories, indicators of compromise and actors. A weekly chart of detections sits above a table of threats with the package, registry, repositories, first seen and attribution.' },
-    { name: 'malware-threat-spot', width: 2400, height: 1688, alt: 'A malware threat case file in the Resolve Platform for a malicious PyPI package. Counts show the repositories exposed, installed versions, indicators and threat actors, above a diagram linking the package to the repositories that use it, and a table of where it was detected.' },
-]
 const ga4 = useGA4()
 const router = useRouter()
 const heroCopied = ref(false)
@@ -154,13 +149,6 @@ const comparisonRows = [
                 </RouterLink>
             </template>
         </MkHero>
-
-        <!-- Product screenshots -->
-        <MarketingShowcase
-            id="in-the-console"
-            :shots="malscanShots"
-            tone="sand"
-        />
 
         <!-- ─── Figures, install and terminal showcase ────────────────────── -->
         <MkBand aria-labelledby="showcase-caption">
