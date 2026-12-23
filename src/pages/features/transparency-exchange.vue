@@ -173,7 +173,7 @@ const celShot = `${SHOTS}/tea-query-spot-v3-light.webp`
 const ossShot = `${SHOTS}/tea-open-source-spot-v2-light.webp`
 const releaseShot = `${SHOTS}/tea-release-spot-v2-light.webp`
 const componentShot = `${SHOTS}/tea-component-release-spot-v2-light.webp`
-const publishShot = `${SHOTS}/tea-publish-spot-v2-light.webp`
+const publishShot = `${SHOTS}/tea-publish-spot-v3-light.webp`
 
 const specLinks = [
     {
@@ -775,17 +775,17 @@ const celExamples = [
                     <div class="mk-frame">
                         <img
                             :src="publishShot"
-                            alt="The publish a release form in the TEA Explorer: a repository picker that has filled in the Package URL, a version with patch, minor and major buttons, a release date, and a list of the four writes the release will make, marked as a draft with nothing written"
+                            alt="The publish a release form in the TEA Explorer: a repository picker that has filled in the Package URL, a version with patch, minor and major buttons, a release date, and a list of the four writes the release will make, marked as a draft with nothing written and internal to your organisation"
                             loading="lazy"
                             decoding="async"
                             width="2400"
-                            height="1562"
+                            height="1700"
                         >
                     </div>
                     <figcaption class="tea-figcaption">
                         Picking a repository Vulnesis already scans fills in the Package URL. The version
                         has patch, minor and major buttons. The list on the right names every write before
-                        anything is published, and a new release stays private until you change that.
+                        anything is published, and a new release stays inside your organisation until you change that.
                     </figcaption>
                 </figure>
 
@@ -814,13 +814,14 @@ const celExamples = [
                     </div>
                     <div class="tea-row reveal-on-scroll">
                         <h3 class="mk-item-title">
-                            Private until you say otherwise
+                            Internal until you say otherwise
                         </h3>
                         <p class="mk-item-desc">
-                            Objects are created private and made public in a separate,
-                            confirmed step. Nothing published while a release was half-built
-                            is readable, and going public is treated as irreversible, because
-                            whatever was fetched stays fetched.
+                            A new release is readable only by your organisation. You can
+                            share it with organisations you name, open it to anyone signed in
+                            to Vulnesis, or make it public in a confirmed step. Going public
+                            is treated as irreversible, because whatever was fetched stays
+                            fetched.
                         </p>
                     </div>
                 </div>
