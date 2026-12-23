@@ -12,7 +12,7 @@ import { DOCS } from '@/shared/docs-links'
 const article = articles.find(a => a.slug === `announcing-agent-governance`)
 
 const governanceShots: ShowcaseShot[] = [
-    { name: 'ai-firewall-agents-spot-v3', width: 2400, height: 1688, alt: 'The Everything seen page of the AI Firewall console. Counts of MCP servers, tools, skills and clients sit above a list of the clients and tools the gateway has seen in requests, with how each was seen, when it was last seen, how often, and whether a rule covers it.' },
+    { name: 'ai-firewall-agents-spot-v4', width: 2400, height: 1628, caption: 'The AI Firewall inventory, shown with sample data.', alt: 'The Everything seen page of the AI Firewall console with sample data. Counts of 4 MCP servers, 55 tools, 4 skills and 5 clients sit above a list with a skill held for approval, an MCP server denied, clients such as claude-code and codex-cli allowed, and a tool with no rule.' },
 ]
 const ga4 = useGA4()
 const router = useRouter()

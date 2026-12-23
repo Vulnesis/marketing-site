@@ -201,7 +201,7 @@ const src = computed<string>(() => `https://vulnes.is/marketing/images/${props.n
     .ms__switch { background: mk.bone(12%); }
     .ms__opt { color: mk.$on-dark-body; }
     .ms__opt[aria-pressed='true'] { color: var(--vx-ink); background: var(--vx-mint); }
-    .ms__caption { color: mk.$on-dark-faint; }
+    .ms__caption { color: mk.$on-dark-body; }
 }
 
 @media (prefers-reduced-motion: reduce) {

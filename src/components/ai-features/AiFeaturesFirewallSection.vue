@@ -153,12 +153,13 @@ const trackExplore = (): void => {
                 </div>
                 <MarketingShot
                     class="aif-shot fw__shot"
-                    name="ai-firewall-agents-spot-v3"
+                    name="ai-firewall-agents-spot-v4"
                     theme="dark"
                     frame="bare"
                     :width="2400"
-                    :height="1688"
-                    alt="The Everything seen page of the AI Firewall console, listing the clients and tools the gateway has seen, with the kind, evidence and outcome of each"
+                    :height="1628"
+                    caption="The AI Firewall inventory, shown with sample data."
+                    alt="The Everything seen page of the AI Firewall console with sample data. Counts of 4 MCP servers, 55 tools, 4 skills and 5 clients sit above a list with a skill held for approval, an MCP server denied, clients such as claude-code and codex-cli allowed, and a tool with no rule."
                 />
             </div>
             <AifPlanSteps :steps="PLAN_STEPS.firewall" />
