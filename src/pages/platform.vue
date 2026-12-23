@@ -208,7 +208,7 @@ const tour: TourGroup[] = [
                 to: '/features/campaigns',
                 span: 2,
                 small: true,
-                src: `${SHOTS}/campaign-context-spot-light.webp`,
+                src: `${SHOTS}/campaign-context-spot-v2-light.webp`,
                 alt: 'The Context tab of a campaign with question cards',
                 title: 'The Questions Before The Sprint',
                 body: 'Is a patch even possible, how far the version has to move, will a bump break a peer, who is still here to do the work.',

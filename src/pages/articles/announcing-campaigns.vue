@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const burndownScreenshot = 'https://vulnes.is/marketing/images/campaign-detail-spot-light.webp'
 const scopeScreenshot = 'https://vulnes.is/marketing/images/campaigns-scope-screenshot.png'
-const contextScreenshot = 'https://vulnes.is/marketing/images/campaign-context-light.webp'
+const contextScreenshot = 'https://vulnes.is/marketing/images/campaign-context-spot-v2-light.webp'
 import MkBand from '@/components/marketing/mk-band.vue'
 import MkCta from '@/components/marketing/mk-cta.vue'
 import MkHero from '@/components/marketing/mk-hero.vue'
@@ -371,10 +371,10 @@ const context = [
                     <img
                         v-zoom-image
                         :src="contextScreenshot"
-                        alt="The Context tab of the Blitz campaign, with 367 of 1,409 items closed and a grid of collapsible question cards: is a patch even possible, how far the version has to move, will a bump break a peer, deadlines, acting without a patch, and more. The first card is open and shows 629 findings with no fix published against 415 with a patch available."
+                        alt="The Context tab of the Blitz campaign, with 434 of 1,409 items closed and a grid of question cards to open: is a patch even possible, how far the version has to move, will a bump break a peer, deadlines, acting without a patch, and how risky is the code being touched."
                         class="fig__img"
-                        width="2880"
-                        height="2000"
+                        width="2396"
+                        height="1656"
                         loading="lazy"
                     >
                     <span class="fig__zoom">

@@ -19,7 +19,7 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const teaShots: ShowcaseShot[] = [
-    { name: 'tea-open-spot', width: 2400, height: 1348, alt: 'The TEA Explorer without an account. It says it is open to browse and search, with a search box for a name, PURL or TEI above cards for open source, first party and components, and a card for publishing, which needs Pro.' },
+    { name: 'tea-open-spot-v2', width: 2400, height: 1348, alt: 'The TEA Explorer without an account. It says it is open to browse and search, with a search box for a name, PURL or TEI above cards for open source, published and components, and a card for publishing, which needs Pro.' },
     { name: 'tea-product-spot-v2', width: 2400, height: 1688, alt: 'The TEA product page for Vulnesis/belai. It shows the product with its UUID, TEI and PURL identifiers, a count of releases published, a search by version and the latest release with open and copy buttons.' },
     { name: 'tea-insights-spot-v3', width: 2400, height: 1408, alt: 'The TEA Explorer insights: five tiles for components, direct dependencies, components carrying advisories, components scored by OpenSSF and components with SLSA provenance, each with its count and the CEL predicate behind it, above bar charts of components by ecosystem and by direct versus transitive.' },
 ]
@@ -168,7 +168,7 @@ const componentReleaseResponse = `{
 // visible in the picture or it is not being made.
 const SHOTS = 'https://vulnes.is/marketing/images'
 
-const explorerShot = `${SHOTS}/tea-provider-spot-v4-light.webp`
+const explorerShot = `${SHOTS}/tea-provider-spot-v6-light.webp`
 const celShot = `${SHOTS}/tea-query-spot-v3-light.webp`
 const ossShot = `${SHOTS}/tea-open-source-spot-v2-light.webp`
 const releaseShot = `${SHOTS}/tea-release-spot-v2-light.webp`
@@ -880,11 +880,11 @@ const celExamples = [
                     <div class="mk-frame">
                         <img
                             :src="explorerShot"
-                            alt="The TEA Explorer in the Resolve Platform: a provider selector with the endpoint root, specification version and auth scheme, a search box, cards for the open source, first party and component catalogues and for publishing, and five Insights tiles each labelled with the CEL predicate that produces its number"
+                            alt="The TEA Explorer in the Resolve Platform: a provider selector with the endpoint root, specification version and auth scheme, a search box, cards for open source, published, first party and component records and for publishing, and five Insights tiles each labelled with the CEL predicate that produces its number"
                             loading="lazy"
                             decoding="async"
-                            width="2400"
-                            height="1880"
+                            width="2396"
+                            height="1896"
                         >
                     </div>
                     <figcaption class="tea-figcaption">
