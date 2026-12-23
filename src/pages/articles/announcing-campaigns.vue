@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const burndownScreenshot = 'https://vulnes.is/marketing/images/campaign-detail-spot-light.webp'
+const burndownScreenshot = 'https://vulnes.is/marketing/images/campaign-detail-spot-v2-light.webp'
 const scopeScreenshot = 'https://vulnes.is/marketing/images/campaigns-scope-screenshot.png'
 const contextScreenshot = 'https://vulnes.is/marketing/images/campaign-context-spot-v2-light.webp'
 import MkBand from '@/components/marketing/mk-band.vue'
@@ -144,10 +144,10 @@ const context = [
                     <img
                         v-zoom-image
                         :src="burndownScreenshot"
-                        alt="A campaign detail page titled Blitz with a frozen scope, showing 365 of 1,409 items closed, tiles reading 0 of 365 verified closures, 21.5 days mean time to remediate, 1044 still open and a remediation policy of Essential 8 adjusted, with an amber notice that no later scan has confirmed any closure"
+                        alt="A campaign detail page titled Blitz with a frozen scope, showing 434 of 1,409 items closed, tiles reading 0 of 434 verified closures, 38.4 days mean time to remediate, 975 still open and a remediation policy of Essential 8 adjusted, with an amber notice that no later scan has confirmed any closure"
                         class="fig__img"
-                        width="2400"
-                        height="1688"
+                        width="2396"
+                        height="1586"
                         loading="eager"
                     >
                     <span class="fig__zoom">
@@ -162,8 +162,8 @@ const context = [
                     id="showcase-caption"
                     class="fig__caption"
                 >
-                    A live campaign. 365 of 1,409 items have closed and the verified-closures tile reads 0 of
-                    365, in red, because no repository in scope has been re-scanned since those items moved.
+                    A live campaign. 434 of 1,409 items have closed and the verified-closures tile reads 0 of
+                    434, in red, because no repository in scope has been re-scanned since those items moved.
                     The campaign says so on its own front page rather than counting them as proven.
                 </figcaption>
             </figure>

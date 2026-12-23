@@ -29,7 +29,7 @@ const MARKETING = `https://vulnes.is/marketing/images`
 
 const shots = {
     riskStrategy: `${MARKETING}/risk-strategy-spot-v2-light.webp`,
-    campaign: `${MARKETING}/campaign-detail-spot-light.webp`,
+    campaign: `${MARKETING}/campaign-detail-spot-v2-light.webp`,
     findings: `${MARKETING}/findings-spot-light.webp`,
     graph: `${MARKETING}/graph-v2-light.webp`,
     belaiSite: `${MARKETING}/belai-site-v2-light.webp`,
@@ -319,7 +319,7 @@ const cosignCmd = `cosign verify-blob-attestation \\
                         </div>
                         <div class="frame stack__mid">
                             <div class="frame-bar"><i /><i /><i /><div class="frame-url">resolve.vulnes.is/campaigns</div></div>
-                            <img class="shot" :src="shots.campaign" alt="A remediation campaign in the Resolve Platform with verified closures and burndown" loading="lazy">
+                            <img class="shot" :src="shots.campaign" alt="A remediation campaign in the Resolve Platform with its progress, verified closures and mean time to remediate" loading="lazy">
                         </div>
                         <div class="frame floaty stack__front">
                             <div class="frame-bar"><i /><i /><i /><div class="frame-url">resolve.vulnes.is/findings</div></div>

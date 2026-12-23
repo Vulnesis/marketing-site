@@ -327,7 +327,7 @@ interface PlatformShot {
 
 const platformShots: PlatformShot[] = [
     { title: 'Detection rulesets', to: '/features/virtual-patching', image: shot('virtual-patching-spot-v2-light.webp'), alt: 'Virtual Patching rules with one open' },
-    { title: 'Remediation campaigns', to: '/features/campaigns', image: shot('campaign-detail-spot-light.webp'), alt: 'A remediation campaign with verified closures' },
+    { title: 'Remediation campaigns', to: '/features/campaigns', image: shot('campaign-detail-spot-v2-light.webp'), alt: 'A remediation campaign with verified closures' },
     { title: 'AI bill of materials', to: '/features/ai-bom', image: shot('ai-inventory-detail-spot-v2-light.webp'), alt: 'AI inventory snapshot for one repository' },
     { title: 'Cryptography BOM', to: '/features/cbom', image: shot('crypto-inventory-detail-spot-v2-light.webp'), alt: 'Cryptography inventory with post-quantum readiness' },
     { title: 'Release jails', to: '/features/jails', image: shot('jail-spot-v2-light.webp'), alt: 'Release jail policy settings' },

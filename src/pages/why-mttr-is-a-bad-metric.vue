@@ -8,7 +8,7 @@ import { useGA4 } from '@shared/ga4-client'
 import MarketingShowcase, { type ShowcaseShot } from '@/components/marketing/marketing-showcase.vue'
 
 const campaignShots: ShowcaseShot[] = [
-    { name: 'campaign-detail-spot', width: 2400, height: 1688, alt: 'A remediation campaign page in the Resolve Platform. The campaign is frozen at 1,409 items with 365 closed and a progress bar. Tiles show verified closures as 0 of 365, mean time to remediate of 21.5 days, items still open and the remediation policy in force. A notice says every closure rests on a claim until a later scan confirms it.' },
+    { name: 'campaign-detail-spot-v2', width: 2396, height: 1586, alt: 'A remediation campaign page in the Resolve Platform. The campaign is frozen at 1,409 items with 434 closed and a progress bar. Tiles show verified closures as 0 of 434, mean time to remediate of 38.4 days, items still open and the remediation policy in force. A notice says every closure rests on a claim until a later scan confirms it.' },
 ]
 
 const ga4 = useGA4()
@@ -366,7 +366,7 @@ const handleReferenceClick = (refId: string): void => {
             :shots="campaignShots"
             eyebrow="What we show instead"
             headline="Closed, and proven closed, as two numbers"
-            lede="A campaign freezes its scope, then reports progress and proof separately. Here 365 of 1,409 items are closed, none of them yet observed shut by a later scan, and the mean time to remediate sits beside them."
+            lede="A campaign freezes its scope, then reports progress and proof separately. Here 434 of 1,409 items are closed, none of them yet observed shut by a later scan, and the mean time to remediate sits beside them."
             tone="sand"
         />
 

@@ -198,7 +198,7 @@ const tour: TourGroup[] = [
                 to: '/features/campaigns',
                 span: 2,
                 small: true,
-                src: `${SHOTS}/campaign-detail-spot-light.webp`,
+                src: `${SHOTS}/campaign-detail-spot-v2-light.webp`,
                 alt: 'A campaign named Blitz with verified closures',
                 title: 'Remediation Campaigns',
                 body: 'Freeze the set, say what done means, and burn it down against a denominator that cannot move. Progress and proof stay two numbers.',
