@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const scopeScreenshot = 'https://vulnes.is/marketing/images/campaigns-scope-screenshot.png'
-const burndownScreenshot = 'https://vulnes.is/marketing/images/campaigns-burndown-screenshot.png'
+const burndownScreenshot = 'https://vulnes.is/marketing/images/campaign-burndown-spot-v2-light.webp'
 const contextScreenshot = 'https://vulnes.is/marketing/images/campaign-context-spot-v2-light.webp'
 import MarketingShowcase, { type ShowcaseShot } from '@/components/marketing/marketing-showcase.vue'
 import GetDemoButton from '@/components/marketing/GetDemoButton.vue'
@@ -14,7 +14,7 @@ import { nextTick, onMounted, onUnmounted } from 'vue'
 import { DOCS } from '@/shared/docs-links'
 
 const campaignShots: ShowcaseShot[] = [
-    { name: 'campaigns-lens-spot-v2', width: 2400, height: 1688, alt: 'The Campaigns page in the Resolve Platform. A progress bar shows 26% of items closed across active campaigns, with 367 of 1,409 closed and none past deadline. Below, a campaign named Blitz is open beside the list with its progress and a vulnerabilities target.' },
+    { name: 'campaigns-lens-spot-v3', width: 2396, height: 1688, alt: 'The Campaigns page in the Resolve Platform. A progress bar shows 31% of items closed across active campaigns, with 434 of 1,409 closed and none past deadline. Below, a campaign named Blitz is open beside the list with its progress and a vulnerabilities target.' },
     { name: 'campaign-detail-spot-v2', width: 2396, height: 1586, alt: 'A campaign detail page titled Blitz with a frozen scope, showing 434 of 1,409 items closed, tiles reading 0 of 434 verified closures, 38.4 days mean time to remediate, 975 still open and a remediation policy of Essential 8 adjusted, with an amber notice that no later scan has confirmed any closure.' },
 ]
 const ga4 = useGA4()
@@ -532,16 +532,16 @@ const faqs = [
                         </div>
                         <img
                             :src="burndownScreenshot"
-                            alt="A campaign detail page titled Blitz, frozen at 1409 items with 93 closed, tiles reading 0 of 93 verified closures, 6.4 days mean time to remediate, 1316 still open and a remediation policy of Essential 8 adjusted, above a burndown stacked by the severity each item carried when it joined and an SLA posture table giving the window, closed count, open count and average age per severity"
+                            alt="Part of a campaign page. Tiles read 0 of 434 verified closures, 38.4 days mean time to remediate with a median of 19.1 days, 975 still open and a remediation policy of Essential 8 adjusted. A notice says no later scan has confirmed any closure. Below it, a burndown from 20 August to 23 December 2026 is stacked by the severity each item carried when it joined, with a peak of 1,409"
                             class="cmp-shot__img"
-                            width="3838"
-                            height="2194"
+                            width="2396"
+                            height="1204"
                             loading="lazy"
                         >
                     </div>
                     <figcaption class="cmp-figure__caption">
-                        One campaign, frozen at 1409 items. 93 have closed and the verified-closures tile
-                        reads 0 of 93, in red, because nothing in scope has been re-scanned since they
+                        One campaign, frozen at 1,409 items. 434 have closed and the verified-closures tile
+                        reads 0 of 434, in red, because nothing in scope has been re-scanned since they
                         moved. Progress and proof are reported as two numbers, never as one.
                     </figcaption>
                 </figure>

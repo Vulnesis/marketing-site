@@ -20,7 +20,7 @@ import { DOCS } from '@/shared/docs-links'
 
 const teaShots: ShowcaseShot[] = [
     { name: 'tea-open-spot-v2', width: 2400, height: 1348, alt: 'The TEA Explorer without an account. It says it is open to browse and search, with a search box for a name, PURL or TEI above cards for open source, published and components, and a card for publishing, which needs Pro.' },
-    { name: 'tea-product-spot-v2', width: 2400, height: 1688, alt: 'The TEA product page for Vulnesis/belai. It shows the product with its UUID, TEI and PURL identifiers, a count of releases published, a search by version and the latest release with open and copy buttons.' },
+    { name: 'tea-product-spot-v3', width: 2396, height: 1340, alt: 'The TEA product page for Vulnesis/belai. It shows the product with buttons to open the latest release, share the page and copy its link, its UUID, TEI and PURL identifiers, and a count of releases published, split into releases and pre-releases.' },
     { name: 'tea-insights-spot-v3', width: 2400, height: 1408, alt: 'The TEA Explorer insights: five tiles for components, direct dependencies, components carrying advisories, components scored by OpenSSF and components with SLSA provenance, each with its count and the CEL predicate behind it, above bar charts of components by ecosystem and by direct versus transitive.' },
 ]
 
