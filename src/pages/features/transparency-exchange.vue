@@ -19,7 +19,7 @@ import MkHero from '@/components/marketing/mk-hero.vue'
 import { DOCS } from '@/shared/docs-links'
 
 const teaShots: ShowcaseShot[] = [
-    { name: 'tea-spot-v3', width: 2400, height: 1572, alt: 'The TEA Explorer. A count of components in the transparency log, split into those with and without a known advisory, sits above cards for open source, first party and component catalogues and for publishing.' },
+    { name: 'tea-open-spot', width: 2400, height: 1348, alt: 'The TEA Explorer without an account. It says it is open to browse and search, with a search box for a name, PURL or TEI above cards for open source, first party and components, and a card for publishing, which needs Pro.' },
     { name: 'tea-product-spot-v2', width: 2400, height: 1688, alt: 'The TEA product page for Vulnesis/belai. It shows the product with its UUID, TEI and PURL identifiers, a count of releases published, a search by version and the latest release with open and copy buttons.' },
     { name: 'tea-insights-spot-v3', width: 2400, height: 1408, alt: 'The TEA Explorer insights: five tiles for components, direct dependencies, components carrying advisories, components scored by OpenSSF and components with SLSA provenance, each with its count and the CEL predicate behind it, above bar charts of components by ecosystem and by direct versus transitive.' },
 ]
