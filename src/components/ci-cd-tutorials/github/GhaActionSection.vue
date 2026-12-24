@@ -22,13 +22,13 @@ jobs:
         go-version: stable
 
     - name: Run Vulnesis
-      uses: Vulnesis/cli@v0.0.1
+      uses: Vulnesis/cli@v0
       with:
         org-id: \${{ secrets.VULNESIS_ORG_ID }}
         api-key: \${{ secrets.VULNESIS_API_KEY }}`
 
 const uploadTask = `- name: Upload SARIF report
-  uses: Vulnesis/cli@v0.0.1
+  uses: Vulnesis/cli@v0
   with:
     org-id: \${{ secrets.VULNESIS_ORG_ID }}
     api-key: \${{ secrets.VULNESIS_API_KEY }}
@@ -63,12 +63,11 @@ const outputs = [
                 <p class="gha-action__label mk-ey">GitHub Action</p>
                 <h2 class="gha-action__heading mk-h2">Native GitHub Action</h2>
                 <p class="gha-action__sub mk-lede">
-                    The official <code>Vulnesis/cli</code> GitHub Action builds the CLI from source and provides
+                    The official <code>Vulnesis/cli</code> GitHub Action installs the signed CLI release and provides
                     built-in authentication, artifact upload, and workflow artifact collection.
-                    Requires <code>actions/setup-go</code> in your workflow.
                 </p>
                 <p class="gha-action__notice">
-                    <code>Vulnesis/cli@v0.0.1</code> is a moving major tag, repointed at each v3 release, so
+                    <code>Vulnesis/cli@v0</code> is a moving major tag, repointed at each v0 release, so
                     examples stay current. Pin an exact tag when you need a reproducible build. Check the
                     <a href="https://github.com/Vulnesis/cli/releases" target="_blank" rel="noopener noreferrer">latest release</a>
                     for current syntax, and

@@ -236,7 +236,7 @@ onUnmounted(() => {
                             </p>
                         </div>
                         <div class="fr-term int__install">
-                            uses: Vulnesis/cli@v0.0.1
+                            uses: Vulnesis/cli@v0
                             <div class="fr-mutd int__install-alt">
                                 or curl -fsSL https://cli.vulnes.is/install.sh | sh
                             </div>

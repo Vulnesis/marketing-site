@@ -65,7 +65,7 @@ jobs:
       with:
         go-version: stable
     - name: Upload artifacts to Vulnesis
-      uses: Vulnesis/cli@v0.0.1
+      uses: Vulnesis/cli@v0
       with:
         task: gha
         org-id: \${{ secrets.VULNESIS_ORG_ID }}

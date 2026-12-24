@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version: stable
-      - uses: Vulnesis/cli@v0.0.1
+      - uses: Vulnesis/cli@v0
         with:
           org-id: \${{ secrets.VULNESIS_ORG_ID }}
           api-key: \${{ secrets.VULNESIS_API_KEY }}`
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version: stable
-      - uses: Vulnesis/cli@v0.0.1
+      - uses: Vulnesis/cli@v0
         with:
           org-id: \${{ secrets.VULNESIS_ORG_ID }}
           api-key: \${{ secrets.VULNESIS_API_KEY }}`
@@ -105,7 +105,7 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version: stable
-      - uses: Vulnesis/cli@v0.0.1
+      - uses: Vulnesis/cli@v0
         with:
           org-id: \${{ secrets.VULNESIS_ORG_ID }}
           api-key: \${{ secrets.VULNESIS_API_KEY }}`
@@ -138,7 +138,7 @@ jobs:
           go-version: stable
 
       - name: Upload all to Vulnesis
-        uses: Vulnesis/cli@v0.0.1
+        uses: Vulnesis/cli@v0
         with:
           task: gha
           org-id: \${{ secrets.VULNESIS_ORG_ID }}

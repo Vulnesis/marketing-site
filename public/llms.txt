@@ -62,7 +62,7 @@ scoop install vulnesis                     # Windows
 nix profile install github:Vulnesis/cli    # Nix
 go install github.com/vulnesis/cli@latest
 
-# GitHub Actions: uses: Vulnesis/cli@v0.0.1  (pin an exact tag; requires actions/setup-go)
+# GitHub Actions: uses: Vulnesis/cli@v0  (v0 moves to each new 0.x release; pin an exact tag for a reproducible build)
 ```
 
 Telemetry opt-out: `VULNETIX_NO_ANALYTICS=1` or `DO_NOT_TRACK=1`.
