@@ -159,7 +159,7 @@ describe('a page with a contact form', () => {
         expect(found.sort()).toEqual([...CONTACT_PAGES].sort())
     })
 
-    it.each(CONTACT_PAGES)('%s loads no tag', path => {
+    it.each([...CONTACT_PAGES, '/Pricing', '/Request-A-Demo/'])('%s loads no tag', path => {
         expect(visit(path)).toEqual([])
         expect(document.head.appendChild).not.toHaveBeenCalled()
     })
@@ -178,6 +178,8 @@ describe('a page with a contact form', () => {
 
         await from.push('/')
         await from.push('/pricing')
+        expect(leave).toHaveBeenCalledTimes(1)
+        await from.push('/Request-A-Demo')
         expect(leave).toHaveBeenCalledTimes(1)
         await from.push('/about')
         expect(leave).toHaveBeenLastCalledWith('/about')

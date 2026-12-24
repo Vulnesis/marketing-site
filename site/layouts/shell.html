@@ -360,7 +360,7 @@
       function quiet() {
         if (off) return true;
         off = /(?:^|;\s*)vdb_token=/.test(document.cookie) ||
-          /^\/(?:pricing|request-a-demo|unsubscribe-newsletter)?\/?$/.test(location.pathname) ||
+          /^\/(?:pricing|request-a-demo|unsubscribe-newsletter)?\/?$/i.test(location.pathname) ||
           !/^(?:\?(?:(?:utm_[a-z]+|gclid|gbraid|wbraid|gad_source|plan|persona)=[^&]*(?:&|$))+)?$/.test(location.search) ||
           !/^(?:#[\w-]{0,64})?$/.test(location.hash);
         try { off = off || !!localStorage.getItem('vdb_user_jwt'); } catch (e) { /* storage blocked: no session there */ }

@@ -19,10 +19,11 @@ import {
 import { useGA4 } from '@shared/ga4-client'
 import { PRICING_CAPACITY, PRICING_HERO, pricingFaqFor, sandboxCapacityCards, type PricingFaq } from '@shared/pricing-faq'
 import { computed, nextTick, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 const ga4 = useGA4()
 const route = useRoute()
+const router = useRouter()
 
 const { stripeEnabled, checkoutLoading, checkoutError, perKeyCents, loadConfig, decorate, runCta } = usePricing()
 
@@ -121,7 +122,11 @@ onMounted(async () => {
 
     // Deep link: /pricing?plan=pro auto-starts checkout (legacy behaviour).
     const target = checkoutProductFor(route.query.plan)
-    if (target) onCta(decorate(target))
+    if (target) {
+        // Without the plan in this entry, Back shows the prices and does not start the checkout again.
+        await router.replace({ query: { ...route.query, plan: undefined }, hash: route.hash })
+        onCta(decorate(target))
+    }
 })
 </script>
 
