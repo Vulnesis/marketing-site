@@ -81,7 +81,11 @@ export const headFor = (path: string, opts: { noindex?: boolean } = {}): string 
 /** The analytics tag and the no-script notice that close every page, as shell.html has them. */
 export const bodyTail = (): string => {
     const body = /<body[^>]*>([\s\S]*?)<\/body>/.exec(template)![1]!
-    const from = body.indexOf('<script async src="https://www.googletagmanager.com')
+    // The inline script under this heading, not the app's own entry before it.
+    const heading = body.indexOf('ANALYTICS (Google Analytics 4)')
+    const from = body.indexOf('<script>', heading)
+
+    if (heading < 0 || from < 0) throw new Error('shell.html: the analytics script is not where bodyTail looks for it')
 
     return body.slice(from).replace(/<!--[\s\S]*?-->\s*/g, '')
 }

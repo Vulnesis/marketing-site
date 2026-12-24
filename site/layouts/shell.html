@@ -38,7 +38,7 @@
   <!-- ============================================
        SECURITY & PRIVACY
        ============================================ -->
-  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="referrer" content="strict-origin">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
   <!-- ============================================
@@ -348,15 +348,49 @@
   <!-- ============================================
        ANALYTICS (Google Analytics 4)
        ============================================ -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NWBJE5RS0Q"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-NWBJE5RS0Q', {
-      'anonymize_ip': true,
-      'cookie_flags': 'SameSite=None;Secure'
-    });
+    // Page views carry the page's path only: no query, no fragment, and of the
+    // page before only its host. The tag reads the address bar by itself on a
+    // route change and for its search report, so it is not used at all while the
+    // address holds anything but campaign parameters or a plan, on a page with a
+    // contact form (CONTACT_PAGES in site/app/router.ts), or for a signed-in
+    // visitor, whose name and address the menu shows.
+    (function () {
+      var off = false;
+      function quiet() {
+        if (off) return true;
+        off = /(?:^|;\s*)vdb_token=/.test(document.cookie) ||
+          /^\/(?:pricing|request-a-demo|unsubscribe-newsletter)?\/?$/.test(location.pathname) ||
+          !/^(?:\?(?:(?:utm_[a-z]+|gclid|gbraid|wbraid|gad_source|plan|persona)=[^&]*(?:&|$))+)?$/.test(location.search) ||
+          !/^(?:#[\w-]{0,64})?$/.test(location.hash);
+        try { off = off || !!localStorage.getItem('vdb_user_jwt'); } catch (e) { /* storage blocked: no session there */ }
+        return off;
+      }
+
+      if (quiet()) return;
+
+      // The tag's own off switch, which it reads before each event: a sign-in in
+      // another tab or a later address stops it here too, until the next full load.
+      Object.defineProperty(window, 'ga-disable-G-NWBJE5RS0Q', { get: quiet, configurable: true });
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+
+      var before = '';
+      try { before = document.referrer ? new URL(document.referrer).origin + '/' : ''; } catch (e) { /* no referrer */ }
+
+      gtag('js', new Date());
+      gtag('set', { page_location: location.origin + location.pathname, page_referrer: before });
+      gtag('config', 'G-NWBJE5RS0Q', {
+        'anonymize_ip': true,
+        'cookie_flags': 'SameSite=None;Secure'
+      });
+
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-NWBJE5RS0Q';
+      document.head.appendChild(tag);
+    })();
   </script>
 
   <!-- ============================================

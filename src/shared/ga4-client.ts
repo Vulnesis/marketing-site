@@ -78,10 +78,23 @@ export function resetLandingPageView(path: string | null = null): void {
     landingPath = path
 }
 
+/** An address as analytics may have it: without its query and fragment. */
+export const plainAddress = (address: string): string => address.split(/[?#]/)[0] ?? ''
+
+/** Give the tag the new page's address after a route change; its own events (scroll, clicks) use it. */
+export function setPageAddress(): void {
+    if (typeof window === 'undefined' || !(window as any).gtag) return
+
+    // Read at once: an address the tag must not see switches it off for good, before the next one.
+    if ((window as any)[`ga-disable-${GA4_MEASUREMENT_ID}`] !== true) (window as any).gtag('set', { page_location: plainAddress(window.location.href) })
+}
+
 export function useGA4() {
     const trackEvent = (eventName: string, params?: Record<string, any>) => {
         if (typeof window !== 'undefined' && (window as any).gtag) {
-            (window as any).gtag('event', eventName, params)
+            const sent = typeof params?.page_location === 'string' ? { ...params, page_location: plainAddress(params.page_location) } : params
+
+            ;(window as any).gtag('event', eventName, sent)
         }
     }
 
@@ -94,8 +107,8 @@ export function useGA4() {
 
             (window as any).gtag('event', 'page_view', {
                 send_to: GA4_MEASUREMENT_ID,
-                page_path: path,
-                page_location: window.location.href,
+                page_path: plainAddress(path),
+                page_location: plainAddress(window.location.href),
                 page_title: document.title,
             })
         }

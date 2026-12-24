@@ -4,10 +4,20 @@
 import type { Router, RouterHistory } from 'vue-router'
 import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router'
 import { hashScrollTarget } from '@/router/scroll'
+import { setPageAddress } from '@/shared/ga4-client'
 import { urlFor } from '@/url-map'
 import { pages } from './routes'
 
 const NOT_FOUND = 'not-found'
+
+/**
+ * Pages with a form for contact details. They carry no analytics tag, and a tag
+ * stays in memory across a route change, so moving between one of these and any
+ * other page is a full page load. The head script (site/layouts/shell.html) has
+ * the same list.
+ */
+export const CONTACT_PAGES = ['/', '/pricing', '/request-a-demo', '/unsubscribe-newsletter']
+
 const trim = (path: string): string => (path.length > 1 ? path.replace(/\/+$/, '') : path)
 const pathOf = (ref: string): string => trim(ref.split(/[?#]/)[0] || '/')
 
@@ -57,14 +67,21 @@ export const createSiteRouter = ({ path, leave }: SiteRouterOptions = {}): Route
     // A page this site does not draw is on another host: go there. The first
     // navigation is left alone so an unknown address shows this site's 404.
     router.beforeEach((to, from) => {
-        if (to.name !== NOT_FOUND || from.matched.length === 0) return true
+        if (from.matched.length === 0) return true
+
+        const contact = (path: string): boolean => CONTACT_PAGES.includes(trim(path))
+        const stays = to.name !== NOT_FOUND
+
+        if (stays && contact(to.path) === contact(from.path)) return true
 
         const go = leave ?? ((url: string) => window.location.assign(url))
 
-        go(urlFor(to.fullPath))
+        go(stays ? to.fullPath : urlFor(to.fullPath))
 
         return false
     })
+
+    if (path === undefined) router.afterEach(setPageAddress)
 
     return router
 }
