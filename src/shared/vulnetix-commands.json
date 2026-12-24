@@ -3,6 +3,8 @@
     "agent": {
       "short": "Wire AI coding agents to Vulnesis",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -21,6 +23,8 @@
     "agent capabilities": {
       "short": "Record what this machine and this repository can do",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "force",
         "no-analytics",
@@ -35,6 +39,8 @@
     "agent hook": {
       "short": "Answer a coding agent's lifecycle hook",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "event",
         "no-analytics",
@@ -49,6 +55,8 @@
     "agent hosts": {
       "short": "List the coding agents this CLI can wire, and what it can wire for each",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -63,6 +71,8 @@
       "short": "Wire the coding agents on this machine to Vulnesis",
       "flags": [
         "agent",
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "dry-run",
         "no-analytics",
@@ -77,6 +87,8 @@
     "ai-firewall": {
       "short": "Wire AI clients to the Vulnesis AI Firewall and manage its policy",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -93,6 +105,7 @@
         "install",
         "inventory",
         "key",
+        "kiro",
         "policy",
         "settings",
         "snippet",
@@ -103,6 +116,8 @@
     "ai-firewall apply": {
       "short": "Reconcile the org's policy from .vulnesis/ai-firewall.yaml",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "baseline-required",
         "catalog",
@@ -125,6 +140,8 @@
     "ai-firewall baseline": {
       "short": "Show the guardrails the server recommends",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "catalog",
         "disable-memory",
@@ -141,6 +158,8 @@
     "ai-firewall export": {
       "short": "Write the org's current policy to a policy file",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "file",
@@ -158,6 +177,8 @@
     "ai-firewall get": {
       "short": "Show the org's providers, model lists, and guardrails",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "no-analytics",
@@ -172,6 +193,8 @@
     "ai-firewall install": {
       "short": "Wire the AI clients on this machine to the gateway",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "create-env",
         "disable-memory",
@@ -193,6 +216,8 @@
     "ai-firewall inventory": {
       "short": "List the tools, MCP servers and skills the gateway has seen agents carry",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "clear",
         "client",
@@ -212,6 +237,8 @@
     "ai-firewall key": {
       "short": "Store this org's provider API keys (BYOK)",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -228,6 +255,8 @@
     "ai-firewall key remove": {
       "short": "Remove this org's stored key for a provider",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "no-analytics",
@@ -242,6 +271,8 @@
     "ai-firewall key set": {
       "short": "Store or replace the provider API key for this org",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "from-env",
@@ -256,9 +287,53 @@
         "verbose"
       ]
     },
+    "ai-firewall kiro": {
+      "short": "Provision the Kiro sign-in the gateway uses",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "verbose"
+      ],
+      "subcommands": [
+        "login"
+      ]
+    },
+    "ai-firewall kiro login": {
+      "short": "Sign in to Kiro and store the sign-in in the secrets vault",
+      "flags": [
+        "api-region",
+        "api-url",
+        "artifact-manifest",
+        "base-url",
+        "disable-memory",
+        "expires-in-days",
+        "import",
+        "name",
+        "no-analytics",
+        "no-banner",
+        "no-browser",
+        "no-progress",
+        "org-id",
+        "output",
+        "owner",
+        "profile-arn",
+        "region",
+        "silent",
+        "start-url",
+        "verbose"
+      ]
+    },
     "ai-firewall policy": {
       "short": "Provider, model, and guardrail rules the gateway enforces",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -277,6 +352,8 @@
       "short": "Create, update, or delete a guardrail",
       "flags": [
         "action",
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "delete",
         "disable",
@@ -300,6 +377,8 @@
       "flags": [
         "allow",
         "any-provider",
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "deny",
         "disable-memory",
@@ -318,6 +397,8 @@
       "short": "Allow, deny, or clear a provider for this org",
       "flags": [
         "allow",
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "clear",
         "deny",
@@ -334,6 +415,8 @@
     "ai-firewall settings": {
       "short": "Org-wide AI Firewall settings",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "logs",
@@ -350,6 +433,8 @@
     "ai-firewall snippet": {
       "short": "Print ready-to-run code wired to the gateway",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "force",
@@ -371,6 +456,8 @@
     "ai-firewall status": {
       "short": "Show what is wired to the gateway, and where it conflicts with policy",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "gateway-url",
@@ -388,6 +475,8 @@
       "short": "Remove the AI Firewall configuration from local clients",
       "flags": [
         "all",
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "dry-run",
         "except",
@@ -405,12 +494,34 @@
       "short": "Discover AI coding agents and AI usage, and emit a CycloneDX AIBOM",
       "flags": [
         "aibom-include-ignored",
+        "api-url",
+        "artifact-manifest",
+        "bom-author",
+        "bom-license",
+        "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "catalog",
+        "cluster",
         "commit-scan-max",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "depth",
         "disable-memory",
+        "environment",
         "ignore",
         "include-home",
+        "include-system",
+        "lifecycle",
+        "namespace",
         "no-analytics",
         "no-banner",
         "no-builtin-catalog",
@@ -424,17 +535,26 @@
         "output",
         "output-file",
         "path",
+        "project",
+        "sign",
         "silent",
         "spec-version",
+        "system-root",
+        "tag",
         "verbose"
       ]
     },
     "analyze": {
       "short": "Build the repository's tech-stack graph and its evidence-backed metrics",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "complexity-threshold",
         "disable-memory",
         "fail-on-upload-error",
+        "forge-window-days",
+        "history-exclude",
+        "history-secrets-timeout",
         "max-commits",
         "no-analytics",
         "no-banner",
@@ -454,9 +574,58 @@
         "window-days"
       ]
     },
+    "api": {
+      "short": "Find and upload OpenAPI and Swagger descriptions",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "verbose"
+      ],
+      "subcommands": [
+        "discover",
+        "upload"
+      ]
+    },
+    "api discover": {
+      "short": "Find spec files in a working tree and upload them",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "no-upload",
+        "org-id",
+        "silent",
+        "verbose"
+      ]
+    },
+    "api upload": {
+      "short": "Upload one OpenAPI or Swagger file",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "verbose"
+      ]
+    },
     "attest": {
       "short": "Verify signatures and provenance on artefacts",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -472,6 +641,8 @@
     "attest verify": {
       "short": "Verify an artefact's signature, identity and provenance",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "certificate",
         "disable-memory",
         "envelope",
@@ -495,6 +666,8 @@
       "short": "Manage Vulnesis authentication",
       "flags": [
         "api-key",
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "method",
         "no-analytics",
@@ -520,6 +693,8 @@
       "short": "Authenticate with Vulnesis",
       "flags": [
         "api-key",
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "method",
         "no-analytics",
@@ -538,6 +713,8 @@
     "auth logout": {
       "short": "Remove stored credentials",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -550,12 +727,15 @@
     "auth status": {
       "short": "Show current authentication state",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "no-analytics",
         "no-banner",
         "no-progress",
         "org-id",
+        "output",
         "silent",
         "verbose"
       ]
@@ -563,6 +743,8 @@
     "auth verify": {
       "short": "Verify stored credentials are valid",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "no-analytics",
@@ -576,6 +758,8 @@
     "bom": {
       "short": "Read, validate, diff and inspect SBOM documents",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -600,6 +784,8 @@
     "bom diff": {
       "short": "Compare two SBOM documents",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "fail-on",
         "no-analytics",
@@ -614,6 +800,8 @@
     "bom enrich": {
       "short": "Resolve licences, attach vulnerabilities and VEX to a supplied SBOM",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "keep-original",
         "no-analytics",
@@ -634,6 +822,8 @@
     "bom import": {
       "short": "Parse an SBOM document and report what it contains",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "cluster",
         "disable-memory",
         "environment",
@@ -660,6 +850,8 @@
     "bom ls": {
       "short": "List the SBOM documents in a corpus",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "depth",
         "disable-memory",
         "from",
@@ -676,6 +868,8 @@
     "bom merge": {
       "short": "Combine SBOM documents into one",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -690,6 +884,8 @@
     "bom search": {
       "short": "Search a corpus for packages, documents, vulnerabilities and licences",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "depth",
         "disable-memory",
         "from",
@@ -707,6 +903,8 @@
     "bom skew": {
       "short": "Find packages at inconsistent versions across a corpus",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "depth",
         "disable-memory",
         "fail-on-count",
@@ -725,6 +923,8 @@
     "bom tree": {
       "short": "Walk an SBOM's dependency graph",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "component",
         "depth",
         "disable-memory",
@@ -741,6 +941,8 @@
     "bom validate": {
       "short": "Check an SBOM's structure and field completeness",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "min-score",
         "no-analytics",
@@ -755,6 +957,8 @@
     "bom where": {
       "short": "Find which documents contain a package",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "depth",
         "disable-memory",
         "fail-on-found",
@@ -772,12 +976,33 @@
     "cbom": {
       "short": "Discover cryptographic usage and emit a CycloneDX CBOM with PQC posture",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "bom-author",
+        "bom-license",
+        "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "catalog",
         "cbom-include-ignored",
+        "cluster",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "depth",
         "disable-memory",
+        "environment",
         "fail-on",
         "ignore",
+        "lifecycle",
+        "namespace",
         "no-analytics",
         "no-banner",
         "no-builtin-catalog",
@@ -791,8 +1016,11 @@
         "output",
         "output-file",
         "path",
+        "project",
+        "sign",
         "silent",
         "spec-version",
+        "tag",
         "verbose"
       ]
     },
@@ -800,10 +1028,26 @@
       "short": "Generate a standalone CycloneDX SBOM without VDB lookup or upload",
       "flags": [
         "aibom-catalog",
+        "api-url",
+        "artifact-manifest",
+        "bom-author",
+        "bom-license",
         "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "cbom-catalog",
         "cdx-include-ignored",
         "cluster",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "container-archive",
         "container-rootfs",
         "depth",
@@ -812,6 +1056,7 @@
         "exclude",
         "ignore",
         "include-home",
+        "include-system",
         "lifecycle",
         "namespace",
         "no-aibom",
@@ -839,6 +1084,7 @@
         "sign",
         "silent",
         "spec-version",
+        "system-root",
         "tag",
         "verbose"
       ]
@@ -846,6 +1092,8 @@
     "config": {
       "short": "Manage Vulnesis configuration",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -855,13 +1103,60 @@
         "verbose"
       ],
       "subcommands": [
+        "apply",
+        "export",
         "get",
-        "set"
+        "kinds",
+        "plan",
+        "schema",
+        "set",
+        "validate"
+      ]
+    },
+    "config apply": {
+      "short": "Apply config-as-code documents to the organization",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "auto-approve",
+        "disable-memory",
+        "file",
+        "manager",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "plan-hash",
+        "prune",
+        "silent",
+        "verbose"
+      ]
+    },
+    "config export": {
+      "short": "Write the organization's configuration as code",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "file",
+        "format",
+        "kind",
+        "manager",
+        "name",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "output",
+        "silent",
+        "verbose"
       ]
     },
     "config get": {
       "short": "Show Vulnesis configuration",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -881,6 +1176,8 @@
     "config get ai-firewall": {
       "short": "Show AI Firewall providers, model lists, and guardrails",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "no-analytics",
@@ -895,6 +1192,8 @@
     "config get eol-policy": {
       "short": "Show the org-wide EOL severity quality gate",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "no-analytics",
@@ -909,6 +1208,8 @@
     "config get jail": {
       "short": "Show the jail policy in effect for this repository",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "branch",
         "disable-memory",
@@ -929,6 +1230,8 @@
     "config get package-firewall": {
       "short": "Show Package Firewall policy and mirrors",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "no-analytics",
@@ -943,6 +1246,8 @@
     "config get quality-gate": {
       "short": "Show the org-wide CLI scan quality-gate enforcement policy",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "no-analytics",
@@ -954,9 +1259,57 @@
         "verbose"
       ]
     },
+    "config kinds": {
+      "short": "List the config-as-code kinds this CLI understands",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "verbose"
+      ]
+    },
+    "config plan": {
+      "short": "Show what applying config-as-code documents would change",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "file",
+        "manager",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "output",
+        "prune",
+        "silent",
+        "verbose"
+      ]
+    },
+    "config schema": {
+      "short": "Print the JSON Schema of a config-as-code kind",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "verbose"
+      ]
+    },
     "config set": {
       "short": "Set Vulnesis configuration",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -976,6 +1329,8 @@
     "config set ai-firewall": {
       "short": "Configure AI Firewall providers, model lists, and guardrails",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -994,6 +1349,8 @@
       "short": "Create, update, or delete a guardrail",
       "flags": [
         "action",
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "delete",
         "disable",
@@ -1017,6 +1374,8 @@
       "flags": [
         "allow",
         "any-provider",
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "deny",
         "disable-memory",
@@ -1035,6 +1394,8 @@
       "short": "Allow, deny, or clear a provider for this org",
       "flags": [
         "allow",
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "clear",
         "deny",
@@ -1051,6 +1412,8 @@
     "config set eol-policy": {
       "short": "Set the org-wide EOL severity quality gate",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "next-quarter-severity",
@@ -1069,6 +1432,8 @@
     "config set jail": {
       "short": "Manage jail exemptions for this repository",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -1084,6 +1449,8 @@
     "config set jail exempt": {
       "short": "Create or retire a time-boxed exemption for this repository",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "branch",
         "deactivate",
@@ -1109,6 +1476,8 @@
     "config set package-firewall": {
       "short": "Set Package Firewall policy and mirrors",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "block-active-exploits",
         "block-bad-actors",
@@ -1138,6 +1507,8 @@
     "config set quality-gate": {
       "short": "Set the org-wide CLI scan quality-gate enforcement policy",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "block-eol",
         "block-malware",
@@ -1158,17 +1529,51 @@
         "version-lag"
       ]
     },
+    "config validate": {
+      "short": "Check config-as-code documents against their schemas, offline",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "file",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "verbose"
+      ]
+    },
     "containers": {
       "short": "Run only container file analysis",
       "flags": [
+        "accept-defended",
         "allow",
         "allow-file",
+        "api-url",
+        "artifact-manifest",
+        "ascii",
         "block-eol",
         "block-eol-severity",
         "block-malware",
         "block-unpinned",
+        "bom-author",
+        "bom-license",
         "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "cluster",
+        "color",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "container-archive",
         "container-rootfs",
         "containers-include-ignored",
@@ -1180,10 +1585,16 @@
         "environment",
         "exceptions-file",
         "exclude",
+        "explain",
         "exploits",
+        "fail-on",
+        "filter",
         "git-history",
         "git-history-max-commits",
         "git-history-max-files",
+        "github-publish",
+        "github-publish-dry-run",
+        "hide",
         "ignore",
         "ignore-binaries",
         "ignore-git",
@@ -1192,10 +1603,12 @@
         "license-mode",
         "lifecycle",
         "list-default-rules",
+        "min-severity",
         "namespace",
         "no-analytics",
         "no-banner",
         "no-binary-package-analysis",
+        "no-cache",
         "no-ci-package-analysis",
         "no-exploits",
         "no-malscan",
@@ -1209,6 +1622,7 @@
         "paths",
         "policy-file",
         "project",
+        "quiet",
         "reachability",
         "results-only",
         "rule",
@@ -1219,16 +1633,22 @@
         "sca-autofix-max-major-bump",
         "sca-autofix-strategy",
         "severity",
+        "show",
         "show-all-manifests",
         "show-detected",
         "show-introduced-paths",
         "silent",
         "snippet-context",
+        "sort",
+        "strict",
         "suppress-test-code",
         "tag",
         "verbose",
         "version-lag",
+        "vex",
         "vex-file",
+        "view",
+        "width",
         "yes"
       ],
       "deprecatedFlags": [
@@ -1236,9 +1656,44 @@
         "format"
       ]
     },
+    "defend": {
+      "short": "Block rules and detections for a finding that has no fix",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "ascii",
+        "color",
+        "disable-memory",
+        "explain",
+        "filter",
+        "for",
+        "hide",
+        "lane",
+        "min-severity",
+        "mode",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "output-dir",
+        "package",
+        "path",
+        "quiet",
+        "record",
+        "show",
+        "silent",
+        "sort",
+        "until",
+        "verbose",
+        "view",
+        "width"
+      ]
+    },
     "env": {
       "short": "Display current environment context",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -1252,14 +1707,33 @@
     "fix": {
       "short": "Apply validated dependency fixes, then rescan to confirm",
       "flags": [
+        "accept-defended",
         "allow",
         "allow-file",
+        "api-url",
+        "artifact-manifest",
+        "ascii",
         "block-eol",
         "block-eol-severity",
         "block-malware",
         "block-unpinned",
+        "bom-author",
+        "bom-license",
         "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "cluster",
+        "color",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "cooldown",
         "depth",
         "disable-memory",
@@ -1267,10 +1741,14 @@
         "environment",
         "exceptions-file",
         "exclude",
+        "explain",
         "exploits",
+        "fail-on",
+        "filter",
         "git-history",
         "git-history-max-commits",
         "git-history-max-files",
+        "hide",
         "ignore",
         "ignore-binaries",
         "ignore-git",
@@ -1280,6 +1758,7 @@
         "lifecycle",
         "manifest",
         "max-major-bump",
+        "min-severity",
         "namespace",
         "no-analytics",
         "no-banner",
@@ -1296,6 +1775,7 @@
         "paths",
         "policy-file",
         "project",
+        "quiet",
         "reachability",
         "results-only",
         "sca-autofix",
@@ -1303,15 +1783,21 @@
         "sca-autofix-max-major-bump",
         "sca-autofix-strategy",
         "severity",
+        "show",
         "show-all-manifests",
         "show-detected",
         "show-introduced-paths",
         "silent",
+        "sort",
         "strategy",
+        "strict",
         "tag",
         "verbose",
         "version-lag",
+        "vex",
         "vex-file",
+        "view",
+        "width",
         "yes"
       ],
       "deprecatedFlags": [
@@ -1320,8 +1806,10 @@
       ]
     },
     "gha": {
-      "short": "GitHub Actions artifact management",
+      "short": "GitHub Actions: publish scanner reports and analyse GitHub posture",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -1331,15 +1819,274 @@
         "verbose"
       ],
       "subcommands": [
+        "actions",
+        "audit",
+        "init",
+        "org",
+        "publish",
+        "settings",
         "setup",
         "status",
-        "upload"
+        "upload",
+        "workflows"
+      ]
+    },
+    "gha actions": {
+      "short": "Check the actions and images workflows run",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "fail-on",
+        "format",
+        "github-api-url",
+        "json",
+        "max-action-refs",
+        "min-severity",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "offline",
+        "org",
+        "org-id",
+        "output",
+        "ref",
+        "repo",
+        "rule",
+        "silent",
+        "upload",
+        "verbose"
+      ]
+    },
+    "gha audit": {
+      "short": "Run every GitHub posture check: workflows, actions, settings and org",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "fail-on",
+        "format",
+        "github-api-url",
+        "json",
+        "max-action-refs",
+        "min-severity",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "offline",
+        "org",
+        "org-id",
+        "output",
+        "ref",
+        "repo",
+        "rule",
+        "silent",
+        "upload",
+        "verbose"
+      ]
+    },
+    "gha init": {
+      "short": "Write this repository's managed Vulnesis workflow",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "check",
+        "disable-memory",
+        "dry-run",
+        "force",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "ref",
+        "runner",
+        "silent",
+        "triggers",
+        "verbose"
+      ]
+    },
+    "gha org": {
+      "short": "Check organisation settings",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "fail-on",
+        "format",
+        "github-api-url",
+        "json",
+        "max-action-refs",
+        "min-severity",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "offline",
+        "org",
+        "org-id",
+        "output",
+        "ref",
+        "repo",
+        "rule",
+        "silent",
+        "upload",
+        "verbose"
+      ]
+    },
+    "gha publish": {
+      "short": "Publish results into GitHub: code scanning, dependency graph, advisories, campaigns, release assets",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "verbose"
+      ],
+      "subcommands": [
+        "advisories",
+        "campaigns",
+        "code-scanning",
+        "dependency-graph",
+        "release-assets"
+      ]
+    },
+    "gha publish advisories": {
+      "short": "Draft GitHub repository security advisories for this repository's SAST findings",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "dry-run",
+        "max",
+        "min-severity",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "path",
+        "repo",
+        "sarif",
+        "silent",
+        "verbose"
+      ]
+    },
+    "gha publish campaigns": {
+      "short": "Mirror Vulnesis remediation campaigns as GitHub security campaigns",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "default-days",
+        "disable-memory",
+        "dry-run",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org",
+        "org-id",
+        "recreate-on-scope-change",
+        "silent",
+        "verbose"
+      ]
+    },
+    "gha publish code-scanning": {
+      "short": "Upload SARIF to GitHub code scanning",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "checkout-uri",
+        "disable-memory",
+        "dry-run",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "out-dir",
+        "path",
+        "ref",
+        "repo",
+        "sarif",
+        "sha",
+        "silent",
+        "verbose",
+        "wait"
+      ]
+    },
+    "gha publish dependency-graph": {
+      "short": "Submit the CycloneDX SBOM to the GitHub dependency graph",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "correlator",
+        "disable-memory",
+        "dry-run",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "path",
+        "ref",
+        "repo",
+        "sbom",
+        "sha",
+        "silent",
+        "verbose"
+      ]
+    },
+    "gha publish release-assets": {
+      "short": "Attach files to a GitHub release",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "clobber",
+        "create",
+        "disable-memory",
+        "manifest",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "repo",
+        "silent",
+        "tag",
+        "verbose"
+      ]
+    },
+    "gha settings": {
+      "short": "Check repository settings that protect the code and CI",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "fail-on",
+        "format",
+        "github-api-url",
+        "json",
+        "max-action-refs",
+        "min-severity",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "offline",
+        "org",
+        "org-id",
+        "output",
+        "ref",
+        "repo",
+        "rule",
+        "silent",
+        "upload",
+        "verbose"
       ]
     },
     "gha setup": {
       "short": "Add a third-party scanner to this repository's workflows",
       "flags": [
         "all",
+        "api-url",
+        "artifact-manifest",
         "cron",
         "detect",
         "disable-memory",
@@ -1359,6 +2106,8 @@
     "gha status": {
       "short": "Report what a workflow run published to Vulnesis",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "attempt",
         "disable-memory",
         "json",
@@ -1375,6 +2124,8 @@
     "gha upload": {
       "short": "Publish third-party scanner reports from a workflow run to Vulnesis",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "dry-run",
         "fail-on-empty",
@@ -1390,17 +2141,63 @@
         "verbose"
       ]
     },
+    "gha workflows": {
+      "short": "Find injection, privilege and trust flaws in GitHub Actions workflows",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "fail-on",
+        "format",
+        "github-api-url",
+        "json",
+        "max-action-refs",
+        "min-severity",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "offline",
+        "org",
+        "org-id",
+        "output",
+        "ref",
+        "repo",
+        "rule",
+        "silent",
+        "upload",
+        "verbose"
+      ]
+    },
     "iac": {
       "short": "Run only Infrastructure as Code (IaC) analysis",
       "flags": [
+        "accept-defended",
         "allow",
         "allow-file",
+        "api-url",
+        "artifact-manifest",
+        "ascii",
         "block-eol",
         "block-eol-severity",
         "block-malware",
         "block-unpinned",
+        "bom-author",
+        "bom-license",
         "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "cluster",
+        "color",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "cooldown",
         "depth",
         "disable-default-rules",
@@ -1409,10 +2206,16 @@
         "environment",
         "exceptions-file",
         "exclude",
+        "explain",
         "exploits",
+        "fail-on",
+        "filter",
         "git-history",
         "git-history-max-commits",
         "git-history-max-files",
+        "github-publish",
+        "github-publish-dry-run",
+        "hide",
         "iac-include-ignored",
         "ignore",
         "ignore-binaries",
@@ -1422,9 +2225,11 @@
         "license-mode",
         "lifecycle",
         "list-default-rules",
+        "min-severity",
         "namespace",
         "no-analytics",
         "no-banner",
+        "no-cache",
         "no-ci-package-analysis",
         "no-exploits",
         "no-malscan",
@@ -1438,6 +2243,7 @@
         "paths",
         "policy-file",
         "project",
+        "quiet",
         "reachability",
         "results-only",
         "rule",
@@ -1448,16 +2254,22 @@
         "sca-autofix-max-major-bump",
         "sca-autofix-strategy",
         "severity",
+        "show",
         "show-all-manifests",
         "show-detected",
         "show-introduced-paths",
         "silent",
         "snippet-context",
+        "sort",
+        "strict",
         "suppress-test-code",
         "tag",
         "verbose",
         "version-lag",
+        "vex",
         "vex-file",
+        "view",
+        "width",
         "yes"
       ],
       "deprecatedFlags": [
@@ -1468,6 +2280,8 @@
     "ignore": {
       "short": "Manage suppression ('ignore') rules for scanner findings",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -1486,6 +2300,9 @@
     "ignore add": {
       "short": "Add a suppression rule",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "branch",
         "category",
         "disable-memory",
         "expires-in",
@@ -1500,6 +2317,7 @@
         "path",
         "reason",
         "rule",
+        "scope",
         "silent",
         "type",
         "value",
@@ -1509,6 +2327,8 @@
     "ignore list": {
       "short": "List suppression rules (local + remote)",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -1522,6 +2342,8 @@
     "ignore remove": {
       "short": "Deactivate a suppression rule",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "finding",
         "no-analytics",
@@ -1531,6 +2353,7 @@
         "path",
         "reason",
         "rule",
+        "scope",
         "silent",
         "uuid",
         "value",
@@ -1540,6 +2363,8 @@
     "ignore sync": {
       "short": "Pull remote suppression rules into .vulnesis/memory.yaml",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -1550,9 +2375,31 @@
         "verbose"
       ]
     },
+    "image": {
+      "short": "Inventory a container image for container curation",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "max-size-mb",
+        "no-analytics",
+        "no-banner",
+        "no-language-packages",
+        "no-progress",
+        "no-upload",
+        "org-id",
+        "output",
+        "platform",
+        "silent",
+        "source",
+        "verbose"
+      ]
+    },
     "jail": {
       "short": "Gate this pipeline against the organisation's jail policy",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "branch",
         "disable-memory",
@@ -1585,6 +2432,8 @@
     "jail exempt": {
       "short": "Create or retire a time-boxed exemption for this repository",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "branch",
         "deactivate",
@@ -1610,6 +2459,8 @@
     "jail explain": {
       "short": "Show why the repository is or is not jailed, rule by rule",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "branch",
         "disable-memory",
@@ -1630,6 +2481,8 @@
     "jail list": {
       "short": "Show the jail policy in effect for this repository",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "branch",
         "disable-memory",
@@ -1652,6 +2505,8 @@
       "flags": [
         "allow",
         "allow-file",
+        "api-url",
+        "artifact-manifest",
         "cluster",
         "depth",
         "disable-memory",
@@ -1684,6 +2539,8 @@
     "license exceptions": {
       "short": "Manage approved licence exceptions",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -1701,7 +2558,9 @@
     "license exceptions add": {
       "short": "Append a licence exception",
       "flags": [
+        "api-url",
         "approver",
+        "artifact-manifest",
         "disable-memory",
         "expires",
         "file",
@@ -1724,6 +2583,8 @@
     "license exceptions check": {
       "short": "Report licence exceptions expiring soon",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "expiring-within",
         "file",
@@ -1740,6 +2601,8 @@
     "license exceptions ls": {
       "short": "List approved licence exceptions",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "file",
         "no-analytics",
@@ -1755,6 +2618,8 @@
     "license policy": {
       "short": "Manage the declarative licence policy",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -1772,6 +2637,8 @@
     "license policy init": {
       "short": "Write a recommended starting policy",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "file",
         "force",
@@ -1787,6 +2654,8 @@
     "license policy show": {
       "short": "Print the licence policy in effect",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "file",
         "no-analytics",
@@ -1803,6 +2672,8 @@
     "license policy validate": {
       "short": "Check a licence policy document for problems",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "file",
         "no-analytics",
@@ -1817,6 +2688,8 @@
     "lsp": {
       "short": "Run the Vulnesis language server (LSP over stdio)",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "debounce-ms",
         "disable-memory",
         "log-file",
@@ -1833,11 +2706,14 @@
     "malscan": {
       "short": "Scan local dependency install dirs for malware (malscan-engine, in-process)",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "catalog",
         "disable-memory",
         "feeds",
         "fetch-definitions",
         "include-home",
+        "include-system",
         "max-file-size",
         "no-analytics",
         "no-banner",
@@ -1851,12 +2727,15 @@
         "path",
         "scan-depth",
         "silent",
+        "system-root",
         "verbose"
       ]
     },
     "package-firewall": {
       "short": "Configure Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -1889,6 +2768,7 @@
         "pub",
         "pypi",
         "rpm",
+        "status",
         "terraform",
         "uninstall"
       ]
@@ -1896,6 +2776,8 @@
     "package-firewall alpine": {
       "short": "Configure Alpine to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -1911,6 +2793,8 @@
     "package-firewall aur": {
       "short": "Configure Arch Linux to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -1926,6 +2810,8 @@
     "package-firewall cargo": {
       "short": "Configure Cargo to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -1941,6 +2827,8 @@
     "package-firewall chef": {
       "short": "Configure Chef to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -1956,6 +2844,8 @@
     "package-firewall composer": {
       "short": "Configure Composer to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -1971,6 +2861,8 @@
     "package-firewall conan": {
       "short": "Configure Conan to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -1986,6 +2878,8 @@
     "package-firewall conda": {
       "short": "Configure Conda to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2001,6 +2895,8 @@
     "package-firewall cran": {
       "short": "Configure CRAN to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2016,6 +2912,8 @@
     "package-firewall debian": {
       "short": "Configure Debian / Ubuntu to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2031,6 +2929,8 @@
     "package-firewall docker": {
       "short": "Configure Docker / OCI to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2046,6 +2946,8 @@
     "package-firewall gem": {
       "short": "Configure RubyGems to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2061,9 +2963,12 @@
     "package-firewall go": {
       "short": "Configure Go to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
+        "fail-closed",
         "no-analytics",
         "no-banner",
         "no-progress",
@@ -2076,6 +2981,8 @@
     "package-firewall go-dev": {
       "short": "Configure pkgsite-cli to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2091,6 +2998,8 @@
     "package-firewall helm": {
       "short": "Configure Helm to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2106,6 +3015,8 @@
     "package-firewall hex": {
       "short": "Configure Hex to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2121,6 +3032,8 @@
     "package-firewall homebrew": {
       "short": "Configure Homebrew to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2136,6 +3049,8 @@
     "package-firewall julia": {
       "short": "Configure Julia to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2151,6 +3066,8 @@
     "package-firewall maven": {
       "short": "Configure Maven to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2166,6 +3083,8 @@
     "package-firewall npm": {
       "short": "Configure npm to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2181,6 +3100,8 @@
     "package-firewall nuget": {
       "short": "Configure NuGet to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2196,6 +3117,8 @@
     "package-firewall pub": {
       "short": "Configure pub.dev to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2211,6 +3134,8 @@
     "package-firewall pypi": {
       "short": "Configure PyPI to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2226,6 +3151,8 @@
     "package-firewall rpm": {
       "short": "Configure RPM to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2238,9 +3165,28 @@
         "verbose"
       ]
     },
+    "package-firewall status": {
+      "short": "Show which package managers use the Package Firewall",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "offline",
+        "org-id",
+        "output",
+        "proxy-url",
+        "silent",
+        "verbose"
+      ]
+    },
     "package-firewall terraform": {
       "short": "Configure Terraform to use Vulnesis Package Firewall",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "disable-memory",
         "dry-run",
@@ -2257,6 +3203,8 @@
       "short": "Remove Vulnesis Package Firewall configuration",
       "flags": [
         "all",
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "dry-run",
         "except",
@@ -2271,33 +3219,98 @@
         "verbose"
       ]
     },
+    "pix": {
+      "short": "Manage the Pix AI coding assistant plugin",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "verbose"
+      ],
+      "subcommands": [
+        "install"
+      ]
+    },
+    "pix install": {
+      "short": "Install Vulnesis skills into Pix",
+      "flags": [
+        "agent",
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "skill",
+        "verbose"
+      ]
+    },
     "report": {
       "short": "Render the stored scan results without rescanning",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "ascii",
+        "color",
         "disable-memory",
+        "explain",
+        "filter",
         "fresh-advisories",
         "fresh-exploits",
         "fresh-vulns",
+        "hide",
+        "min-severity",
         "no-analytics",
         "no-banner",
         "no-progress",
         "org-id",
         "path",
+        "quiet",
+        "show",
         "silent",
-        "verbose"
+        "sort",
+        "verbose",
+        "view",
+        "width"
       ]
     },
     "sast": {
       "short": "Run only Static Application Security Testing (SAST) scan",
       "flags": [
+        "accept-defended",
         "allow",
         "allow-file",
+        "api-url",
+        "artifact-manifest",
+        "ascii",
         "block-eol",
         "block-eol-severity",
         "block-malware",
         "block-unpinned",
+        "bom-author",
+        "bom-license",
         "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "cluster",
+        "color",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "cooldown",
         "depth",
         "disable-default-rules",
@@ -2306,21 +3319,30 @@
         "environment",
         "exceptions-file",
         "exclude",
+        "explain",
         "exploits",
+        "fail-on",
+        "filter",
         "git-history",
         "git-history-max-commits",
         "git-history-max-files",
+        "github-publish",
+        "github-publish-dry-run",
+        "hide",
         "ignore",
         "ignore-binaries",
         "ignore-git",
         "include-ignored",
         "jail",
+        "language",
         "license-mode",
         "lifecycle",
         "list-default-rules",
+        "min-severity",
         "namespace",
         "no-analytics",
         "no-banner",
+        "no-cache",
         "no-ci-package-analysis",
         "no-exploits",
         "no-malscan",
@@ -2328,12 +3350,14 @@
         "no-remediation",
         "no-shell-package-analysis",
         "no-vex",
+        "not-language",
         "org-id",
         "output",
         "path",
         "paths",
         "policy-file",
         "project",
+        "quiet",
         "reachability",
         "results-only",
         "rule",
@@ -2345,16 +3369,22 @@
         "sca-autofix-max-major-bump",
         "sca-autofix-strategy",
         "severity",
+        "show",
         "show-all-manifests",
         "show-detected",
         "show-introduced-paths",
         "silent",
         "snippet-context",
+        "sort",
+        "strict",
         "suppress-test-code",
         "tag",
         "verbose",
         "version-lag",
+        "vex",
         "vex-file",
+        "view",
+        "width",
         "yes"
       ],
       "deprecatedFlags": [
@@ -2365,14 +3395,33 @@
     "sca": {
       "short": "Run only Software Composition Analysis (SCA) scan",
       "flags": [
+        "accept-defended",
         "allow",
         "allow-file",
+        "api-url",
+        "artifact-manifest",
+        "ascii",
         "block-eol",
         "block-eol-severity",
         "block-malware",
         "block-unpinned",
+        "bom-author",
+        "bom-license",
         "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "cluster",
+        "color",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "cooldown",
         "depth",
         "disable-memory",
@@ -2380,10 +3429,16 @@
         "environment",
         "exceptions-file",
         "exclude",
+        "explain",
         "exploits",
+        "fail-on",
+        "filter",
         "git-history",
         "git-history-max-commits",
         "git-history-max-files",
+        "github-publish",
+        "github-publish-dry-run",
+        "hide",
         "ignore",
         "ignore-binaries",
         "ignore-git",
@@ -2391,6 +3446,7 @@
         "jail",
         "license-mode",
         "lifecycle",
+        "min-severity",
         "namespace",
         "no-analytics",
         "no-banner",
@@ -2401,12 +3457,15 @@
         "no-remediation",
         "no-shell-package-analysis",
         "no-vex",
+        "not-package-manager",
         "org-id",
         "output",
+        "package-manager",
         "path",
         "paths",
         "policy-file",
         "project",
+        "quiet",
         "reachability",
         "results-only",
         "sca-autofix",
@@ -2414,14 +3473,20 @@
         "sca-autofix-max-major-bump",
         "sca-autofix-strategy",
         "severity",
+        "show",
         "show-all-manifests",
         "show-detected",
         "show-introduced-paths",
         "silent",
+        "sort",
+        "strict",
         "tag",
         "verbose",
         "version-lag",
+        "vex",
         "vex-file",
+        "view",
+        "width",
         "yes"
       ],
       "deprecatedFlags": [
@@ -2432,14 +3497,33 @@
     "scan": {
       "short": "Scan local manifests for vulnerabilities (local analysis, no upload)",
       "flags": [
+        "accept-defended",
         "allow",
         "allow-file",
+        "api-url",
+        "artifact-manifest",
+        "ascii",
         "block-eol",
         "block-eol-severity",
         "block-malware",
         "block-unpinned",
+        "bom-author",
+        "bom-license",
         "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "cluster",
+        "color",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "cooldown",
         "depth",
         "disable-default-rules",
@@ -2454,10 +3538,16 @@
         "evaluate-secrets",
         "exceptions-file",
         "exclude",
+        "explain",
         "exploits",
+        "fail-on",
+        "filter",
         "git-history",
         "git-history-max-commits",
         "git-history-max-files",
+        "github-publish",
+        "github-publish-dry-run",
+        "hide",
         "ignore",
         "ignore-binaries",
         "ignore-git",
@@ -2466,10 +3556,12 @@
         "license-mode",
         "lifecycle",
         "list-default-rules",
+        "min-severity",
         "namespace",
         "no-aibom",
         "no-analytics",
         "no-banner",
+        "no-cache",
         "no-cbom",
         "no-ci-package-analysis",
         "no-containers",
@@ -2484,12 +3576,14 @@
         "no-secrets",
         "no-shell-package-analysis",
         "no-vex",
+        "only",
         "org-id",
         "output",
         "path",
         "paths",
         "policy-file",
         "project",
+        "quiet",
         "reachability",
         "results-only",
         "rule",
@@ -2500,16 +3594,23 @@
         "sca-autofix-max-major-bump",
         "sca-autofix-strategy",
         "severity",
+        "show",
         "show-all-manifests",
         "show-detected",
         "show-introduced-paths",
         "silent",
+        "skip",
         "snippet-context",
+        "sort",
+        "strict",
         "suppress-test-code",
         "tag",
         "verbose",
         "version-lag",
+        "vex",
         "vex-file",
+        "view",
+        "width",
         "yes"
       ],
       "deprecatedFlags": [
@@ -2524,14 +3625,33 @@
     "secrets": {
       "short": "Run only secret detection scan",
       "flags": [
+        "accept-defended",
         "allow",
         "allow-file",
+        "api-url",
+        "artifact-manifest",
+        "ascii",
         "block-eol",
         "block-eol-severity",
         "block-malware",
         "block-unpinned",
+        "bom-author",
+        "bom-license",
         "bom-manufacturer",
+        "bom-manufacturer-url",
+        "bom-overlay",
+        "bom-property",
+        "bom-serial",
+        "bom-supplier",
+        "bom-supplier-url",
+        "bom-version",
         "cluster",
+        "color",
+        "component-group",
+        "component-name",
+        "component-purl",
+        "component-type",
+        "component-version",
         "cooldown",
         "depth",
         "disable-default-rules",
@@ -2540,10 +3660,16 @@
         "environment",
         "exceptions-file",
         "exclude",
+        "explain",
         "exploits",
+        "fail-on",
+        "filter",
         "git-history",
         "git-history-max-commits",
         "git-history-max-files",
+        "github-publish",
+        "github-publish-dry-run",
+        "hide",
         "ignore",
         "ignore-binaries",
         "ignore-git",
@@ -2552,9 +3678,11 @@
         "license-mode",
         "lifecycle",
         "list-default-rules",
+        "min-severity",
         "namespace",
         "no-analytics",
         "no-banner",
+        "no-cache",
         "no-ci-package-analysis",
         "no-exploits",
         "no-malscan",
@@ -2568,6 +3696,7 @@
         "paths",
         "policy-file",
         "project",
+        "quiet",
         "reachability",
         "results-only",
         "rule",
@@ -2579,16 +3708,22 @@
         "sca-autofix-strategy",
         "secrets-include-ignored",
         "severity",
+        "show",
         "show-all-manifests",
         "show-detected",
         "show-introduced-paths",
         "silent",
         "snippet-context",
+        "sort",
+        "strict",
         "suppress-test-code",
         "tag",
         "verbose",
         "version-lag",
+        "vex",
         "vex-file",
+        "view",
+        "width",
         "yes"
       ],
       "deprecatedFlags": [
@@ -2599,6 +3734,8 @@
     "skills": {
       "short": "Manage Vulnesis agent skills",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -2618,6 +3755,8 @@
     "skills check": {
       "short": "Check installed Vulnesis skills",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -2631,6 +3770,8 @@
       "short": "Install Vulnesis skills for supported agents",
       "flags": [
         "agent",
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -2644,6 +3785,8 @@
     "skills prune": {
       "short": "Remove Vulnesis skills the current release no longer ships",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -2657,6 +3800,8 @@
     "skills uninstall": {
       "short": "Uninstall Vulnesis skills",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -2669,6 +3814,8 @@
     "skills update": {
       "short": "Update installed Vulnesis skills",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -2678,9 +3825,45 @@
         "verbose"
       ]
     },
+    "surface": {
+      "short": "Check and report on your external attack surface",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "silent",
+        "verbose"
+      ],
+      "subcommands": [
+        "liveness"
+      ]
+    },
+    "surface liveness": {
+      "short": "Check that registered routes and hosts still answer, from inside your network",
+      "flags": [
+        "api-url",
+        "artifact-manifest",
+        "disable-memory",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "repo",
+        "scheme",
+        "silent",
+        "verbose"
+      ]
+    },
     "tea": {
       "short": "Publish to and read from the Transparency Exchange API",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2693,6 +3876,7 @@
       ],
       "subcommands": [
         "collection",
+        "components",
         "discover",
         "distribution",
         "product",
@@ -2706,6 +3890,9 @@
     "tea collection": {
       "short": "Read the artifacts published for a release",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2717,9 +3904,37 @@
         "verbose"
       ]
     },
+    "tea components": {
+      "short": "List or search the components a TEA server publishes",
+      "flags": [
+        "all",
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
+        "disable-memory",
+        "id-type",
+        "id-value",
+        "json",
+        "limit",
+        "no-analytics",
+        "no-banner",
+        "no-progress",
+        "org-id",
+        "page-token",
+        "purl",
+        "search",
+        "server",
+        "silent",
+        "tei",
+        "verbose"
+      ]
+    },
     "tea discover": {
       "short": "Resolve a domain or TEI to a TEA server",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2734,6 +3949,9 @@
     "tea distribution": {
       "short": "Publish and inspect where a release can be obtained",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2753,7 +3971,10 @@
     "tea distribution add": {
       "short": "Declare a download or install channel for a release",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
+        "catalogue",
         "checksums",
         "description",
         "disable-memory",
@@ -2775,6 +3996,9 @@
     "tea distribution list": {
       "short": "Show where a release can currently be obtained",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2789,6 +4013,9 @@
     "tea distribution remove": {
       "short": "Withdraw a download link",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2803,6 +4030,9 @@
     "tea product": {
       "short": "Read a product and its releases",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2815,23 +4045,36 @@
       ]
     },
     "tea products": {
-      "short": "List the products a TEA server publishes",
+      "short": "List or search the products a TEA server publishes",
       "flags": [
+        "all",
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
+        "id-type",
+        "id-value",
         "json",
         "limit",
         "no-analytics",
         "no-banner",
         "no-progress",
         "org-id",
+        "page-token",
+        "purl",
+        "search",
         "server",
         "silent",
+        "tei",
         "verbose"
       ]
     },
     "tea publish": {
       "short": "Create products, releases, collections and artifacts",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2854,6 +4097,9 @@
     "tea publish artifact": {
       "short": "Publish an artifact and upload its content",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "media-type",
@@ -2871,6 +4117,9 @@
     "tea publish collection": {
       "short": "Publish the next collection version for a release",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "comment",
         "disable-memory",
         "json",
@@ -2887,6 +4136,9 @@
     "tea publish delete": {
       "short": "Withdraw a published object",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2901,6 +4153,9 @@
     "tea publish list": {
       "short": "List what your organisation has published, and who can read it",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2915,6 +4170,9 @@
     "tea publish product": {
       "short": "Register a product",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2930,6 +4188,9 @@
     "tea publish release": {
       "short": "Publish a release of a product",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "date",
         "disable-memory",
         "json",
@@ -2946,8 +4207,11 @@
     "tea release": {
       "short": "Publish a complete release to the transparency log in one command",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "auto-version",
         "base-url",
+        "catalogue",
         "channel",
         "checksums",
         "checksums-from-release",
@@ -2963,6 +4227,7 @@
         "org-id",
         "pre-release",
         "product",
+        "purl",
         "reason",
         "server",
         "silent",
@@ -2972,8 +4237,11 @@
       ]
     },
     "tea resolve": {
-      "short": "Resolve a TEI to the object it names",
+      "short": "Resolve a TEI or a purl to the object it names",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -2988,6 +4256,9 @@
     "tea share": {
       "short": "Show or change who may read a published object",
       "flags": [
+        "api-url",
+        "artifact-manifest",
+        "catalogue",
         "disable-memory",
         "json",
         "no-analytics",
@@ -3005,6 +4276,8 @@
       "short": "Triage vulnerabilities using GitHub alerts or Vulnesis VDB",
       "flags": [
         "all",
+        "api-url",
+        "artifact-manifest",
         "concurrency",
         "disable-memory",
         "ecosystem",
@@ -3035,6 +4308,8 @@
     "triage status": {
       "short": "Check provider CLI health",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "format",
         "no-analytics",
@@ -3048,6 +4323,8 @@
     "update": {
       "short": "Update Vulnesis CLI to the latest version",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -3060,6 +4337,8 @@
     "upload": {
       "short": "Publish a scanner's report to Vulnesis",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "base-url",
         "cluster",
         "dir",
@@ -3083,7 +4362,9 @@
       "short": "Interact with the Vulnesis Vulnerability Database (VDB) API",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3127,6 +4408,7 @@
         "attack-techniques",
         "cache",
         "cloud-locators",
+        "countermeasures",
         "cwe",
         "ecosystem",
         "ecosystems",
@@ -3160,6 +4442,7 @@
         "vendor-trends",
         "versions",
         "vex",
+        "virtual-patches",
         "vuln",
         "vulns",
         "workarounds",
@@ -3167,17 +4450,22 @@
       ]
     },
     "vdb advisories": {
-      "short": "Get advisory data for a vulnerability (V2)",
+      "short": "Get advisory data for a vulnerability",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -3194,7 +4482,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -3202,20 +4494,28 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb affected": {
-      "short": "Get affected products/packages for a vulnerability (V2)",
+      "short": "Get affected products/packages for a vulnerability",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
         "ecosystem",
         "git-branch",
@@ -3236,8 +4536,12 @@
         "offset",
         "org-id",
         "output",
+        "package",
         "package-manager",
         "package-name",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -3245,14 +4549,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb ai-assisted-exploits": {
       "short": "Researcher AI-assisted exploit demonstrations",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3294,7 +4604,9 @@
       "short": "AI-discovered vulnerabilities (researcher leaderboard + per-CVE)",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3336,7 +4648,9 @@
       "short": "AI-discovered in-the-wild exploitation observations",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3378,7 +4692,9 @@
       "short": "AI-authored / AI-runtime malware family intelligence",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3420,7 +4736,9 @@
       "short": "Look up MITRE ATT\u0026CK technique mappings for CVEs",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3463,14 +4781,19 @@
       "short": "Get the ATT\u0026CK technique mapping for a single CVE",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -3487,7 +4810,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -3495,14 +4822,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb attack-techniques list": {
       "short": "Search ATT\u0026CK technique mappings across CVEs",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "capec",
         "comfortable",
@@ -3554,7 +4887,9 @@
       "short": "Manage the local VDB response cache",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3596,7 +4931,9 @@
       "short": "Remove all cached VDB API responses",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3632,10 +4969,12 @@
       ]
     },
     "vdb cloud-locators": {
-      "short": "Get cloud resource locator templates for a vendor/product (V2)",
+      "short": "Get cloud resource locator templates for a vendor/product",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3672,11 +5011,268 @@
         "verbose"
       ]
     },
-    "vdb cwe": {
-      "short": "CWE-related vulnerability intelligence (V2)",
+    "vdb countermeasures": {
+      "short": "Detection content derived from real exploits",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
+        "base-url",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "context",
+        "disable-memory",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "manifest-format",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "org-id",
+        "output",
+        "package-manager",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "verbose"
+      ],
+      "subcommands": [
+        "counts",
+        "fetch",
+        "get",
+        "list"
+      ]
+    },
+    "vdb countermeasures counts": {
+      "short": "Count defences for many inputs at once",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
+        "base-url",
+        "cel",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "context",
+        "cpe",
+        "disable-memory",
+        "ecosystem",
+        "file",
+        "format",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "manifest-format",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "org-id",
+        "output",
+        "package",
+        "package-manager",
+        "package-version",
+        "product",
+        "purl",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
+      ]
+    },
+    "vdb countermeasures fetch": {
+      "short": "Download one rule as the file its tool expects",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
+        "base-url",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "context",
+        "disable-memory",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "manifest-format",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "org-id",
+        "output",
+        "package-manager",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "verbose"
+      ]
+    },
+    "vdb countermeasures get": {
+      "short": "Defences for an advisory, a package, a product or any other input",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
+        "base-url",
+        "cel",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "context",
+        "cpe",
+        "disable-memory",
+        "ecosystem",
+        "format",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "manifest-format",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "org-id",
+        "output",
+        "package",
+        "package-manager",
+        "package-version",
+        "product",
+        "purl",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
+      ]
+    },
+    "vdb countermeasures list": {
+      "short": "Search the defence catalogue by any input kind",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
+        "base-url",
+        "cel",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "confidence",
+        "context",
+        "cpe",
+        "cve-id",
+        "disable-memory",
+        "ecosystem",
+        "exploit-source",
+        "format",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "kind",
+        "limit",
+        "manifest-format",
+        "match-content",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "offset",
+        "org-id",
+        "output",
+        "package",
+        "package-manager",
+        "package-version",
+        "product",
+        "purl",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
+      ]
+    },
+    "vdb cwe": {
+      "short": "CWE-related vulnerability intelligence",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3715,17 +5311,22 @@
       ]
     },
     "vdb cwe guidance": {
-      "short": "Get CWE-based guidance for a vulnerability (V2)",
+      "short": "Get CWE-based guidance for a vulnerability",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -3742,7 +5343,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -3750,14 +5355,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb ecosystem": {
       "short": "Ecosystem-scoped package and group lookups",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3800,7 +5411,9 @@
       "short": "Get group/artifact information (Maven-style coordinates)",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3839,7 +5452,9 @@
       "short": "Get package information within an ecosystem",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3879,7 +5494,9 @@
       "short": "List available package ecosystems",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3918,7 +5535,9 @@
       "short": "Query end-of-life lifecycle data for products and releases",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -3961,7 +5580,9 @@
       "short": "Lifecycle data for a product and all its releases",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4000,7 +5621,9 @@
       "short": "Lifecycle data for one release of a product",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4039,7 +5662,9 @@
       "short": "Severity-tier rollup of exploit signal counts",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4078,14 +5703,19 @@
       "short": "Get exploit intelligence for a specific vulnerability",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -4104,7 +5734,11 @@
         "offset",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -4112,7 +5746,11 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ],
       "subcommands": [
         "archived",
@@ -4127,15 +5765,20 @@
       "short": "List Exploit-table rows for a CVE with hasArchive flag",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "category",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "format",
         "git-branch",
         "git-local-dir",
@@ -4156,8 +5799,12 @@
         "offset",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
         "platform",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -4166,7 +5813,11 @@
         "silent",
         "source",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb exploits download": {
@@ -4174,15 +5825,20 @@
       "flags": [
         "all",
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "dir",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -4199,7 +5855,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -4207,14 +5867,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb exploits poc": {
       "short": "Download a single archived PoC by Exploit UUID",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4254,7 +5920,9 @@
       "short": "Search exploits across CVEs with filters and pagination",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4302,7 +5970,9 @@
       "short": "List exploit intelligence sources",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4341,7 +6011,9 @@
       "short": "List exploit type classifications",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4380,13 +6052,17 @@
       "short": "Get fix data for a specific vulnerability",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
         "ecosystem",
         "git-branch",
@@ -4405,8 +6081,10 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
         "package-name",
+        "package-version",
         "product",
         "purl",
         "reachability",
@@ -4416,8 +6094,11 @@
         "secret",
         "silent",
         "sparse",
+        "swid",
+        "tei",
         "vendor",
-        "verbose"
+        "verbose",
+        "vuln-id"
       ],
       "subcommands": [
         "distributions"
@@ -4427,7 +6108,9 @@
       "short": "List supported Linux distributions for fix advisories",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4466,7 +6149,9 @@
       "short": "Get CVEs by date range",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4510,7 +6195,9 @@
       "short": "List GCVE issuance identifiers by calendar month",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4553,7 +6240,9 @@
       "short": "List CVE identifiers published in a calendar month",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4594,7 +6283,9 @@
       "short": "IOC pivots from CrowdSec sightings + Shadowserver counts",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4637,14 +6328,19 @@
       "short": "IOC sightings + Shadowserver summary for a single CVE",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -4661,7 +6357,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -4669,14 +6369,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb iocs list": {
       "short": "Search IOC sightings across CVEs",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "asn",
         "base-url",
         "behavior",
@@ -4724,7 +6430,9 @@
       "short": "Access the Vulnesis KEV (Known Exploited Vulnerabilities) catalogue",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4771,7 +6479,9 @@
       "flags": [
         "all",
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4818,14 +6528,19 @@
       "short": "Get a single Vulnesis KEV entry by CVE ID",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -4842,7 +6557,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -4850,7 +6569,11 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb kev list": {
@@ -4858,7 +6581,9 @@
       "flags": [
         "all",
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4905,7 +6630,9 @@
       "short": "List valid Vulnesis KEV qualifying-reason enum values",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4944,7 +6671,9 @@
       "short": "List the four KEV sources surfaced by the API",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -4983,7 +6712,9 @@
       "short": "Vulnerability metric intelligence",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5025,7 +6756,9 @@
       "short": "List vulnerability metric/scoring types",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5064,7 +6797,9 @@
       "short": "Microsoft Security Response Center patch-tuesday rollups",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5104,10 +6839,12 @@
       ]
     },
     "vdb msrc patch-tuesday": {
-      "short": "Get a specific Patch Tuesday rollup by ISO month",
+      "short": "Get a specific Patch Tuesday rollup by month or release date",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5146,7 +6883,9 @@
       "short": "List Microsoft Patch Tuesday months on file",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5185,7 +6924,9 @@
       "short": "Nuclei templates referencing a CVE",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5227,14 +6968,19 @@
       "short": "List or fetch nuclei template bodies for a CVE",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "first",
         "format",
         "git-branch",
@@ -5253,7 +6999,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -5261,14 +7011,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb packages": {
       "short": "Package search and discovery",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5310,7 +7066,9 @@
       "short": "Full-text search across packages",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5352,7 +7110,9 @@
       "short": "Get product version information",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5393,7 +7153,9 @@
       "short": "Query VDB using a Package URL (PURL)",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5435,7 +7197,9 @@
       "short": "Replay raw archived advisory bytes from object storage",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5478,14 +7242,19 @@
       "short": "Fetch a CVE's raw upstream advisory bytes from S3",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -5502,7 +7271,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -5511,14 +7284,20 @@
         "silent",
         "source",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb raw sources": {
       "short": "List sources whose raw archives are retrievable",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5554,10 +7333,12 @@
       ]
     },
     "vdb remediation": {
-      "short": "Remediation intelligence (V2)",
+      "short": "Remediation intelligence",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5596,17 +7377,21 @@
       ]
     },
     "vdb remediation plan": {
-      "short": "Get a context-aware remediation plan (V2)",
+      "short": "Get a context-aware remediation plan",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "container-image",
         "context",
+        "cpe",
         "current-version",
         "disable-memory",
         "ecosystem",
@@ -5629,8 +7414,10 @@
         "org-id",
         "os",
         "output",
+        "package",
         "package-manager",
         "package-name",
+        "package-version",
         "product",
         "purl",
         "reachability",
@@ -5641,22 +7428,30 @@
         "secret",
         "silent",
         "sparse",
+        "swid",
+        "tei",
         "vendor",
-        "verbose"
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb scorecard": {
-      "short": "Get vulnerability scorecard (V2)",
+      "short": "Get vulnerability scorecard",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -5673,7 +7468,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -5681,17 +7480,23 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ],
       "subcommands": [
         "search"
       ]
     },
     "vdb scorecard search": {
-      "short": "Search scorecards by repository name (V2)",
+      "short": "Search scorecards by repository name",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5730,7 +7535,9 @@
       "short": "Search CVE identifiers by prefix",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5771,14 +7578,19 @@
       "short": "Merged in-the-wild observation timeline for a CVE",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -5795,7 +7607,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -5803,14 +7619,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb snort-rules": {
       "short": "Look up Snort detection rules with rich filters",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5853,14 +7675,19 @@
       "short": "Get all Snort rules linked to a single CVE",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "format",
         "git-branch",
         "git-local-dir",
@@ -5878,7 +7705,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -5886,7 +7717,11 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb snort-rules list": {
@@ -5895,7 +7730,9 @@
         "action",
         "affected-product",
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "classtype",
         "comfortable",
@@ -5952,7 +7789,9 @@
       "short": "List vulnerability data sources",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -5991,7 +7830,9 @@
       "short": "Get the OpenAPI specification",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6030,7 +7871,9 @@
       "short": "Check API health and display CLI metadata",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6069,7 +7912,9 @@
       "short": "Get global VDB database statistics",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6108,15 +7953,20 @@
       "short": "Get vulnerability lifecycle timeline",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "dates",
         "disable-memory",
+        "ecosystem",
         "exclude",
         "git-branch",
         "git-local-dir",
@@ -6135,7 +7985,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -6144,21 +7998,30 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb traffic-filters": {
       "short": "Get IDS/IPS traffic filter rules (Snort) for a vulnerability",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -6177,7 +8040,11 @@
         "offset",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -6185,14 +8052,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb triage": {
       "short": "Score-driven triage feed (the daily SOC pull)",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6247,7 +8120,9 @@
       "short": "Vendor trend data — monthly/yearly CVE+GHSA breakdown",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6288,7 +8163,9 @@
       "short": "Get all versions of a package across ecosystems",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6327,7 +8204,9 @@
       "short": "VEX statements (vendor not_affected / fixed / under_investigation)",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6370,14 +8249,19 @@
       "short": "VEX statements declared for a single CVE",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -6394,7 +8278,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -6402,14 +8290,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb vex list": {
       "short": "Search VEX statements (filter by status, supplier, since)",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6450,11 +8344,114 @@
         "verbose"
       ]
     },
-    "vdb vuln": {
-      "short": "Get information about a specific vulnerability",
+    "vdb virtual-patches": {
+      "short": "Blocking defences derived from real exploits",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
+        "base-url",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "context",
+        "disable-memory",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "manifest-format",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "org-id",
+        "output",
+        "package-manager",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "verbose"
+      ],
+      "subcommands": [
+        "counts",
+        "fetch",
+        "get",
+        "list"
+      ]
+    },
+    "vdb virtual-patches counts": {
+      "short": "Count defences for many inputs at once",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
+        "base-url",
+        "cel",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "context",
+        "cpe",
+        "disable-memory",
+        "ecosystem",
+        "file",
+        "format",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "manifest-format",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "org-id",
+        "output",
+        "package",
+        "package-manager",
+        "package-version",
+        "product",
+        "purl",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
+      ]
+    },
+    "vdb virtual-patches fetch": {
+      "short": "Download one rule as the file its tool expects",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6489,11 +8486,179 @@
         "verbose"
       ]
     },
+    "vdb virtual-patches get": {
+      "short": "Defences for an advisory, a package, a product or any other input",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
+        "base-url",
+        "cel",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "context",
+        "cpe",
+        "disable-memory",
+        "ecosystem",
+        "format",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "manifest-format",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "org-id",
+        "output",
+        "package",
+        "package-manager",
+        "package-version",
+        "product",
+        "purl",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
+      ]
+    },
+    "vdb virtual-patches list": {
+      "short": "Search the defence catalogue by any input kind",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
+        "base-url",
+        "cel",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "confidence",
+        "context",
+        "cpe",
+        "cve-id",
+        "deploy-mode",
+        "disable-memory",
+        "ecosystem",
+        "exploit-source",
+        "format",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "kind",
+        "limit",
+        "manifest-format",
+        "match-content",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "offset",
+        "org-id",
+        "output",
+        "package",
+        "package-manager",
+        "package-version",
+        "product",
+        "purl",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
+      ]
+    },
+    "vdb vuln": {
+      "short": "Get information about a specific vulnerability",
+      "flags": [
+        "api-key",
+        "api-url",
+        "api-version",
+        "artifact-manifest",
+        "base-url",
+        "cel",
+        "comfortable",
+        "committer-email",
+        "committer-name",
+        "compact",
+        "context",
+        "cpe",
+        "disable-memory",
+        "ecosystem",
+        "git-branch",
+        "git-local-dir",
+        "github-org",
+        "github-pr",
+        "github-repo",
+        "highlight",
+        "ignore-env",
+        "manifest-format",
+        "method",
+        "no-analytics",
+        "no-banner",
+        "no-cache",
+        "no-community",
+        "no-progress",
+        "org-id",
+        "output",
+        "package",
+        "package-manager",
+        "package-version",
+        "product",
+        "purl",
+        "reachability",
+        "refresh-cache",
+        "remote-branch",
+        "remote-url",
+        "secret",
+        "silent",
+        "sparse",
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
+      ]
+    },
     "vdb vulns": {
       "short": "Get vulnerabilities for a package",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6531,17 +8696,22 @@
       ]
     },
     "vdb workarounds": {
-      "short": "Get workaround information for a vulnerability (V2)",
+      "short": "Get workaround information for a vulnerability",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "git-branch",
         "git-local-dir",
         "github-org",
@@ -6558,7 +8728,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -6566,14 +8740,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb yara-rules": {
       "short": "Look up YARA static-analysis rules with rich filters",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
         "comfortable",
         "committer-email",
@@ -6616,14 +8796,19 @@
       "short": "Get all YARA rules linked to a single CVE",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "base-url",
+        "cel",
         "comfortable",
         "committer-email",
         "committer-name",
         "compact",
         "context",
+        "cpe",
         "disable-memory",
+        "ecosystem",
         "format",
         "git-branch",
         "git-local-dir",
@@ -6641,7 +8826,11 @@
         "no-progress",
         "org-id",
         "output",
+        "package",
         "package-manager",
+        "package-version",
+        "product",
+        "purl",
         "reachability",
         "refresh-cache",
         "remote-branch",
@@ -6649,14 +8838,20 @@
         "secret",
         "silent",
         "sparse",
-        "verbose"
+        "swid",
+        "tei",
+        "vendor",
+        "verbose",
+        "vuln-id"
       ]
     },
     "vdb yara-rules list": {
       "short": "Search YARA rules across all CVEs with expressive filters",
       "flags": [
         "api-key",
+        "api-url",
         "api-version",
+        "artifact-manifest",
         "author",
         "base-url",
         "comfortable",
@@ -6709,6 +8904,8 @@
     "version": {
       "short": "Print the version number of Vulnesis CLI",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -6722,6 +8919,8 @@
     "vex": {
       "short": "Read, validate and apply VEX statements",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -6740,6 +8939,8 @@
     "vex apply": {
       "short": "Apply VEX statements to an SBOM",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "bom",
         "disable-memory",
         "fail-on-effective",
@@ -6758,6 +8959,8 @@
     "vex ls": {
       "short": "List VEX statements and what they assert",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -6773,6 +8976,8 @@
     "vex merge": {
       "short": "Combine VEX documents into one",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -6788,6 +8993,8 @@
     "vex validate": {
       "short": "Check VEX documents for structural and semantic problems",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "no-analytics",
         "no-banner",
@@ -6799,9 +9006,11 @@
         "vex"
       ]
     },
-    "vulnetix": {
-      "short": "Vulnesis CLI - Automate vulnerability remediation",
+    "vulnesis": {
+      "short": "Vulnesis CLI: scan code and dependencies, then fix what is affected",
       "flags": [
+        "api-url",
+        "artifact-manifest",
         "disable-memory",
         "help",
         "no-analytics",
@@ -6817,6 +9026,7 @@
         "ai-firewall",
         "aibom",
         "analyze",
+        "api",
         "attest",
         "auth",
         "bom",
@@ -6825,22 +9035,26 @@
         "completion",
         "config",
         "containers",
+        "defend",
         "env",
         "fix",
         "gha",
         "iac",
         "ignore",
+        "image",
         "jail",
         "license",
         "lsp",
         "malscan",
         "package-firewall",
+        "pix",
         "report",
         "sast",
         "sca",
         "scan",
         "secrets",
         "skills",
+        "surface",
         "tea",
         "triage",
         "update",

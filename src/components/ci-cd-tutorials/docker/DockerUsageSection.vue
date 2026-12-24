@@ -8,7 +8,7 @@ const INSTALL = 'curl -fsSL https://cli.vulnes.is/install.sh | sh'
 const basicScan = `# Install the CLI into a throwaway container and scan the mounted workspace
 docker run --rm \\
   -v "$(pwd):/workspace" -w /workspace \\
-  -e VULNETIX_ORG_ID -e VULNETIX_API_KEY \\
+  -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \\
   alpine:3.20 sh -c '
     apk add --no-cache bash ca-certificates curl tar &&
     ${INSTALL} &&
@@ -18,7 +18,7 @@ docker run --rm \\
 const uploadReport = `# Push a report produced by some other tool into Vulnesis
 docker run --rm \\
   -v "$(pwd)/reports:/reports" \\
-  -e VULNETIX_ORG_ID -e VULNETIX_API_KEY \\
+  -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \\
   alpine:3.20 sh -c '
     apk add --no-cache ca-certificates curl tar &&
     ${INSTALL} &&
@@ -38,7 +38,7 @@ docker build -f Dockerfile.vulnetix -t vulnetix-local .
 run() {
   docker run --rm \\
     -v "$(pwd):/workspace" -w /workspace \\
-    -e VULNETIX_ORG_ID -e VULNETIX_API_KEY \\
+    -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \\
     vulnetix-local "$@"
 }
 
@@ -60,8 +60,8 @@ const composeExample = `services:
     tmpfs:
       - /tmp:noexec,nosuid,size=64m
     environment:
-      - VULNETIX_ORG_ID=\${VULNETIX_ORG_ID}
-      - VULNETIX_API_KEY=\${VULNETIX_API_KEY}
+      - VULNESIS_ORG_ID=\${VULNESIS_ORG_ID}
+      - VULNESIS_API_KEY=\${VULNESIS_API_KEY}
     command:
       - sh
       - -c
@@ -92,7 +92,7 @@ const composeExample = `services:
                 <h3 class="docker-usage__section-title">Basic scan with volume mounts</h3>
                 <p class="docker-usage__desc">
                     Mount your project directory to <code>/workspace</code> and a reports directory
-                    to <code>/reports</code>. Pass your org ID via the <code>VULNETIX_ORG_ID</code>
+                    to <code>/reports</code>. Pass your org ID via the <code>VULNESIS_ORG_ID</code>
                     environment variable.
                 </p>
                 <TutorialCodeBlock

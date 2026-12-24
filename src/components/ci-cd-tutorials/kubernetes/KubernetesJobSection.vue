@@ -40,12 +40,12 @@ spec:
         command: ["/opt/vulnesis/bin/vulnesis"]
         args: ["scan", "--severity", "high"]
         env:
-        - name: VULNETIX_ORG_ID
+        - name: VULNESIS_ORG_ID
           valueFrom:
             secretKeyRef:
               name: vulnetix-secrets
               key: org-id
-        - name: VULNETIX_API_KEY
+        - name: VULNESIS_API_KEY
           valueFrom:
             secretKeyRef:
               name: vulnetix-secrets
@@ -130,12 +130,12 @@ spec:
         command: ["/opt/vulnesis/bin/vulnesis"]
         args: ["scan", "--severity", "high"]
         env:
-        - name: VULNETIX_ORG_ID
+        - name: VULNESIS_ORG_ID
           valueFrom:
             secretKeyRef:
               name: vulnetix-secrets
               key: org-id
-        - name: VULNETIX_API_KEY
+        - name: VULNESIS_API_KEY
           valueFrom:
             secretKeyRef:
               name: vulnetix-secrets
@@ -197,12 +197,12 @@ spec:
               vulnesis auth verify
               vulnesis scan --severity high -o /workspace/dist/results.sarif
             env:
-            - name: VULNETIX_ORG_ID
+            - name: VULNESIS_ORG_ID
               valueFrom:
                 secretKeyRef:
                   name: vulnetix-secrets
                   key: org-id
-            - name: VULNETIX_API_KEY
+            - name: VULNESIS_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: vulnetix-secrets
@@ -232,7 +232,7 @@ spec:
                 <p class="k8s-job__sub mk-lede">
                     Deploy Vulnesis as Kubernetes Jobs for one-off scans or CronJobs for
                     scheduled security scanning. Use Kubernetes Secrets to manage your
-                    <code>VULNETIX_ORG_ID</code> and PersistentVolumes for workspace data.
+                    <code>VULNESIS_ORG_ID</code> and PersistentVolumes for workspace data.
                 </p>
             </div>
 

@@ -103,10 +103,10 @@ export const KNOWN_FACTS: KnownFact[] = [
     { key: 'netlify_site_id', check: re(IDENT), value: 'a site id', effect: 'Sets NETLIFY_SITE_ID.' },
     { key: 'doctl_context', pin: true, check: re(NAME), value: 'a doctl context name', effect: 'Sets DIGITALOCEAN_CONTEXT. A --context flag is refused.' },
     { key: 'onepassword_account', pin: true, check: re(IDENT), value: 'an account sign-in address or id', effect: 'Sets OP_ACCOUNT. An --account flag is refused.' },
-    { key: 'vulnetix_org_id', check: re(IDENT), value: 'an organization id', effect: 'Sets VULNETIX_ORG_ID for the Vulnesis tool.' },
-    { key: 'vulnetix_project', check: re(IDENT), value: 'a project name', effect: 'Sets VULNETIX_PROJECT.' },
-    { key: 'vulnetix_namespace', check: re(IDENT), value: 'a namespace', effect: 'Sets VULNETIX_NAMESPACE.' },
-    { key: 'vulnetix_environment', check: re(IDENT), value: 'an environment name', effect: 'Sets VULNETIX_ENVIRONMENT.' },
+    { key: 'vulnetix_org_id', check: re(IDENT), value: 'an organization id', effect: 'Sets VULNESIS_ORG_ID for the Vulnesis tool.' },
+    { key: 'vulnetix_project', check: re(IDENT), value: 'a project name', effect: 'Sets VULNESIS_PROJECT.' },
+    { key: 'vulnetix_namespace', check: re(IDENT), value: 'a namespace', effect: 'Sets VULNESIS_NAMESPACE.' },
+    { key: 'vulnetix_environment', check: re(IDENT), value: 'an environment name', effect: 'Sets VULNESIS_ENVIRONMENT.' },
 ]
 
 /** The well-known fact a key names, or undefined for a plain one the model is simply shown. */

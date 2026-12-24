@@ -20,7 +20,7 @@ steps:
       vulnesis scan --severity high
     displayName: 'Install Vulnesis CLI and scan'
     env:
-      VULNETIX_ORG_ID: $(VULNETIX_ORG_ID)
+      VULNESIS_ORG_ID: $(VULNESIS_ORG_ID)
 
   - task: Bash@3
     displayName: 'Upload results to Vulnesis'
@@ -30,7 +30,7 @@ steps:
         export PATH="$(go env GOPATH)/bin:\$PATH"
         vulnesis upload --file results/scan-results.sarif --format sarif
     env:
-      VULNETIX_ORG_ID: $(VULNETIX_ORG_ID)`
+      VULNESIS_ORG_ID: $(VULNESIS_ORG_ID)`
 
 const multiStagePipeline = `# azure-pipelines.yml: Multi-stage security pipeline
 trigger:
@@ -118,7 +118,7 @@ stages:
                 export PATH="$(go env GOPATH)/bin:\$PATH"
                 vulnesis upload --file $(Pipeline.Workspace)/sast-results/semgrep-results.sarif --format sarif
             env:
-              VULNETIX_ORG_ID: $(VULNETIX_ORG_ID)
+              VULNESIS_ORG_ID: $(VULNESIS_ORG_ID)
 
           - task: Bash@3
             displayName: 'Upload SCA results'
@@ -128,7 +128,7 @@ stages:
                 export PATH="$(go env GOPATH)/bin:\$PATH"
                 vulnesis upload --file $(Pipeline.Workspace)/sca-results/sbom-spdx.json --format spdx
             env:
-              VULNETIX_ORG_ID: $(VULNETIX_ORG_ID)
+              VULNESIS_ORG_ID: $(VULNESIS_ORG_ID)
 
           - task: Bash@3
             displayName: 'Upload secrets results'
@@ -138,7 +138,7 @@ stages:
                 export PATH="$(go env GOPATH)/bin:\$PATH"
                 vulnesis upload --file $(Pipeline.Workspace)/secrets-results/gitleaks-results.sarif --format sarif
             env:
-              VULNETIX_ORG_ID: $(VULNETIX_ORG_ID)`
+              VULNESIS_ORG_ID: $(VULNESIS_ORG_ID)`
 </script>
 
 <template>

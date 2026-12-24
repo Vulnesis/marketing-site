@@ -177,7 +177,7 @@ const installs = [
     { channel: 'Scoop', prompt: '$', cmd: 'scoop install vulnesis' },
     { channel: 'Nix', prompt: '$', cmd: 'nix profile install github:Vulnesis/cli' },
     { channel: 'Go', prompt: '$', cmd: 'go install github.com/vulnesis/cli@latest' },
-    { channel: 'GitHub Actions', prompt: 'uses:', cmd: 'Vulnesis/cli@v0.0.1' },
+    { channel: 'GitHub Actions', prompt: 'uses:', cmd: 'Vulnesis/cli@v0' },
     { channel: 'Editors and browsers', prompt: '', cmd: 'Open VSX · Chrome · Firefox' },
 ]
 

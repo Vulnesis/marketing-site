@@ -62,7 +62,7 @@ scoop install vulnesis                     # Windows
 nix profile install github:Vulnesis/cli    # Nix
 go install github.com/vulnesis/cli@latest
 
-# GitHub Actions: uses: Vulnesis/cli@v0.0.1  (pin an exact tag; requires actions/setup-go)
+# GitHub Actions: uses: Vulnesis/cli@v0  (v0 moves to each new 0.x release; pin an exact tag for a reproducible build)
 ```
 
 Telemetry opt-out: `VULNETIX_NO_ANALYTICS=1` or `DO_NOT_TRACK=1`.
@@ -72,11 +72,11 @@ Authentication is optional (unauthenticated by default):
 ```bash
 vulnesis auth login
 # or
-export VULNETIX_ORG_ID="your-organization-uuid"
-export VULNETIX_API_KEY="your-api-key-hex"
+export VULNESIS_ORG_ID="your-organization-uuid"
+export VULNESIS_API_KEY="your-api-key-hex"
 ```
 
-Credential precedence: CLI flags → `VULNETIX_API_KEY`/`VULNETIX_ORG_ID` → `VVD_ORG`/`VVD_SECRET` → `.vulnesis/credentials.json` → `~/.vulnesis/credentials.json`
+Credential precedence: CLI flags → `VULNESIS_API_KEY`/`VULNESIS_ORG_ID` → `VVD_ORG`/`VVD_SECRET` → `.vulnesis/credentials.json` → `~/.vulnesis/credentials.json`
 
 ## Get a Free API Key (self-serve)
 
@@ -188,7 +188,7 @@ Cline, Goose, Continue, JetBrains, Codex CLI and more).
 
 ```bash
 claude mcp add --transport http vulnetix https://mcp.vulnes.is/mcp \
-  --header "Authorization: ApiKey $VULNETIX_ORG:$VULNETIX_KEY"
+  --header "Authorization: ApiKey $VULNESIS_ORG:$VULNESIS_KEY"
 ```
 
 Docs: https://docs.vulnes.is/mcp-server.md

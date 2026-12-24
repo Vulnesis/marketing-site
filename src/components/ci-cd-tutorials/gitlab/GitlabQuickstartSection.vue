@@ -9,10 +9,10 @@ vulnetix:
   stage: security
   image: alpine:3.20
   variables:
-    VULNETIX_VERSION: latest
+    VULNESIS_VERSION: latest
   before_script:
     - apk add --no-cache bash ca-certificates curl tar
-    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNETIX_VERSION"
+    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNESIS_VERSION"
   script:
     - vulnesis auth verify
     - vulnesis scan --severity high`
@@ -24,8 +24,8 @@ const componentInclude = `include:
       severity: high`
 
 const variables = [
-    { name: 'VULNETIX_ORG_ID', value: 'Organization UUID', masked: true },
-    { name: 'VULNETIX_API_KEY', value: 'ApiKey hex digest', masked: true },
+    { name: 'VULNESIS_ORG_ID', value: 'Organization UUID', masked: true },
+    { name: 'VULNESIS_API_KEY', value: 'ApiKey hex digest', masked: true },
 ]
 
 const predefined = [
@@ -93,7 +93,7 @@ const predefined = [
                     </table>
                 </div>
                 <p class="gl-quickstart__warn">
-                    Do <strong>not</strong> name the ApiKey <code>VULNETIX_API_TOKEN</code>. That variable holds a
+                    Do <strong>not</strong> name the ApiKey <code>VULNESIS_API_TOKEN</code>. That variable holds a
                     Bearer token and outranks every other credential source, so an ApiKey stored under it is sent as
                     a bearer credential and rejected.
                 </p>

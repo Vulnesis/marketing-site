@@ -2,8 +2,8 @@
 import TutorialCodeBlock from './TutorialCodeBlock.vue'
 
 const apiKeyAuth = `# Set environment variables
-export VULNETIX_API_KEY="your-api-key"
-export VULNETIX_ORG_ID="your-org-uuid"
+export VULNESIS_API_KEY="your-api-key"
+export VULNESIS_ORG_ID="your-org-uuid"
 
 # Or use the auth command to store credentials
 vulnesis auth login \\
@@ -39,7 +39,7 @@ vulnesis auth status`
                     <h3 class="tut-auth__section-title">Credential precedence</h3>
                     <ol class="tut-auth__list">
                         <li>Command-line flags (<code>--org-id</code>, <code>--api-key</code>)</li>
-                        <li>Environment: <code>VULNETIX_API_KEY</code> + <code>VULNETIX_ORG_ID</code></li>
+                        <li>Environment: <code>VULNESIS_API_KEY</code> + <code>VULNESIS_ORG_ID</code></li>
                         <li>Environment: <code>VVD_ORG</code> + <code>VVD_SECRET</code> (SigV4)</li>
                         <li>Project dotfile: <code>.vulnesis/credentials.json</code></li>
                         <li>Home file: <code>~/.vulnesis/credentials.json</code></li>
