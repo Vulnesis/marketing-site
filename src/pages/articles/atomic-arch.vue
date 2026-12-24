@@ -3,6 +3,7 @@ import MkCta from '@/components/marketing/mk-cta.vue'
 import MkHero from '@/components/marketing/mk-hero.vue'
 import SeoPageLayout from '@/components/SeoPageLayout.vue'
 import { useVdbConsoleStore } from '@/stores/vdb-console'
+import { hideAddresses } from '@shared/address-text'
 import { useGA4 } from '@shared/ga4-client'
 import { axisTextColour, categoricalColours, resolveToken } from '@shared/marketing-chart-palette'
 import { useIntersectionObserver } from '@vueuse/core'
@@ -13,20 +14,6 @@ import { PACKAGE_FIREWALL_REGISTRY_COUNT, VDB_SOURCES } from '@shared/marketing-
 
 const ga4 = useGA4()
 const vdbStore = useVdbConsoleStore()
-
-interface Actor {
-    platform: string
-    identifier: string
-    actorType: string
-    displayName?: string
-    email?: string
-    keyEmails?: string
-    profileUrl?: string
-    threatCount: number
-    edgeCount: number
-    firstSeen: number
-    lastSeen: number
-}
 
 interface IocGroup {
     iocType: string
@@ -42,12 +29,9 @@ interface CampaignCard {
     startDate: string
     headline: boolean
     description: string
-    actorCount: number
-    actorsShown: number
     iocCount: number
     cveCount: number
     packageCount: number
-    actors: Actor[]
     iocs: IocGroup[]
 }
 
@@ -75,7 +59,7 @@ async function fetchCampaigns(): Promise<void> {
             headers: { Authorization: `Bearer ${vdbStore.token}` },
         })
 
-        if (resp.ok) data.value = await resp.json() as MalwareCampaignsResponse
+        if (resp.ok) data.value = JSON.parse(hideAddresses(await resp.text())) as MalwareCampaignsResponse
         else errored.value = true
     }
     catch {
@@ -103,7 +87,6 @@ const IOC_LABELS: Record<string, string> = {
     'onion': 'Tor (.onion) endpoints',
     'install-command': 'Install commands',
     'container-image': 'Container images',
-    'commit-author': 'Commit-author identities',
     'exfil-endpoint': 'Exfil endpoints',
     'wallet': 'Crypto wallets',
 }
@@ -113,18 +96,19 @@ function iocLabel(t: string): string {
 }
 
 // This page is scoped to one campaign family: the Atomic Arch AUR compromise and
-// its npm payload arm, plus anything in the VDB attributed to Arch / the AUR.
-// Both the original keys and the 2026-06-16 consolidated slugs are accepted so a
-// feed rename never drops an arm.
-const ARCH_KEYS = new Set([
-    'atomic-arch-aur',
-    'atomic-arch-npm',
-    'aur-impostors',
-    'aur-payload-fardewoak',
-])
+// its npm payload arm. A new arm is added here by hand, after a look at its name
+// and description: they are free text, and this page names no account.
+const ARCH_KEYS = new Set(['atomic-arch-aur', 'atomic-arch-npm'])
 
 const campaigns = computed<CampaignCard[]>(() =>
-    (data.value?.campaigns ?? []).filter(c => ARCH_KEYS.has(c.key) || c.ecosystem === 'aur'),
+    (data.value?.campaigns ?? []).filter(c => ARCH_KEYS.has(c.key))
+        .map(({ key, name, ecosystem, startDate, headline, description, iocCount, cveCount, packageCount, iocs }) => {
+            // The feed also sends accounts: they are not taken over.
+            const shown = iocs.filter(g => g.iocType !== 'email' && g.iocType !== 'commit-author')
+            const hidden = iocs.filter(g => !shown.includes(g)).reduce((s, g) => s + g.total, 0)
+
+            return { key, name, ecosystem, startDate, headline, description, iocCount: Math.max(0, iocCount - hidden), cveCount, packageCount, iocs: shown }
+        }),
 )
 
 const orderedArms = computed(() => campaigns.value.slice().sort((a, b) => Number(b.headline) - Number(a.headline)))
@@ -132,7 +116,6 @@ const orderedArms = computed(() => campaigns.value.slice().sort((a, b) => Number
 const payloadDegraded = computed(() => !loading.value && (errored.value || campaigns.value.length === 0))
 
 // Hero figures, derived only from the Arch/AUR campaign set, not the whole VDB.
-const totalActors = computed(() => campaigns.value.reduce((s, c) => s + c.actorCount, 0))
 const totalIocs = computed(() => campaigns.value.reduce((s, c) => s + c.iocCount, 0))
 
 // Malicious-package count = minted advisory records (one per hijacked package),
@@ -140,10 +123,9 @@ const totalIocs = computed(() => campaigns.value.reduce((s, c) => s + c.iocCount
 // cveCount is the figure that actually reflects the campaign's scale.
 const totalRecords = computed(() => campaigns.value.reduce((s, c) => s + c.cveCount, 0))
 
-// Hero shows three live, accurate, story-defining figures, all derived from the
+// Hero shows two live, accurate, story-defining figures, all derived from the
 // scoped Arch/AUR campaign set the feed returns:
 //   • cveCount   → minted malicious-package records (the scale of the compromise)
-//   • actorCount → linked attacker / hijacker accounts
 //   • iocCount   → structured indicators of compromise retained for blocking
 // Verified against prod 2026-06-15: the feed's scoped iocCount (5 AUR + 9 npm)
 // matches the MalwareIoc table exactly for these campaigns, so it is safe and
@@ -151,19 +133,8 @@ const totalRecords = computed(() => campaigns.value.reduce((s, c) => s + c.cveCo
 // "2") was dropped as meaningless. Zero-valued metrics are dropped, never "0".
 const heroStats = computed(() => [
     { value: totalRecords.value, label: 'Malicious packages' },
-    { value: totalActors.value, label: 'Linked attacker accounts' },
     { value: totalIocs.value, label: 'Indicators retained' },
-].filter(s => s.value > 0).slice(0, 3))
-
-function campaignEmails(c: CampaignCard): string[] {
-    const set = new Set<string>()
-    for (const a of c.actors) {
-        if (a.email) set.add(a.email)
-        if (a.keyEmails) for (const e of a.keyEmails.split(',')) { const t = e.trim(); if (t) set.add(t) }
-    }
-
-    return [...set]
-}
+].filter(s => s.value > 0))
 
 // ── IOC-by-type donut, computed from the scoped campaign set ─────────────────
 // Colours come from the marketing chart palette in its fixed order. Types past the
@@ -204,10 +175,9 @@ function csvCell(value: string | number): string {
 
 function downloadCsv(): void {
     if (!campaigns.value.length) return
-    const lines = ['campaign,ecosystem,row_type,platform_or_iocType,identifier_or_value,email,threatCount']
+    const lines = ['campaign,ecosystem,iocType,value']
     for (const c of campaigns.value) {
-        for (const a of c.actors) lines.push([c.name, c.ecosystem, 'actor', a.platform, a.identifier, a.email ?? a.keyEmails ?? '', a.threatCount].map(csvCell).join(','))
-        for (const g of c.iocs) for (const v of g.values) lines.push([c.name, c.ecosystem, 'ioc', g.iocType, v, '', ''].map(csvCell).join(','))
+        for (const g of c.iocs) for (const v of g.values) lines.push([c.name, c.ecosystem, g.iocType, v].map(csvCell).join(','))
     }
     const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' })
     const url = URL.createObjectURL(blob)
@@ -372,7 +342,6 @@ const techniques: Technique[] = [
         phase: 'Detection', id: 'bin-source', title: '-bin source verification',
         mechanism: 'For -bin packages, the download host is compared to the declared upstream. A different GitHub org or domain than the project it claims to be is a strong tampering signal.',
         caught: 'The campaign\'s container payload was hosted under an attacker GHCR namespace, not the impersonated project\'s org.',
-        samples: ['ghcr.io/fardewoak/nodejs-argo/herbsobering430'],
     },
     {
         phase: 'Detection', id: 'orphan-takeover', title: 'Orphan-takeover & git-history analysis',
@@ -389,38 +358,35 @@ const techniques: Technique[] = [
 
     // ── Attribution ───────────────────────────────────────────────────────────
     {
-        phase: 'Attribution', id: 'maintainer-actor', title: 'Maintainer field → actor',
-        mechanism: 'On a malicious revision the current AUR Maintainer is treated as the actor (high confidence), because the attacker overwrote it. The original submitter is kept only as provenance, low confidence when a takeover is detected, since they are the likely victim.',
-        caught: 'The impostor handle and the contributor email it swapped in. The inadyn-mt commit is the pattern in one line: Maintainer changes from Marcin Wieczorek <marcin@marcin.co> (the real maintainer, a victim) to <vyindpettersen@gmail.com>, with depends=(bun) and a new install hook added in the same diff.',
-        samples: ['aur:cypriangula', 'cypriangula@gmail.com', 'vyindpettersen@gmail.com (inadyn-mt)'],
-        limitation: 'This is an attacker-supplied identity. A free-mail address typed into a hijacked metadata field is not a person; it is what the attacker chose to write. We attribute the account, not a human.',
+        phase: 'Attribution', id: 'maintainer-actor', title: 'Maintainer field',
+        mechanism: 'On a malicious revision the AUR Maintainer field is compared with the original submitter. A change is a lead for the investigation, not proof of who took part, so it names nobody on this page. The original submitter is the likely victim.',
+        caught: 'The swapped Maintainer field. The inadyn-mt commit is the pattern in one line: Maintainer changes from the real maintainer, a victim, to an address the attacker chose, with depends=(bun) and a new install hook added in the same diff.',
+        limitation: 'This is an attacker-supplied identity. A free-mail address typed into a hijacked metadata field is not a person; it is what the attacker chose to write.',
         source: { label: 'arch-general disclosure', url: 'https://lists.archlinux.org/archives/list/aur-general@lists.archlinux.org/thread/FGXPCB3ZVCJIV7FX323SBAX2JHYB7ZS4/' },
     },
     {
         phase: 'Attribution', id: 'commit-author', title: 'Commit-author linkage (and victim exclusion)',
-        mechanism: 'The author of the latest (malicious) commit is linked as an actor with the commit hash; prior authors are the legitimate history and are never linked. Across the npm arm, the publisher and the container owner are linked as the same operation.',
-        caught: 'The npm publisher, the GHCR owner, and a recovered commit-author handle on the payload.',
-        samples: ['npm:herbsobering', 'github:fardewoak', 'commit-author:PLYSHKA'],
-        limitation: 'PLYSHKA and the npm-arm hashes come from community IOC lists, not our own reversing; we ingest and cite them, we do not claim to have first-sourced them.',
+        mechanism: 'The author name of the latest (malicious) commit is compared with the history of the package. A name in a commit can be forged, so it names nobody on this page.',
+        caught: 'Leads for the investigation: which revisions carry a name that the history of the package does not know.',
+        limitation: 'The npm-arm hashes come from community IOC lists, not our own reversing; we ingest and cite them, we do not claim to have first-sourced them.',
         source: { label: 'lenucksi/aur-malware-check', url: 'https://github.com/lenucksi/aur-malware-check' },
     },
     {
         phase: 'Attribution', id: 'victim-vs-actor', title: 'Victim-vs-actor discipline',
-        mechanism: 'Impersonated legitimate maintainers and forged identities are explicitly excluded from the actor set, so an account listed as an actor is an attacker, not a target.',
-        caught: 'Real maintainers whose names were forged onto malicious revisions are recorded as victims and kept out of attribution entirely.',
-        limitation: 'This is a judgement call. Excluding victims is the honest choice, but it means some campaigns end up group-attributed with no named operator; absence of an actor row is not absence of an actor.',
+        mechanism: 'This page names no account. Impersonated maintainers and forged identities would otherwise stand beside whoever really took part.',
+        caught: 'Real maintainers whose names were forged onto malicious revisions are kept out of attribution entirely.',
+        limitation: 'This is a judgement call. Leaving out what we cannot show is the honest choice, but it means that the page does not say who was behind the campaign.',
     },
 
     // ── Indicators ────────────────────────────────────────────────────────────
     {
         phase: 'Indicators', id: 'ioc-extraction', title: 'IOC extraction & retention',
-        mechanism: 'Every minted malicious record is mined for indicators: file hashes, Tor/onion and exfil endpoints, install commands, container images, commit-author handles and malicious package names, deduplicated and retained against the record.',
+        mechanism: 'Every minted malicious record is mined for indicators: file hashes, Tor/onion and exfil endpoints, install commands, container images and malicious package names, deduplicated and retained against the record.',
         caught: 'The durable artefacts that outlive any single package name. Network: the Tor C2 (POST /api/agent, staging /bin/linux, /upload exfil), temp.sh uploads, and a 127.0.0.1 local proxy/control layer. Host: an eBPF rootkit pinning hidden_pids / hidden_names / hidden_inodes under /sys/fs/bpf (so /proc/net/tcp lies), systemd persistence (Restart=always, RestartSec=30, exec under /var/lib), and replacement of /usr/bin/monero-wallet-gui for wallet theft. Build-time: atomic-lockfile@1.4.2 via the src/hooks/deps npm preinstall hook.',
         samples: [
             'sha256:6144d433f8a0316869877b5f834c801251bbb936e5f1577c5680878c7443c98b',
             'sha256:7883bda1ff15425f2dbe622c45a3ae105ddfa6175009bbf0b0cad9bf5c79b316',
             'olrh4mibs62l6kkuvvjyc5lrercqg5tz543r4lsw3o6mh5qb7g7sneid.onion',
-            'ghcr.io/fardewoak/nodejs-argo/herbsobering430',
             '/sys/fs/bpf: hidden_pids · hidden_names · hidden_inodes',
             'temp.sh  POST /upload  ·  127.0.0.1 proxy',
             'atomic-lockfile@1.4.2  ·  src/hooks/deps (npm preinstall)',
@@ -505,7 +471,7 @@ const investigation: Beat[] = [
     {
         kind: 'beat', n: '06',
         title: 'Names in the metadata, and which ones are people',
-        body: 'Attribution comes from the hijack itself. On a malicious revision the AUR Maintainer field has been overwritten, so the current value is the attacker\'s and the previous value is the victim. inadyn-mt is the pattern in one diff: maintainer flips from Marcin Wieczorek <marcin@marcin.co> (the real, impersonated maintainer) to <vyindpettersen@gmail.com>, with `depends=(bun)` and a fresh install hook added alongside. Across the npm arm the same operation surfaces as the publisher herbsobering, the GHCR owner fardewoak, and the handle cypriangula. We attribute the accounts. We do not pretend a free-mail address typed into a hijacked field is a known human.',
+        body: 'Attribution comes from the hijack itself. On a malicious revision the AUR Maintainer field has been overwritten, so the current value is the attacker\'s and the previous value is the victim. inadyn-mt is the pattern in one diff: maintainer flips from the real, impersonated maintainer to an address the attacker chose, with `depends=(bun)` and a fresh install hook added alongside. We name no account. We do not pretend a free-mail address typed into a hijacked field is a known human.',
     },
     {
         kind: 'aside', tag: 'False trail',
@@ -515,7 +481,7 @@ const investigation: Beat[] = [
     {
         kind: 'beat', n: '07',
         title: 'Where it lands',
-        body: 'What survives the dead ends: on the order of nineteen hundred malicious AUR records and roughly three hundred and sixty linked actor accounts, a Rust stealer with an optional eBPF rootkit and a Tor C2, an npm second stage, and a clear hijack-versus-victim ledger. What it cost the ecosystem in trust is real. What it did not touch is worth saying as loudly: the official Arch repositories, signed and maintainer-gated, were never in scope, and neither were the curated overlays. The AUR is user content and always told you so. The fix is not "stop using the AUR", it is "read the PKGBUILD", which was always the deal.',
+        body: 'What survives the dead ends: on the order of nineteen hundred malicious AUR records, a Rust stealer with an optional eBPF rootkit and a Tor C2, an npm second stage, and a clear hijack-versus-victim ledger. What it cost the ecosystem in trust is real. What it did not touch is worth saying as loudly: the official Arch repositories, signed and maintainer-gated, were never in scope, and neither were the curated overlays. The AUR is user content and always told you so. The fix is not "stop using the AUR", it is "read the PKGBUILD", which was always the deal.',
     },
 ]
 
@@ -555,7 +521,7 @@ onMounted(() => {
         vdb-data
         title="Atomic Arch: An AUR Supply-Chain Compromise, Reconstructed"
         description="Every detection, attribution and IOC-extraction technique the AUR processor uses, applied to the real campaign, with verifiable public sources and an honest account of the limits."
-        keywords="Atomic Arch, AUR, Arch Linux, supply chain attack, PKGBUILD, threat actor, IOC, indicators of compromise, npm payload, atomic-lockfile, orphan takeover, makepkg, malware analysis, Vulnesis VDB"
+        keywords="Atomic Arch, AUR, Arch Linux, supply chain attack, PKGBUILD, IOC, indicators of compromise, npm payload, atomic-lockfile, orphan takeover, makepkg, malware analysis, Vulnesis VDB"
     >
         <MkHero
             eyebrow="Research"
@@ -582,12 +548,12 @@ onMounted(() => {
         >
             <div class="mk-wrap">
                 <div
-                    class="stat-tiles mk-g3"
+                    class="stat-tiles mk-g2"
                     aria-live="polite"
                 >
                     <template v-if="loading">
                         <div
-                            v-for="n in 3"
+                            v-for="n in 2"
                             :key="n"
                             class="mk-card stat-tile"
                         >
@@ -620,12 +586,8 @@ onMounted(() => {
                         <p class="update-note__body">
                             The campaign is now tracked as a single consolidated VDB record (first observed
                             <strong>11 June 2026</strong>). Our dataset holds <strong>1,903</strong> malicious AUR
-                            records across <strong>357</strong> linked attacker accounts. The most prolific impostor
-                            maintainers (<code>adelaidacervera</code> at 72, <code>annikkitikkanen</code> at 64 and
-                            <code>charlottedurand</code> at 61) are each linked to dozens of hijacked packages; the
-                            long tail of accounts carries ~16 apiece. The npm payload arm is attributed to the
-                            operator behind <code>atomic-lockfile@1.4.2</code> (publisher <code>herbsobering</code>,
-                            GHCR image owner <code>fardewoak</code>). Every figure below updates live from the VDB
+                            records. The npm payload arm delivered
+                            <code>atomic-lockfile@1.4.2</code>. Every figure below updates live from the VDB
                             feed, so treat each as a lower bound on a moving target.
                         </p>
                     </aside>
@@ -659,26 +621,21 @@ onMounted(() => {
                         Scale climbed as people dug in: first ~400, then "7 to 900", then
                         <strong>~1,579</strong> at last public count (about 1.4% of the AUR's ~100k packages), with
                         more still arriving. As of <strong>16 June 2026</strong> our own dataset holds
-                        <strong>1,903</strong> malicious AUR records and <strong>357</strong> attacker accounts (each
-                        malicious package tended to use a fresh AUR account). Treat any single number, ours included,
+                        <strong>1,903</strong> malicious AUR records. Treat any single number, ours included,
                         as a lower bound on a moving target.
                     </p>
                     <p class="prose">
                         The same hijack vector also drew copycats with a very different intent. On
                         <strong>14 June 2026</strong> a second wave, call it the
                         <strong>"Albanian virus"</strong> wave, took over packages like
-                        <code class="inline-code">rakudo-star</code> (impostor maintainer
-                        <code class="inline-code">pingwin840</code>, replacing the legitimate submitter
-                        <code class="inline-code">maleadt</code>) and injected not a stealer but a
+                        <code class="inline-code">rakudo-star</code> and injected not a stealer but a
                         <code class="inline-code">post_install()</code> that appends a Russian-language taunt to every
                         shell rc file (<code class="inline-code">/etc/bash.bashrc</code>,
                         <code class="inline-code">/etc/zsh/zshrc</code>,
                         <code class="inline-code">/etc/fish/config.fish</code>) via a dropped
                         <code class="inline-code">/etc/profile.d/albanianvirus2.sh</code>. It is
                         <strong>protestware, not malware</strong>; the author brags they "didn't even add real
-                        viruses", and self-credits the handles <code class="inline-code">stoppampers</code>,
-                        <code class="inline-code">rclxit</code> and <code class="inline-code">mr sugoma</code>. We
-                        track it as its own wave precisely because the line matters: a benign-but-hostile takeover
+                        viruses". We track it as its own wave precisely because the line matters: a benign-but-hostile takeover
                         (e.g. <code class="inline-code">gtk2+extra</code>, same payload) still proves the maintainer
                         controls arbitrary root-time code execution on every machine that builds it, and the next
                         actor to adopt that orphan may not be so theatrical.
@@ -708,11 +665,11 @@ onMounted(() => {
                         <div class="deobf-label">
                             The plain variant: inadyn-mt
                         </div>
-                        <code class="deobf-raw">-# Maintainer: Marcin Wieczorek &lt;marcin@marcin.co&gt;  →  +&lt;vyindpettersen@gmail.com&gt;
+                        <code class="deobf-raw">-# Maintainer: (real maintainer)  →  +(address the attacker chose)
                             +depends=('bun')   +install=inadyn-mt-deps.install</code>
                         <code class="deobf-dec">post_install() { cd /tmp &amp;&amp; bun add yargs dotenv ansi-colors js-digest }</code>
                         <p class="deobf-note">
-                            The un-hidden form: maintainer email swapped, <code class="inline-code">bun</code> added,
+                            The un-hidden form: maintainer address swapped, <code class="inline-code">bun</code> added,
                             a <code class="inline-code">-deps.install</code> hook dropped. yargs, dotenv and
                             <code class="inline-code">ansi-colors</code> are legitimate decoys;
                             <code class="inline-code">js-digest</code> is the payload.
@@ -837,9 +794,6 @@ onMounted(() => {
                             </div>
                             <div class="campaign-counts">
                                 <div class="count-pill">
-                                    <span class="count-n">{{ fmt(c.actorCount) }}</span><span class="count-l">actors</span>
-                                </div>
-                                <div class="count-pill">
                                     <span class="count-n">{{ fmt(c.cveCount) }}</span><span class="count-l">records</span>
                                 </div>
                                 <div class="count-pill">
@@ -854,80 +808,6 @@ onMounted(() => {
                         <p class="campaign-desc">
                             {{ c.description }}
                         </p>
-
-                        <div class="block-label">
-                            <VIcon
-                                size="18"
-                                style="margin-right:4px"
-                            >
-                                mdi-account-alert-outline
-                            </VIcon>
-                            Attacker accounts
-                            <span
-                                v-if="c.actorsShown < c.actorCount"
-                                class="block-note"
-                            >sample, showing {{ c.actorsShown }} of {{ fmt(c.actorCount) }}</span>
-                        </div>
-                        <div
-                            v-if="c.actors.length"
-                            class="actor-table-wrap"
-                        >
-                            <table class="actor-table">
-                                <thead>
-                                    <tr>
-                                        <th>Platform</th><th>Account</th><th>Email</th><th>Role</th><th class="ta-r">
-                                            Threats
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr
-                                        v-for="a in c.actors"
-                                        :key="a.platform + a.identifier"
-                                    >
-                                        <td>
-                                            <span class="mk-pill">{{ a.platform }}</span>
-                                        </td>
-                                        <td class="mono">
-                                            <a
-                                                v-if="a.profileUrl"
-                                                :href="a.profileUrl"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                            >{{ a.identifier }}</a>
-                                            <span v-else>{{ a.identifier }}</span>
-                                        </td>
-                                        <td class="mono email-cell">
-                                            {{ a.email || a.keyEmails || 'N/A' }}
-                                        </td>
-                                        <td>{{ a.actorType }}</td>
-                                        <td class="ta-r mono">
-                                            {{ a.threatCount }}
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p
-                            v-else
-                            class="prose prose--muted"
-                        >
-                            Group-attributed in the live feed, the named operators for this arm are covered in the
-                            attribution deep-dives below.
-                        </p>
-
-                        <div
-                            v-if="campaignEmails(c).length"
-                            class="email-callout"
-                        >
-                            <VIcon
-                                size="16"
-                                style="margin-right:4px"
-                            >
-                                mdi-email-alert-outline
-                            </VIcon>
-                            Recovered emails (attacker-supplied): <span class="mono">{{ campaignEmails(c).join(', ') }}</span>
-                        </div>
 
                         <div class="block-label mt-6">
                             <VIcon
@@ -1214,9 +1094,9 @@ onMounted(() => {
                         Where to be skeptical, including of us
                     </h2>
                     <ul class="limit-list">
-                        <li><strong>An identity is not a person.</strong> The recovered emails and handles are what an attacker typed into a hijacked field or a throwaway publisher account. We attribute the account; we make no claim about the human behind it.</li>
+                        <li><strong>An identity is not a person.</strong> A name in a package or a commit can be forged or belong to a victim, so this page names no account.</li>
                         <li><strong>Static analysis has a ceiling.</strong> The engine reads PKGBUILD and Ruby text; it does not execute anything in a sandbox. It will miss payloads that only assemble at runtime, and it has produced false positives (we demoted plain-http sources after one). Treat a verdict as a strong lead, not a court ruling.</li>
-                        <li><strong>Some of this is borrowed.</strong> The malware analysis (the deps/dependencies ELF, the eBPF rootkit, the C2) is the work of independent researcher Wanos (ioctl.fail) and FININ's Michael Tagert via Bleeping Computer; the hashes, the .onion and the PLYSHKA handle come from community IOC lists. We ingest, deduplicate and cite them; we did not first-source them.</li>
+                        <li><strong>Some of this is borrowed.</strong> The malware analysis (the deps/dependencies ELF, the eBPF rootkit, the C2) is the work of independent researcher Wanos (ioctl.fail) and FININ's Michael Tagert via Bleeping Computer; the hashes and the .onion come from community IOC lists. We ingest, deduplicate and cite them; we did not first-source them.</li>
                         <li><strong>Reconstruction, not prophecy.</strong> The AUR side is a backfill of a disclosed incident. It is valuable for hunting and correlation; it was not an early warning, and we will not pretend it was.</li>
                         <li><strong>The payload-package list is contested, and partly hidden.</strong> Public write-ups don't agree on a complete set, and the obfuscated wave deliberately splits names so they never appear as searchable strings. We track the corroborated payloads (atomic-lockfile, js-digest, lockfile-js, and the de-quoted nextfile-js); ansi-colors, minimist and chalk are legitimate decoys, not malware. A name we can only see after de-quoting belongs in the data first, with its commit, not asserted in prose.</li>
                         <li><strong>Samples, not the full set.</strong> Indicator lists are capped per type for display; the true totals sit beside each group. If you need the complete set, take the CSV.</li>
@@ -1270,8 +1150,7 @@ onMounted(() => {
                         And this is not the first time: a separate, smaller 2025 incident saw three fake browser
                         packages (<code class="inline-code">firefox-patch-bin</code>,
                         <code class="inline-code">librewolf-fix-bin</code>,
-                        <code class="inline-code">zen-browser-patched-bin</code>) from the handle
-                        <code class="inline-code">dlagents</code> ship a CHAOS RAT that installed a systemd service
+                        <code class="inline-code">zen-browser-patched-bin</code>) ship a CHAOS RAT that installed a systemd service
                         opening an encrypted reverse shell on 443. Different malware, same root cause; Arch pulled
                         them within 48 hours. Atomic Arch is that lesson at scale, which is why "it'll happen again"
                         is a prediction, not a worry.
@@ -1312,7 +1191,7 @@ onMounted(() => {
             :lede="`The Vulnesis Package Firewall checks each install against this same malware intelligence, across ${PACKAGE_FIREWALL_REGISTRY_COUNT} registries, before the dependency reaches your build. The next Atomic Arch should fail at the gate, not in the postmortem.`"
         >
             <template #title>
-                Every account above was caught <em>after</em> it shipped.
+                Every package above was caught <em>after</em> it shipped.
             </template>
             <template #actions>
                 <RouterLink
@@ -1326,7 +1205,7 @@ onMounted(() => {
                     to="/articles/malware-intelligence"
                     class="mk-btn mk-btn--ghost"
                 >
-                    Browse every tracked campaign &amp; actor →
+                    Browse every tracked campaign →
                 </RouterLink>
                 <a
                     href="https://docs.vulnes.is/vdb-api/sources/overview/"
@@ -1646,51 +1525,6 @@ onMounted(() => {
         margin-left: 10px;
         color: var(--vx-fg-muted);
     }
-}
-
-.actor-table-wrap {
-    max-height: 420px;
-    overflow: auto;
-    border: 1px solid mk.$hair-soft;
-    border-radius: 10px;
-}
-
-.actor-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-
-    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid mk.$hair-soft; }
-
-    th {
-        position: sticky;
-        top: 0;
-        background: var(--vx-white);
-        font-family: mk.$mono;
-        font-size: 11px;
-        font-weight: 400;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--vx-fg-muted);
-    }
-
-    .ta-r { text-align: right; }
-    .email-cell { color: var(--vx-ink); }
-    a { color: mk.$mint-on-light; text-decoration: none; }
-}
-
-.mono { font-family: mk.$mono; font-size: 13px; }
-
-.email-callout {
-    margin-top: 14px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--vx-coral) 8%, transparent);
-    border: 1px solid color-mix(in srgb, var(--vx-coral) 30%, transparent);
-    font-size: 14px;
-    color: var(--vx-ink);
-
-    .mono { word-break: break-all; }
 }
 
 .ioc-groups {

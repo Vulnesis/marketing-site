@@ -3407,7 +3407,7 @@ type _Untouched = CveCountPoint | CveMilestone
                         <p class="prose">
                             And the registry layer hosts yet another failure mode. The
                             <strong>XZ backdoor (CVE-2024-3094)</strong> is the canonical
-                            example: a contributor calling themselves Jia Tan spent more than
+                            example: a new contributor spent more than
                             two years social-engineering their way into co-maintainer status on
                             xz-utils, then published a malicious tarball through the legitimate
                             release channel. The registry trusted the maintainer. The maintainer
