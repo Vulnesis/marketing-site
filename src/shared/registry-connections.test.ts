@@ -14,7 +14,7 @@ import {
 // vdb-site api/internal/registryconn/providers.json is the source; this file is
 // a byte copy, pinned by the same digest in registryconn_test.go. Change both
 // files and both digests together.
-const PROVIDERS_SHA256 = `90993c352e979dc9727d81f0fb799b93230292631a8b76f13f19facb9baa83b8`
+const PROVIDERS_SHA256 = `2b44a0cbc08db972195a680a32e850f7f2b6cdc74d3d59fb246906bcfec8dad9`
 
 const view = (id: string, extra: Partial<RegistryConnectionView> = {}): RegistryConnectionView => {
     const p = REGISTRY_PROVIDERS.find(x => x.id === id)
@@ -56,6 +56,15 @@ describe(`registry connections`, () => {
         expect(registryConnectBody(ngc, { username: ``, password: ` `, namespace: `` })).toEqual({ error: `NGC API key is required` })
     })
 
+    it(`shows a closed registry only while it is connected`, () => {
+        const closed = view(`minimus`)
+
+        expect(closed.ended).toBeTruthy()
+        expect(registryRows([]).map(r => r.id)).not.toContain(`minimus`)
+        expect(registryRows([{ ...closed, connected: true }]).map(r => r.id)).toContain(`minimus`)
+        expect(registryStatus({ ...closed, connected: true, lastError: `x` })).toEqual({ tone: `muted`, label: `Service ended` })
+    })
+
     it(`says a state in words`, () => {
         expect(registryStatus(view(`echo`))).toEqual({ tone: `muted`, label: `Not connected` })
         expect(registryStatus(view(`echo`, { connected: true, lastVerifiedAt: 1 }))).toEqual({ tone: `ok`, label: `Connected` })
@@ -68,12 +77,13 @@ describe(`registry connections`, () => {
         expect(registryImagePath(view(`echo`))).toBe(`reg.echohq.com/<image>`)
     })
 
-    it(`lists every provider, connected or not`, () => {
+    it(`lists every open provider, connected or not`, () => {
+        const open = REGISTRY_PROVIDERS.filter(p => !p.ended)
         const rows = registryRows([view(`echo`, { connected: true, username: `bot` })])
 
-        expect(rows).toHaveLength(REGISTRY_PROVIDERS.length)
+        expect(rows).toHaveLength(open.length)
         expect(rows.find(r => r.id === `echo`)?.connected).toBe(true)
         expect(rows.find(r => r.id === `chainguard`)?.connected).toBe(false)
-        expect(registryRows(null)).toHaveLength(REGISTRY_PROVIDERS.length)
+        expect(registryRows(null)).toHaveLength(open.length)
     })
 })

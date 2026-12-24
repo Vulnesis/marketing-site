@@ -48,7 +48,8 @@
         "tenantNamespace": false,
         "usernameLabel": "Username",
         "passwordLabel": "Token",
-        "docs": "https://www.minimus.io/"
+        "docs": "https://www.minimus.io/",
+        "ended": "2026-10-22"
     },
     {
         "id": "nvidia-ngc",

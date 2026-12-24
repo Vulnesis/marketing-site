@@ -352,7 +352,7 @@ export const pagePlanFeatures: Record<string, PlanSection[]> = {
             key: 'registry-credentials',
             label: 'Registry logins',
             requiredPlan: 'pro',
-            description: 'Connect your paid container registries (Chainguard, Docker Hardened Images, Echo and others) so the hardened images you build from are catalogued, read with your login only for the images you use.',
+            description: 'Connect container registries that need a login (Docker Hardened Images, Iron Bank, SUSE and others). Your login is used only for images the vendor publishes and your organisation uses.',
         },
     ],
 

@@ -19,6 +19,9 @@ export interface RegistryProvider {
     passwordLabel: string
     fixedUsername?: string
     docs: string
+
+    /** The day the vendor closed the registry: no new login, but one from before can be removed. */
+    ended?: string
 }
 
 /** A provider with this organisation's connection, as GET /integrations/registries sends it. */
@@ -72,6 +75,7 @@ export type RegistryTone = `ok` | `warn` | `muted`
 /** What a row says about its connection, as a word and a tone (never colour alone). */
 export const registryStatus = (v: RegistryConnectionView): { tone: RegistryTone; label: string } => {
     if (!v.connected) return { tone: `muted`, label: `Not connected` }
+    if (v.ended) return { tone: `muted`, label: `Service ended` }
     if (v.lastError) return { tone: `warn`, label: `Needs attention` }
 
     return { tone: `ok`, label: `Connected` }
@@ -81,9 +85,11 @@ export const registryStatus = (v: RegistryConnectionView): { tone: RegistryTone;
 export const registryImagePath = (v: RegistryConnectionView): string =>
     v.tenantNamespace ? `${v.host}/${v.namespace || `<${(v.namespaceLabel ?? `namespace`).toLowerCase()}>`}/<image>` : `${v.host}/<image>`
 
-/** The providers in the order the server lists them, with no connection where it sent none. */
+/** The providers in the order the server lists them, with no connection where it sent none. A closed registry is there only while it is connected. */
 export const registryRows = (views: RegistryConnectionView[] | null | undefined): RegistryConnectionView[] => {
     const byId = new Map((views ?? []).map(v => [v.id, v]))
 
-    return REGISTRY_PROVIDERS.map(p => byId.get(p.id) ?? { ...p, connected: false, lastVerifiedAt: null, lastError: null })
+    return REGISTRY_PROVIDERS
+        .map(p => byId.get(p.id) ?? { ...p, connected: false, lastVerifiedAt: null, lastError: null })
+        .filter(v => !v.ended || v.connected)
 }
