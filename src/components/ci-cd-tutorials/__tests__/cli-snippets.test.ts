@@ -1,5 +1,5 @@
 /**
- * Every `vulnetix` invocation shipped on this site must be a command the CLI
+ * Every `vulnesis` invocation shipped on this site must be a command the CLI
  * actually accepts.
  *
  * The manifest (src/shared/vulnetix-commands.json) is generated from the live
@@ -71,7 +71,7 @@ function renderedSnippets(source: string): string[] {
     const out: string[] = []
     for (const match of source.matchAll(/`(?:[^`\\]|\\[\s\S])*`/g)) {
         const literal = match[0]
-        if (!literal.includes('vulnetix')) continue
+        if (!literal.includes('vulnesis')) continue
         try {
             // eslint-disable-next-line no-new-func
             out.push(new Function(`return ${literal}`)() as string)
@@ -83,26 +83,26 @@ function renderedSnippets(source: string): string[] {
 }
 
 /**
- * Every `vulnetix ...` command line in a snippet, as argv arrays.
+ * Every `vulnesis ...` command line in a snippet, as argv arrays.
  *
- * `vulnetix` must be the head of a command, not an argument to one. Otherwise
+ * `vulnesis` must be the head of a command, not an argument to one. Otherwise
  * `sudo mv vulnesis /usr/local/bin/` parses as an invocation of a `/usr/local/bin/`
  * subcommand. Anchor on the start of a line or a shell command separator.
  */
 function invocations(snippet: string): string[][] {
-    const HEAD = /(?:^|&&|\|\||[;|]|^\s*[-$]\s|\bsh -c ['"]|\brun:\s*)\s*\.?\/?(?:\.bin\/)?vulnetix\s+([^\n#|&;]*)/gm
+    const HEAD = /(?:^|&&|\|\||[;|]|^\s*[-$]\s|\bsh -c ['"]|\brun:\s*)\s*\.?\/?(?:\.bin\/)?vulnesis\s+([^\n#|&;]*)/gm
     const found: string[][] = []
     for (const line of snippet.split('\n')) {
         const trimmed = line.replace(/^\s*-\s+/, '').trim()
         for (const m of trimmed.matchAll(HEAD)) {
             const argv = m[1].trim().split(/\s+/).filter(Boolean)
             if (!argv.length) continue
-            // `vulnetix "$SCAN" ...`, the subcommand is resolved at runtime.
+            // `vulnesis "$SCAN" ...`, the subcommand is resolved at runtime.
             if (/^["'$]/.test(argv[0])) continue
             found.push(argv)
         }
         // A line that *begins* with the binary, after list/prompt decoration.
-        const lead = trimmed.match(/^\.?\/?(?:\.bin\/)?vulnetix\s+([^\n#|&;]*)/)
+        const lead = trimmed.match(/^\.?\/?(?:\.bin\/)?vulnesis\s+([^\n#|&;]*)/)
         if (lead) {
             const argv = lead[1].trim().split(/\s+/).filter(Boolean)
             if (argv.length && !/^["'$]/.test(argv[0])) found.push(argv)
@@ -146,11 +146,11 @@ describe('marketing CI/CD snippets match the CLI command surface', () => {
         for (const snippet of renderedSnippets(source)) {
             for (const argv of invocations(snippet)) {
                 const first = argv[0]
-                // Bare `vulnesis --version` / `vulnetix` (auth healthcheck) are valid.
+                // Bare `vulnesis --version` / `vulnesis` (auth healthcheck) are valid.
                 if (first.startsWith('-')) {
                     for (const flag of argv.filter(a => a.startsWith('--')).map(a => a.replace(/^--/, '').split('=')[0])) {
                         expect(
-                            commands.vulnetix.flags.includes(flag) || flag === 'version',
+                            commands.vulnesis.flags.includes(flag) || flag === 'version',
                             `${rel}: --${flag} is not a root flag`,
                         ).toBe(true)
                     }
@@ -158,13 +158,13 @@ describe('marketing CI/CD snippets match the CLI command surface', () => {
                 }
 
                 const resolved = resolveCommandPath(argv)
-                expect(resolved, `${rel}: "vulnetix ${first}" is not a command`).not.toBeNull()
+                expect(resolved, `${rel}: "vulnesis ${first}" is not a command`).not.toBeNull()
 
                 const entry = commands[resolved!.path]
                 for (const flag of resolved!.flags) {
                     expect(
                         entry.flags.includes(flag),
-                        `${rel}: "vulnetix ${resolved!.path}" has no --${flag} flag`
+                        `${rel}: "vulnesis ${resolved!.path}" has no --${flag} flag`
                             + (entry.deprecatedFlags?.includes(flag) ? ' (it is deprecated)' : ''),
                     ).toBe(true)
                 }
