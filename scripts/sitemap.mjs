@@ -3,7 +3,8 @@
 // sitemap-pages.xml lists every page this site prerenders that a crawler may
 // index. sitemap.xml is the index robots.txt names: it lists that file and
 // /sitemap-data.xml, which the Worker on www.vulnes.is writes from live data
-// (vulnerability records, registry items, dated archive pages).
+// (registry items, dated archive pages). /sitemap-gcve.xml, the Worker's index of our vulnerability
+// records, is named in robots.txt: an index may not name another one.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
