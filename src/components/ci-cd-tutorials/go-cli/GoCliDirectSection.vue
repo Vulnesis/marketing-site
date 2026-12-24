@@ -8,7 +8,7 @@ go install github.com/vulnesis/cli@latest
 vulnesis --version`
 
 const nativeScan = `# Run a native SCA scan on your Go project
-export VULNETIX_ORG_ID="your-org-id"
+export VULNESIS_ORG_ID="your-org-id"
 vulnesis scan`
 
 const govulncheckIntegration = `# Run govulncheck and export JSON output
@@ -24,7 +24,7 @@ gosec -fmt sarif -out reports/gosec.sarif ./...
 vulnesis upload --file reports/gosec.sarif --format sarif`
 
 const multiUpload = `# Upload multiple reports from different tools
-export VULNETIX_ORG_ID="your-org-id"
+export VULNESIS_ORG_ID="your-org-id"
 
 # govulncheck SARIF
 vulnesis upload --file reports/govulncheck.sarif --format sarif

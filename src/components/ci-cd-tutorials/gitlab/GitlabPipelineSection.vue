@@ -9,10 +9,10 @@ vulnetix:
   stage: security
   image: alpine:3.20
   variables:
-    VULNETIX_VERSION: latest
+    VULNESIS_VERSION: latest
   before_script:
     - apk add --no-cache bash ca-certificates curl tar
-    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNETIX_VERSION"
+    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNESIS_VERSION"
   script:
     - vulnesis auth verify
     - vulnesis scan --severity high -o dist/results.sarif
@@ -30,10 +30,10 @@ stages:
   stage: security
   image: alpine:3.20
   variables:
-    VULNETIX_VERSION: latest
+    VULNESIS_VERSION: latest
   before_script:
     - apk add --no-cache bash ca-certificates curl tar
-    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNETIX_VERSION"
+    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNESIS_VERSION"
     - vulnesis auth verify
     - mkdir -p dist
   artifacts:
@@ -88,9 +88,9 @@ vulnetix:
   stage: security
   image: golang:1.24
   variables:
-    VULNETIX_VERSION: latest
+    VULNESIS_VERSION: latest
   before_script:
-    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNETIX_VERSION"
+    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNESIS_VERSION"
     - vulnesis auth verify
     - mkdir -p dist
   script:
@@ -111,10 +111,10 @@ vulnetix:
   stage: security
   image: node:20-alpine
   variables:
-    VULNETIX_VERSION: latest
+    VULNESIS_VERSION: latest
   before_script:
     - apk add --no-cache bash ca-certificates curl tar
-    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNETIX_VERSION"
+    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNESIS_VERSION"
     - vulnesis auth verify
     - mkdir -p dist
   script:
@@ -136,10 +136,10 @@ vulnetix:
   stage: security
   image: python:3.12-alpine
   variables:
-    VULNETIX_VERSION: latest
+    VULNESIS_VERSION: latest
   before_script:
     - apk add --no-cache bash ca-certificates curl tar
-    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNETIX_VERSION"
+    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNESIS_VERSION"
     - vulnesis auth verify
     - mkdir -p dist
   script:

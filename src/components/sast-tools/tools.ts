@@ -2135,7 +2135,7 @@ vulnesis upload --file blackduck-bom.cdx.json`,
     path: blackduck-bom.cdx.json
     if-no-files-found: warn
   env:
-    VULNETIX_API_KEY: \${{ secrets.VULNETIX_API_KEY }}`,
+    VULNESIS_API_KEY: \${{ secrets.VULNESIS_API_KEY }}`,
         troubleshooting: [
             { title: 'Detect fails with Java version error', solution: 'Synopsys Detect requires Java 11+. In CI, use actions/setup-java@v4 to install the correct version. Alternatively, run Detect via Docker: docker run --rm -v $(pwd):/repo synopsys/detect:latest.' },
             { title: 'SBOM export format not supported', solution: 'Black Duck supports CycloneDX 1.4/1.6 and SPDX 2.3/3.0. Ensure your Black Duck server is on a recent version (2025.x or later). Older versions may only support SPDX 2.2 and CycloneDX 1.4.' },
@@ -11622,8 +11622,8 @@ export const vulnetixPublishJob = `publish:
     contents: read
     actions: read      # required to list the run's artifacts
   env:
-    VULNETIX_ORG_ID: \${{ secrets.VULNETIX_ORG_ID }}
-    VULNETIX_API_KEY: \${{ secrets.VULNETIX_API_KEY }}
+    VULNESIS_ORG_ID: \${{ secrets.VULNESIS_ORG_ID }}
+    VULNESIS_API_KEY: \${{ secrets.VULNESIS_API_KEY }}
   steps:
     - uses: actions/checkout@v5
     - name: Install Vulnesis CLI
@@ -11633,7 +11633,7 @@ export const vulnetixPublishJob = `publish:
     - name: Publish scanner reports
       env:
         GITHUB_TOKEN: \${{ github.token }}
-      run: vulnesis gha upload --org-id "$VULNETIX_ORG_ID" --json`
+      run: vulnesis gha upload --org-id "$VULNESIS_ORG_ID" --json`
 
 /**
  * True when a tool's CI snippet hands its report to the publish job via a

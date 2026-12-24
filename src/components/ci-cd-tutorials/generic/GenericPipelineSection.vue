@@ -39,7 +39,7 @@ const props = defineProps<{
                             the install script, or the official container image.
                         </li>
                         <li>
-                            <strong>Authenticate</strong>: set the <code>VULNETIX_ORG_ID</code>
+                            <strong>Authenticate</strong>: set the <code>VULNESIS_ORG_ID</code>
                             environment variable from your platform's secret store.
                         </li>
                         <li>

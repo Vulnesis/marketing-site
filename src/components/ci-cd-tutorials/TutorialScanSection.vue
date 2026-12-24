@@ -26,7 +26,7 @@ vulnesis scan -o dist/results.sarif -o dist/sbom.cdx.json
 vulnesis scan -o json-cyclonedx
 
 # Max concurrent VDB queries (default: 6, capped at 16)
-VULNETIX_SCA_CONCURRENCY=10 vulnesis scan`
+VULNESIS_SCA_CONCURRENCY=10 vulnesis scan`
 
 const manifests = [
     { ecosystem: 'npm', files: ['package-lock.json', 'package.json', 'yarn.lock', 'pnpm-lock.yaml'] },

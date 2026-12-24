@@ -33,7 +33,7 @@ export const packageFirewallQuickstarts: PackageFirewallQuickstart[] = [
         automated: true,
         description: 'Package Firewall add-on. Native GOPROXY module proxy, the CLI writes GOPROXY/GOAUTH to your shell rc and credentials to ~/.netrc, so vulnerable modules are filtered before go get ever sees them.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Point the Go toolchain at the firewall. Writes ~/.netrc plus your
 #    shell rc:  export GOPROXY="https://packages.vulnes.is"
@@ -59,7 +59,7 @@ go env GOPROXY GOAUTH
         automated: true,
         description: 'The AUR is free on every plan and the official pacman repos are part of the Package Firewall add-on. Covers AUR helpers (paru, yay) and the official pacman repos, malicious AUR packages are gated at download time so PKGBUILD signatures stay intact.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Configure AUR helpers: folds AurUrl/AurRpcUrl into
 #    ~/.config/paru/paru.conf and ~/.config/yay/config.json
@@ -84,7 +84,7 @@ sudo pacman -Syu`,
         automated: true,
         description: 'Filter mode: blocked versions are removed from the packument, so npm, pnpm, and Yarn resolvers never even see them. One command writes the registry and auth into ~/.npmrc.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Point npm at the firewall. Writes ~/.npmrc:
 #      registry=https://packages.vulnes.is/npm/
@@ -107,7 +107,7 @@ npm config get registry`,
         automated: true,
         description: 'Filter mode: blocked releases vanish from the PyPI Simple index. Works with pip, pip-tools, uv, and Poetry once the index URL points at the firewall.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Point pip at the firewall. Writes ~/.config/pip/pip.conf:
 #      [global]
@@ -127,7 +127,7 @@ pip config list`,
         automated: true,
         description: 'Filter mode: blocked crate versions are removed from the sparse index (requires Cargo ≥ 1.74). The CLI replaces crates-io as a source and stores the token in credentials.toml.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Replace crates-io with the firewall's sparse index (Cargo ≥ 1.74).
 #    Writes ~/.cargo/config.toml:
@@ -146,7 +146,7 @@ cargo build`,
         automated: true,
         description: 'Filter mode: blocked gem versions are removed from the version index for both the gem CLI and Bundler.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Point RubyGems at the firewall. Writes the source into ~/.gemrc
 #    and the Bundler credential, equivalent to:
@@ -163,7 +163,7 @@ bundle install`,
         automated: true,
         description: 'Gate mode: Hex’s signed registry index is served untouched so signature verification still passes; blocked versions are refused at tarball download instead.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Set the Hex mirror. Writes ~/.config/vulnetix/package-firewall/hex.env:
 #      export HEX_MIRROR="https://packages.vulnes.is/hex"
@@ -180,7 +180,7 @@ mix deps.get`,
         automated: true,
         description: 'Filter mode via PUB_HOSTED_URL: blocked versions are removed from the package listing for both Dart and Flutter.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Set the hosted URL. Writes ~/.config/vulnetix/package-firewall/pub.env:
 #      export PUB_HOSTED_URL="https://packages.vulnes.is/pub"
@@ -196,7 +196,7 @@ dart pub get    # or: flutter pub get`,
         automated: true,
         description: 'Filter mode: blocked versions are removed from maven-metadata.xml. The CLI writes a catch-all mirror plus server credentials into ~/.m2/settings.xml; Gradle uses the same URL with credentials in settings.gradle.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Mirror all repositories through the firewall. Writes ~/.m2/settings.xml:
 #      <mirror>  id=vulnetix-package-firewall  mirrorOf=*
@@ -217,7 +217,7 @@ mvn dependency:resolve
         automated: true,
         description: 'Filter mode: blocked versions are removed from the v3 service index. The CLI clears the default sources and adds the firewall with credentials in NuGet.Config.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Replace the default source. Writes ~/.nuget/NuGet/NuGet.Config:
 #      <clear /> then adds
@@ -234,7 +234,7 @@ dotnet add package Newtonsoft.Json`,
         automated: true,
         description: 'Filter mode: blocked versions are removed from the Composer repository metadata. The firewall repository replaces packagist.org globally.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Replace packagist.org. Writes ~/.composer/config.json:
 #      repositories.vulnetix = https://packages.vulnes.is/composer
@@ -252,7 +252,7 @@ composer install`,
         automated: true,
         description: 'Gate mode: revision metadata is served untouched; blocked package downloads are refused. The CLI writes the remote (and disables conancenter) in ~/.conan2/remotes.json.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Add the firewall remote (Conan 2.x). Writes ~/.conan2/remotes.json,
 #    "vulnetix" enabled, "conancenter" disabled, and the credentials
@@ -294,7 +294,7 @@ conda install numpy`,
         automated: true,
         description: 'Filter mode: blocked versions are removed from the PACKAGES index. The CLI sets the repo in ~/.Rprofile and switches downloads to libcurl so R authenticates from ~/.netrc.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Point R at the firewall. Writes ~/.Rprofile:
 #      options(repos = c(CRAN = "https://packages.vulnes.is/cran"))
@@ -322,7 +322,7 @@ julia -e 'using Pkg; Pkg.add("Example")'`,
         automated: true,
         description: 'Both the formula API and bottle downloads route through the firewall. NO_FALLBACK is required, without it Homebrew silently falls back to ghcr.io and bypasses the firewall.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Writes ~/.config/vulnetix/package-firewall/homebrew.env:
 #      HOMEBREW_API_DOMAIN       formula/cask API via the firewall
@@ -423,7 +423,7 @@ apk add <package>`,
         automated: true,
         description: 'Package Firewall add-on. Filter mode: blocked chart versions are removed from the repository index. The CLI writes the repo with credentials into ~/.config/helm/repositories.yaml.',
         code: `# 1. Authenticate once: org UUID is the username, API key the password
-vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY"
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY"
 
 # 2. Add the firewall repo. Writes ~/.config/helm/repositories.yaml,
 #    equivalent to:

@@ -13,8 +13,8 @@ const permissions = `jobs:
 const secretsSetup = `# Store in GitHub repository or organization secrets:
 # Settings > Secrets and variables > Actions > New repository secret
 #
-# VULNETIX_ORG_ID  - Your Vulnesis organization UUID
-# VULNETIX_API_KEY - Your Vulnesis API key (optional, for explicit auth)`
+# VULNESIS_ORG_ID  - Your Vulnesis organization UUID
+# VULNESIS_API_KEY - Your Vulnesis API key (optional, for explicit auth)`
 
 const perms = [
     { name: 'contents: read', required: true, purpose: 'Read repository contents for checkout and context' },

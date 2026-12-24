@@ -213,7 +213,7 @@ export const CODING_AGENTS: CodingAgentMeta[] = [
         mcpConfigTitle: 'Add the MCP server',
         mcpConfigLanguage: 'bash',
         mcpConfigSnippet: `claude mcp add --transport http vulnetix ${MCP_URL} \\
-  --header "Authorization: ApiKey $VULNETIX_ORG:$VULNETIX_KEY"`,
+  --header "Authorization: ApiKey $VULNESIS_ORG:$VULNESIS_KEY"`,
         notes: [
             'The hook contract was measured against Claude Code 2.1.260, not read from documentation: additionalContext reaches the model, systemMessage does not.',
             'The plugin also installs from the marketplace with /plugin install vulnetix@vulnetix-plugins.',
@@ -240,7 +240,7 @@ export const CODING_AGENTS: CodingAgentMeta[] = [
         mcpConfigLanguage: 'toml',
         mcpConfigSnippet: `[mcp_servers.vulnetix]
 url = "${MCP_URL}"
-http_headers = { Authorization = "ApiKey \${VULNETIX_ORG}:\${VULNETIX_KEY}" }`,
+http_headers = { Authorization = "ApiKey \${VULNESIS_ORG}:\${VULNESIS_KEY}" }`,
         notes: [
             'Codex reads ~/.agents/skills, not ~/.codex/skills. Documentation that says otherwise sends every skill to a directory Codex never opens.',
             'Codex rejects a hook response carrying permissionDecision "allow", so the guard omits the field entirely when it is only reporting. Claude Code accepts the same shape, so one encoder serves both.',
@@ -377,7 +377,7 @@ http_headers = { Authorization = "ApiKey \${VULNETIX_ORG}:\${VULNETIX_KEY}" }`,
         mcpConfigLanguage: 'bash',
         mcpConfigSnippet: `opencode mcp add vulnetix \\
   --url ${MCP_URL} \\
-  --header "Authorization: ApiKey $VULNETIX_ORG:$VULNETIX_KEY"`,
+  --header "Authorization: ApiKey $VULNESIS_ORG:$VULNESIS_KEY"`,
         notes: ['`opencode run --format json` makes the whole surface scriptable in CI.'],
         replay: silenceReplay,
     },

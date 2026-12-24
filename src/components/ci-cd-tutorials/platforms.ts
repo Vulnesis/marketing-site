@@ -42,8 +42,8 @@ jobs:
         go-version: stable
     - uses: Vulnesis/cli@v0.0.1
       with:
-        org-id: \${{ secrets.VULNETIX_ORG_ID }}
-        api-key: \${{ secrets.VULNETIX_API_KEY }}`,
+        org-id: \${{ secrets.VULNESIS_ORG_ID }}
+        api-key: \${{ secrets.VULNESIS_API_KEY }}`,
     },
     {
         name: 'GitLab CI/CD',
@@ -63,10 +63,10 @@ vulnetix:
   stage: security
   image: alpine:3.20
   variables:
-    VULNETIX_VERSION: latest
+    VULNESIS_VERSION: latest
   before_script:
     - apk add --no-cache bash ca-certificates curl tar
-    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNETIX_VERSION"
+    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNESIS_VERSION"
   script:
     - vulnesis auth verify
     - vulnesis scan --severity high`,
@@ -125,7 +125,7 @@ steps:
       vulnesis auth verify
       vulnesis scan --severity high
   env:
-    VULNETIX_ORG_ID: $(VULNETIX_ORG_ID)`,
+    VULNESIS_ORG_ID: $(VULNESIS_ORG_ID)`,
     },
     {
         name: 'Jenkins',
@@ -141,7 +141,7 @@ steps:
         basicPipelineSnippet: `pipeline {
     agent any
     environment {
-        VULNETIX_ORG_ID = credentials('vulnetix-org-id')
+        VULNESIS_ORG_ID = credentials('vulnetix-org-id')
     }
     stages {
         stage('Security Scan') {
@@ -171,7 +171,7 @@ steps:
         basicPipelineSnippet: `# There is no published Vulnesis image; install the CLI into a base image.
 docker run --rm \\
   -v "$(pwd):/workspace" -w /workspace \\
-  -e VULNETIX_ORG_ID -e VULNETIX_API_KEY \\
+  -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \\
   alpine:3.20 sh -c '
     apk add --no-cache bash ca-certificates curl tar &&
     curl -fsSL https://cli.vulnes.is/install.sh | sh &&
@@ -192,7 +192,7 @@ docker run --rm \\
         basicPipelineSnippet: `# Rootless, daemonless, with an SELinux-relabelled mount (:Z).
 podman run --rm \\
   -v "$(pwd):/workspace:Z" -w /workspace \\
-  -e VULNETIX_ORG_ID -e VULNETIX_API_KEY \\
+  -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \\
   alpine:3.20 sh -c '
     apk add --no-cache bash ca-certificates curl tar &&
     curl -fsSL https://cli.vulnes.is/install.sh | sh &&
@@ -234,12 +234,12 @@ spec:
       - name: vulnetix
         image: alpine:3.20
         env:
-        - name: VULNETIX_ORG_ID
+        - name: VULNESIS_ORG_ID
           valueFrom:
             secretKeyRef:
               name: vulnetix-secrets
               key: org-id
-        - name: VULNETIX_API_KEY
+        - name: VULNESIS_API_KEY
           valueFrom:
             secretKeyRef:
               name: vulnetix-secrets
@@ -328,7 +328,7 @@ workflows:
       - vulnesis auth verify
       - vulnesis scan --severity high
     env:
-      VULNETIX_ORG_ID: "{{VULNETIX_ORG_ID}}"`,
+      VULNESIS_ORG_ID: "{{VULNESIS_ORG_ID}}"`,
     },
     {
         name: 'Travis CI',
@@ -349,7 +349,7 @@ script:
   - vulnesis scan --severity high
 env:
   global:
-    - secure: "VULNETIX_ORG_ID=..."`,
+    - secure: "VULNESIS_ORG_ID=..."`,
     },
     {
         name: 'Drone CI',
@@ -370,7 +370,7 @@ steps:
 - name: vulnetix
   image: golang:1.21
   environment:
-    VULNETIX_ORG_ID:
+    VULNESIS_ORG_ID:
       from_secret: vulnetix_org_id
   commands:
     - go install github.com/vulnesis/cli@latest
@@ -397,7 +397,7 @@ spec:
   - name: scan
     image: golang:1.21
     env:
-    - name: VULNETIX_ORG_ID
+    - name: VULNESIS_ORG_ID
       valueFrom:
         secretKeyRef:
           name: vulnetix-secrets
@@ -421,7 +421,7 @@ spec:
         basicPipelineSnippet: `version: 0.2
 env:
   secrets-manager:
-    VULNETIX_ORG_ID: vulnetix:org-id
+    VULNESIS_ORG_ID: vulnetix:org-id
 phases:
   install:
     runtime-versions:
@@ -453,11 +453,11 @@ phases:
     go install github.com/vulnesis/cli@latest
     vulnesis auth verify
     vulnesis scan --severity high
-  secretEnv: ['VULNETIX_ORG_ID']
+  secretEnv: ['VULNESIS_ORG_ID']
 availableSecrets:
   secretManager:
   - versionName: projects/$PROJECT_ID/secrets/vulnetix-org-id/versions/latest
-    env: 'VULNETIX_ORG_ID'`,
+    env: 'VULNESIS_ORG_ID'`,
     },
     {
         name: 'Harness CI',
@@ -575,7 +575,7 @@ spec:
         vulnesis auth verify
         vulnesis scan --severity high
       env:
-      - name: VULNETIX_ORG_ID
+      - name: VULNESIS_ORG_ID
         valueFrom:
           secretKeyRef:
             name: vulnetix-secrets
@@ -625,7 +625,7 @@ jobs:
         vulnesis auth verify
         vulnesis scan --severity high
       env:
-        VULNETIX_ORG_ID: \${{ secrets.VULNETIX_ORG_ID }}`,
+        VULNESIS_ORG_ID: \${{ secrets.VULNESIS_ORG_ID }}`,
     },
     {
         name: 'Forgejo Actions',
@@ -651,7 +651,7 @@ jobs:
         vulnesis auth verify
         vulnesis scan --severity high
       env:
-        VULNETIX_ORG_ID: \${{ secrets.VULNETIX_ORG_ID }}`,
+        VULNESIS_ORG_ID: \${{ secrets.VULNESIS_ORG_ID }}`,
     },
     {
         name: 'Spacelift',
@@ -742,8 +742,8 @@ vulnetix-scan:
     RUN go install github.com/vulnesis/cli@latest
     COPY . /workspace
     WORKDIR /workspace
-    RUN --secret VULNETIX_ORG_ID --secret VULNETIX_API_KEY vulnesis auth verify
-    RUN --secret VULNETIX_ORG_ID --secret VULNETIX_API_KEY vulnesis scan --severity high`,
+    RUN --secret VULNESIS_ORG_ID --secret VULNESIS_API_KEY vulnesis auth verify
+    RUN --secret VULNESIS_ORG_ID --secret VULNESIS_API_KEY vulnesis scan --severity high`,
     },
     {
         name: 'Dagger',

@@ -24,14 +24,14 @@ jobs:
     - name: Run Vulnesis
       uses: Vulnesis/cli@v0.0.1
       with:
-        org-id: \${{ secrets.VULNETIX_ORG_ID }}
-        api-key: \${{ secrets.VULNETIX_API_KEY }}`
+        org-id: \${{ secrets.VULNESIS_ORG_ID }}
+        api-key: \${{ secrets.VULNESIS_API_KEY }}`
 
 const uploadTask = `- name: Upload SARIF report
   uses: Vulnesis/cli@v0.0.1
   with:
-    org-id: \${{ secrets.VULNETIX_ORG_ID }}
-    api-key: \${{ secrets.VULNETIX_API_KEY }}
+    org-id: \${{ secrets.VULNESIS_ORG_ID }}
+    api-key: \${{ secrets.VULNESIS_API_KEY }}
     task: upload
     upload-file: reports/semgrep.sarif
     upload-format: sarif`

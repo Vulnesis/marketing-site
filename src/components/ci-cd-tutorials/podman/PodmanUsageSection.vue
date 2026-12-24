@@ -9,7 +9,7 @@ const INSTALL = 'curl -fsSL https://cli.vulnes.is/install.sh | sh'
 const rootlessScan = `# Rootless Podman scan with an SELinux-relabelled mount
 podman run --rm \\
   -v "$(pwd):/workspace:Z" -w /workspace \\
-  -e VULNETIX_ORG_ID -e VULNETIX_API_KEY \\
+  -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \\
   alpine:3.20 sh -c '
     apk add --no-cache bash ca-certificates curl tar &&
     ${INSTALL} &&
@@ -19,7 +19,7 @@ podman run --rm \\
 const uploadReport = `# Push a third-party report into Vulnesis
 podman run --rm \\
   -v "$(pwd)/reports:/reports:Z" \\
-  -e VULNETIX_ORG_ID -e VULNETIX_API_KEY \\
+  -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \\
   alpine:3.20 sh -c '
     apk add --no-cache ca-certificates curl tar &&
     ${INSTALL} &&
@@ -40,7 +40,7 @@ podman build -f Containerfile -t vulnetix-local .
 run() {
   podman run --rm \\
     -v "$(pwd):/workspace:Z" -w /workspace \\
-    -e VULNETIX_ORG_ID -e VULNETIX_API_KEY \\
+    -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \\
     vulnetix-local "$@"
 }
 

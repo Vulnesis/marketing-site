@@ -54,8 +54,8 @@ stages:
                 vulnesis upload --file sast.sarif --format sarif
                 vulnesis upload --file sbom.json --format spdx
             env:
-              VULNETIX_ORG_ID: $(VulnetixOrgId)
-              VULNETIX_API_KEY: $(VulnetixApiKey)`
+              VULNESIS_ORG_ID: $(VulnetixOrgId)
+              VULNESIS_API_KEY: $(VulnetixApiKey)`
 
 const reusableTemplate = `# templates/vulnetix.yml: Reusable template
 parameters:
@@ -111,7 +111,7 @@ steps:
           done
           [ -f "sbom-results.json" ] && vulnesis upload --file sbom-results.json --format spdx
       env:
-        VULNETIX_ORG_ID: $(VULNETIX_ORG_ID)`
+        VULNESIS_ORG_ID: $(VULNESIS_ORG_ID)`
 
 const templateUsage = `# azure-pipelines.yml: Using the reusable template
 trigger:
@@ -207,7 +207,7 @@ steps:
           vulnesis upload --file sbom-$(platform).json --format spdx
         fi
     env:
-      VULNETIX_ORG_ID: $(VULNETIX_ORG_ID)`
+      VULNESIS_ORG_ID: $(VULNESIS_ORG_ID)`
 </script>
 
 <template>

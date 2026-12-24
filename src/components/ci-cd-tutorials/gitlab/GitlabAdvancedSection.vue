@@ -22,7 +22,7 @@ include:
       - /vulnetix/scan.yml
 
 variables:
-  VULNETIX_SEVERITY: critical   # tighten the gate for this project only
+  VULNESIS_SEVERITY: critical   # tighten the gate for this project only
 
 # Redeclaring a job merges into it. Only the stage changes; the script,
 # image and artifacts from the template remain.
@@ -37,7 +37,7 @@ vulnetix:
   stage: security
   image: alpine:3.20
   variables:
-    VULNETIX_VERSION: latest
+    VULNESIS_VERSION: latest
   parallel:
     matrix:
       - SCAN: sca
@@ -54,7 +54,7 @@ vulnetix:
         OUT_FLAG: '--output-file'
   before_script:
     - apk add --no-cache bash ca-certificates curl tar
-    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNETIX_VERSION"
+    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNESIS_VERSION"
     - vulnesis auth verify
     - mkdir -p dist
   script:
@@ -124,12 +124,12 @@ vulnetix-mr:
   stage: security
   image: alpine:3.20
   variables:
-    VULNETIX_VERSION: latest
+    VULNESIS_VERSION: latest
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   before_script:
     - apk add --no-cache bash ca-certificates curl tar
-    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNETIX_VERSION"
+    - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "$VULNESIS_VERSION"
     - vulnesis auth verify
     - mkdir -p dist
   script:
@@ -156,9 +156,9 @@ vulnetix:
   # Mirror the CLI image into your internal registry; no egress at job time.
   image: $CI_REGISTRY/tools/vulnetix-cli:v3
   variables:
-    VULNETIX_API_URL: "https://vulnetix.internal.corp/api"
+    VULNESIS_API_URL: "https://vulnetix.internal.corp/api"
   script:
-    - vulnesis auth verify --base-url "$VULNETIX_API_URL"
+    - vulnesis auth verify --base-url "$VULNESIS_API_URL"
     - vulnesis scan --severity high -o dist/results.sarif
   artifacts:
     when: always

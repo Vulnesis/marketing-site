@@ -70,8 +70,8 @@ curl -fsSL https://cli.vulnes.is/install.sh | sh
 
 # Authenticate so your org quality gate applies
 vulnesis auth login \\
-  --org-id "$VULNETIX_ORG_ID" \\
-  --api-key "$VULNETIX_API_KEY" \\
+  --org-id "$VULNESIS_ORG_ID" \\
+  --api-key "$VULNESIS_API_KEY" \\
   --store project
 
 # Run the gate (exit 1 fails the build)
@@ -106,8 +106,8 @@ jobs:
       - name: Scan with gates
         run: vulnesis scan --severity high --block-malware --exploits active
         env:
-          VULNETIX_ORG_ID: \${{ secrets.VULNETIX_ORG_ID }}
-          VULNETIX_API_KEY: \${{ secrets.VULNETIX_API_KEY }}`,
+          VULNESIS_ORG_ID: \${{ secrets.VULNESIS_ORG_ID }}
+          VULNESIS_API_KEY: \${{ secrets.VULNESIS_API_KEY }}`,
     },
     {
         value: 'gitlab', title: 'GitLab CI/CD', icon: 'mdi-gitlab', lang: 'yaml',
@@ -119,12 +119,12 @@ vulnetix-gate:
   stage: security
   image: golang:latest
   variables:
-    VULNETIX_ORG_ID: $VULNETIX_ORG_ID
-    VULNETIX_API_KEY: $VULNETIX_API_KEY
+    VULNESIS_ORG_ID: $VULNESIS_ORG_ID
+    VULNESIS_API_KEY: $VULNESIS_API_KEY
   before_script:
     - curl -fsSL https://cli.vulnes.is/install.sh | sh
     - export PATH=$PATH:$HOME/.local/bin
-    - vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY" --store project
+    - vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY" --store project
   script:
     - vulnesis scan --severity high --block-malware --exploits active
   only:
@@ -144,7 +144,7 @@ pipelines:
           script:
             - curl -fsSL https://cli.vulnes.is/install.sh | sh
             - export PATH=$PATH:$HOME/.local/bin
-            - vulnesis auth login --org-id "$VULNETIX_ORG_ID" --api-key "$VULNETIX_API_KEY" --store project
+            - vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY" --store project
             - vulnesis scan --severity high --block-malware --exploits active`,
     },
     {
@@ -172,8 +172,8 @@ stages:
           curl -fsSL https://cli.vulnes.is/install.sh | sh
           export PATH=$PATH:$HOME/.local/bin
           vulnesis auth login \\
-            --org-id "$(VULNETIX_ORG_ID)" \\
-            --api-key "$(VULNETIX_API_KEY)" \\
+            --org-id "$(VULNESIS_ORG_ID)" \\
+            --api-key "$(VULNESIS_API_KEY)" \\
             --store project
           vulnesis scan --severity high --block-malware --exploits active`,
     },
@@ -183,8 +183,8 @@ stages:
         code: `pipeline {
     agent any
     environment {
-        VULNETIX_ORG_ID = credentials('vulnetix-org-id')
-        VULNETIX_API_KEY = credentials('vulnetix-api-key')
+        VULNESIS_ORG_ID = credentials('vulnetix-org-id')
+        VULNESIS_API_KEY = credentials('vulnetix-api-key')
     }
     stages {
         stage('Vulnesis Quality Gate') {
@@ -193,8 +193,8 @@ stages:
                     curl -fsSL https://cli.vulnes.is/install.sh | sh
                     export PATH=$PATH:$HOME/.local/bin
                     vulnesis auth login \\
-                      --org-id "\${VULNETIX_ORG_ID}" \\
-                      --api-key "\${VULNETIX_API_KEY}" \\
+                      --org-id "\${VULNESIS_ORG_ID}" \\
+                      --api-key "\${VULNESIS_API_KEY}" \\
                       --store project
                     vulnesis scan --severity high --block-malware --exploits active
                 '''
@@ -209,13 +209,13 @@ stages:
         code: `docker run --rm \\
   -v $(pwd):/workspace \\
   -w /workspace \\
-  -e VULNETIX_ORG_ID \\
-  -e VULNETIX_API_KEY \\
+  -e VULNESIS_ORG_ID \\
+  -e VULNESIS_API_KEY \\
   golang:latest bash -c '
     curl -fsSL https://cli.vulnes.is/install.sh | sh &&
     vulnesis auth login \\
-      --org-id "$VULNETIX_ORG_ID" \\
-      --api-key "$VULNETIX_API_KEY" \\
+      --org-id "$VULNESIS_ORG_ID" \\
+      --api-key "$VULNESIS_API_KEY" \\
       --store project &&
     vulnesis scan --severity high --block-malware --exploits active
   '`,
@@ -226,13 +226,13 @@ stages:
         code: `podman run --rm \\
   -v $(pwd):/workspace:Z \\
   -w /workspace \\
-  -e VULNETIX_ORG_ID \\
-  -e VULNETIX_API_KEY \\
+  -e VULNESIS_ORG_ID \\
+  -e VULNESIS_API_KEY \\
   golang:latest bash -c '
     curl -fsSL https://cli.vulnes.is/install.sh | sh &&
     vulnesis auth login \\
-      --org-id "$VULNETIX_ORG_ID" \\
-      --api-key "$VULNETIX_API_KEY" \\
+      --org-id "$VULNESIS_ORG_ID" \\
+      --api-key "$VULNESIS_API_KEY" \\
       --store project &&
     vulnesis scan --severity high --block-malware --exploits active
   '`,
@@ -252,12 +252,12 @@ spec:
       - name: vulnetix
         image: golang:latest
         env:
-        - name: VULNETIX_ORG_ID
+        - name: VULNESIS_ORG_ID
           valueFrom:
             secretKeyRef:
               name: vulnetix-secrets
               key: org-id
-        - name: VULNETIX_API_KEY
+        - name: VULNESIS_API_KEY
           valueFrom:
             secretKeyRef:
               name: vulnetix-secrets
@@ -267,8 +267,8 @@ spec:
         - |
           curl -fsSL https://cli.vulnes.is/install.sh | sh
           vulnesis auth login \\
-            --org-id "$VULNETIX_ORG_ID" \\
-            --api-key "$VULNETIX_API_KEY" \\
+            --org-id "$VULNESIS_ORG_ID" \\
+            --api-key "$VULNESIS_API_KEY" \\
             --store project
           vulnesis scan --severity high --block-malware --exploits active`,
     },

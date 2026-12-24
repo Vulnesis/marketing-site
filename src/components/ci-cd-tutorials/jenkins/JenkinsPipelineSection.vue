@@ -5,7 +5,7 @@ const declarativePipeline = `pipeline {
     agent any
 
     environment {
-        VULNETIX_ORG_ID = credentials('vulnetix-org-id')
+        VULNESIS_ORG_ID = credentials('vulnetix-org-id')
     }
 
     stages {
@@ -38,7 +38,7 @@ const multiStagePipeline = `pipeline {
     agent any
 
     environment {
-        VULNETIX_ORG_ID = credentials('vulnetix-org-id')
+        VULNESIS_ORG_ID = credentials('vulnetix-org-id')
     }
 
     stages {
@@ -118,7 +118,7 @@ const multiStagePipeline = `pipeline {
                 <p class="jenkins-pipeline__sub mk-lede">
                     Integrate Vulnesis into Jenkins declarative pipelines. Use the
                     <code>credentials()</code> binding to securely inject your
-                    <code>VULNETIX_ORG_ID</code> from Jenkins credential storage.
+                    <code>VULNESIS_ORG_ID</code> from Jenkins credential storage.
                 </p>
             </div>
 

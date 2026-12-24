@@ -19,8 +19,8 @@ jobs:
           go-version: stable
       - uses: Vulnesis/cli@v0.0.1
         with:
-          org-id: \${{ secrets.VULNETIX_ORG_ID }}
-          api-key: \${{ secrets.VULNETIX_API_KEY }}`
+          org-id: \${{ secrets.VULNESIS_ORG_ID }}
+          api-key: \${{ secrets.VULNESIS_API_KEY }}`
 
 const selfHosted = `name: Self-Hosted Runner
 on: [push, pull_request]
@@ -39,8 +39,8 @@ jobs:
           go-version: stable
       - uses: Vulnesis/cli@v0.0.1
         with:
-          org-id: \${{ secrets.VULNETIX_ORG_ID }}
-          api-key: \${{ secrets.VULNETIX_API_KEY }}`
+          org-id: \${{ secrets.VULNESIS_ORG_ID }}
+          api-key: \${{ secrets.VULNESIS_API_KEY }}`
 
 const matrixStrategy = `name: Multi-Project Scan
 on:
@@ -67,8 +67,8 @@ jobs:
           cd \${{ matrix.project.path }}
           vulnesis scan
         env:
-          VULNETIX_ORG_ID: \${{ secrets.VULNETIX_ORG_ID }}
-          VULNETIX_API_KEY: \${{ secrets.VULNETIX_API_KEY }}`
+          VULNESIS_ORG_ID: \${{ secrets.VULNESIS_ORG_ID }}
+          VULNESIS_API_KEY: \${{ secrets.VULNESIS_API_KEY }}`
 
 const conditional = `name: Conditional Scan
 on:
@@ -107,8 +107,8 @@ jobs:
           go-version: stable
       - uses: Vulnesis/cli@v0.0.1
         with:
-          org-id: \${{ secrets.VULNETIX_ORG_ID }}
-          api-key: \${{ secrets.VULNETIX_API_KEY }}`
+          org-id: \${{ secrets.VULNESIS_ORG_ID }}
+          api-key: \${{ secrets.VULNESIS_API_KEY }}`
 
 const codeql = `name: CodeQL + Vulnesis
 on: [push, pull_request]
@@ -141,8 +141,8 @@ jobs:
         uses: Vulnesis/cli@v0.0.1
         with:
           task: gha
-          org-id: \${{ secrets.VULNETIX_ORG_ID }}
-          api-key: \${{ secrets.VULNETIX_API_KEY }}
+          org-id: \${{ secrets.VULNESIS_ORG_ID }}
+          api-key: \${{ secrets.VULNESIS_API_KEY }}
         env:
           GITHUB_TOKEN: \${{ github.token }}`
 </script>
