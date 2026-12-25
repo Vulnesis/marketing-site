@@ -3387,7 +3387,8 @@ type _Untouched = CveCountPoint | CveMilestone
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >OpenSourceMalware.com</a>,
-                            a commercial threat intelligence provider, compromised two npm maintainer
+                            a threat intelligence service run by OSM Security, Inc.,
+                            compromised two npm maintainer
                             accounts in May 2026 alone, including the maintainer behind the
                             AntV data-visualization suite, and republished 324 packages with
                             over 16 million combined weekly downloads. The same actor's
@@ -3395,8 +3396,8 @@ type _Untouched = CveCountPoint | CveMilestone
                             crossed into PyPI, hitting the AWS-maintained
                             <code>@opensearch-project/opensearch</code> client (1.3M weekly
                             downloads) and the official Mistral AI clients. The
-                            OpenSourceMalware catalogue shows the same failure pattern in npm,
-                            PyPI and RubyGems. The rest-client hijack and the
+                            OpenSourceMalware catalogue shows the same failure pattern in npm
+                            and PyPI. The rest-client hijack and the
                             TeamPCP campaigns are the same failure mode at different volumes:
                             the registry trusts the maintainer's credentials, the credentials
                             get taken, and whatever the actor publishes ships through the
@@ -4099,9 +4100,9 @@ type _Untouched = CveCountPoint | CveMilestone
                             not a missing patch but a present malicious release. The VDB
                             tracks that directly. It ingests the OpenSSF Malicious Packages
                             dataset and the reports we receive from OpenSourceMalware, a
-                            commercial threat intelligence provider. They cover the npm, PyPI
-                            and RubyGems compromises that Layer 7 described, among them the
-                            TeamPCP campaigns and the Shai-Hulud worm.
+                            threat intelligence service run by OSM Security, Inc. They cover
+                            the npm and PyPI compromises of 2026 that Layer 7 described, among
+                            them the TeamPCP campaigns and the Shai-Hulud worm.
                         </p>
                         <p class="prose">
                             For exploited CVEs it carries indicators: CrowdSec community
