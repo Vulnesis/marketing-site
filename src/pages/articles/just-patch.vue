@@ -3381,23 +3381,22 @@ type _Untouched = CveCountPoint | CveMilestone
                             email address and a malicious version 1.6.13 shipped through the
                             front door of RubyGems before anyone noticed. The 2019 pattern has
                             scaled, in 2026, into an industry. <strong>TeamPCP</strong>, a
-                            threat actor tracked by the community-run
+                            threat actor tracked by
                             <a
                                 href="https://opensourcemalware.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                            >OpenSourceMalware.com</a>
-                            threat-intelligence project, compromised two npm maintainer
+                            >OpenSourceMalware.com</a>,
+                            a commercial threat intelligence provider, compromised two npm maintainer
                             accounts in May 2026 alone, including the maintainer behind the
                             AntV data-visualization suite, and republished 324 packages with
                             over 16 million combined weekly downloads. The same actor's
                             "Mini Shai-Hulud" worm self-spread across 170 npm packages and
                             crossed into PyPI, hitting the AWS-maintained
                             <code>@opensearch-project/opensearch</code> client (1.3M weekly
-                            downloads) and the official Mistral AI clients. The entire
-                            OpenSourceMalware database, npm, PyPI, RubyGems, and beyond, is
-                            a running catalogue of this single failure pattern, updated faster
-                            than CVE or GHSA can keep up. The rest-client hijack and the
+                            downloads) and the official Mistral AI clients. The
+                            OpenSourceMalware catalogue shows the same failure pattern in npm,
+                            PyPI and RubyGems. The rest-client hijack and the
                             TeamPCP campaigns are the same failure mode at different volumes:
                             the registry trusts the maintainer's credentials, the credentials
                             get taken, and whatever the actor publishes ships through the
@@ -4099,10 +4098,10 @@ type _Untouched = CveCountPoint | CveMilestone
                             Layer 7 made the point that the registry's worst failure mode is
                             not a missing patch but a present malicious release. The VDB
                             tracks that directly. It ingests the OpenSSF Malicious Packages
-                            dataset and the community OpenSourceMalware project, the running
-                            catalogue of npm, PyPI and RubyGems compromises, the TeamPCP
-                            campaigns, the Shai-Hulud worm, that, as Layer 7 noted, moves
-                            faster than CVE or GHSA can.
+                            dataset and the reports we receive from OpenSourceMalware, a
+                            commercial threat intelligence provider. They cover the npm, PyPI
+                            and RubyGems compromises that Layer 7 described, among them the
+                            TeamPCP campaigns and the Shai-Hulud worm.
                         </p>
                         <p class="prose">
                             For exploited CVEs it carries indicators: CrowdSec community
