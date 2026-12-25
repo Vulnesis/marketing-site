@@ -20,6 +20,13 @@ import { useRouter } from 'vue-router'
 
 type PriceCells = { price?: string; period?: string; priceDetail?: string }
 
+/** The product a /pricing?plan= link buys. Business is sold under that name; its key is teams. */
+export function checkoutProductFor(raw: unknown): PricingProduct | undefined {
+    const plan = raw === 'business' ? 'teams' : raw
+
+    return allProducts.find(p => p.ctaKind === 'checkout' && p.plan === plan)
+}
+
 export function usePricing() {
     const ga4 = useGA4()
     const vdbAuth = useVdbAuthStore()
@@ -173,7 +180,7 @@ export function usePricing() {
             window.location.href = result.checkoutUrl
         } else if (result.error === 'auth_required' || result.error?.includes('email is required')) {
             ga4.trackInteraction('pricing_register_required', 'conversion', p.slug)
-            localStorage.setItem('vdb_pending_plan', p.plan)
+            // The register page keeps the plan when the buyer starts the sign-up.
             router.push(`/resolve/register?plan=${p.plan}`)
         } else {
             ga4.trackEvent('checkout_failed', { event_category: 'conversion', plan: p.slug, reason: result.error })

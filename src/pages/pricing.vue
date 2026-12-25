@@ -6,7 +6,7 @@ import PricingPersonaSelector from '@/components/pricing/PricingPersonaSelector.
 import PricingPlanTable from '@/components/pricing/PricingPlanTable.vue'
 import PricingProductCard from '@/components/pricing/PricingProductCard.vue'
 import PixSandboxBuyDialog from '@/components/pricing/PixSandboxBuyDialog.vue'
-import { usePricing } from '@/composables/usePricing'
+import { checkoutProductFor, usePricing } from '@/composables/usePricing'
 import {
     ENTERPRISE_ADDONS_RULE,
     addonProducts,
@@ -14,7 +14,6 @@ import {
     consoleTiers,
     personaById,
     productBySlug,
-    products as allProducts,
     type PricingProduct,
 } from '@shared/pricing-catalogue'
 import { useGA4 } from '@shared/ga4-client'
@@ -121,11 +120,8 @@ onMounted(async () => {
     }
 
     // Deep link: /pricing?plan=pro auto-starts checkout (legacy behaviour).
-    const planParam = route.query.plan as string | undefined
-    if (planParam) {
-        const target = allProducts.find(p => p.ctaKind === 'checkout' && p.plan === planParam)
-        if (target) onCta(decorate(target))
-    }
+    const target = checkoutProductFor(route.query.plan)
+    if (target) onCta(decorate(target))
 })
 </script>
 
