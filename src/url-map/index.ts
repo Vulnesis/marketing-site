@@ -131,7 +131,11 @@ const suffix = (r: { query: string; hash: string }): string => `${r.query ? `?${
 export const urlFor = (ref: string): string => {
     const r = resolveRef(ref)
 
-    return `https://${HOSTS[r.host]}${r.path}${suffix(r)}`
+    // An old threat-case link that names no malware has nothing to show, and the
+    // shared /case address would read it as a scan with no id.
+    const path = r.key === '/resolve/malware-threat' && !new URLSearchParams(r.query).has('cveId') ? ROUTES['/resolve/malware']![1] : r.path
+
+    return `https://${HOSTS[r.host]}${path}${suffix(r)}`
 }
 
 /** True when the page is served by `host`, so a link to it is an in-app navigation. */
