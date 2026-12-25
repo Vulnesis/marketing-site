@@ -3392,10 +3392,17 @@ type _Untouched = CveCountPoint | CveMilestone
                             accounts in May 2026 alone, including the maintainer behind the
                             AntV data-visualization suite, and republished 324 packages with
                             over 16 million combined weekly downloads. The same actor's
-                            "Mini Shai-Hulud" worm self-spread across 170 npm packages and
-                            crossed into PyPI, hitting the AWS-maintained
-                            <code>@opensearch-project/opensearch</code> client (1.3M weekly
-                            downloads) and the official Mistral AI clients. The
+                            "Mini Shai-Hulud" worm self-spread across 170 npm packages, hit
+                            the AWS-maintained
+                            <code>@opensearch-project/opensearch</code> client (1.3M npm
+                            downloads in the week of 4 to 10 May 2026, according to
+                            <a
+                                href="https://api.npmjs.org/downloads/point/2026-05-04:2026-05-10/@opensearch-project/opensearch"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >npm's download count</a>), and crossed into PyPI with
+                            version 2.4.6 of <code>mistralai</code>, the official Mistral AI
+                            client. The
                             OpenSourceMalware catalogue shows the same failure pattern in npm
                             and PyPI. The rest-client hijack and the
                             TeamPCP campaigns are the same failure mode at different volumes:
