@@ -294,7 +294,7 @@ import SeoPageLayout from '@/components/SeoPageLayout.vue'
                                 <p>The CLI sends an event for each command you run, VDB query, sign-in and scan, with the command name, scan type, file count, CLI version, operating system and architecture, and the error message when a command fails. It identifies your machine by a hash of its hostname, operating system and architecture, not by the hostname itself. It sends nothing in CI pipelines other than GitHub Actions.</p>
 
                                 <h3>Turning it off</h3>
-                                <p>Set <code>VULNETIX_NO_ANALYTICS=1</code> or <code>DO_NOT_TRACK=1</code> in your environment. Both the install script and the CLI then send nothing.</p>
+                                <p>Set <code>DO_NOT_TRACK=1</code> or <code>VULNESIS_NO_ANALYTICS=1</code> in your environment. Both the install script and the CLI then send nothing. <code>DO_NOT_TRACK=1</code> works in every version. <code>VULNESIS_NO_ANALYTICS</code> works from CLI 0.2.0, and from 0.6.3 the earlier name <code>VULNETIX_NO_ANALYTICS</code> works as well. For a single CLI run, use <code>--no-analytics</code>.</p>
 
                                 <h3>VDB API</h3>
                                 <p>Each successful request to the VDB API at <code>api-vdb.vulnes.is</code> sends an <code>api_request</code> event with your organisation ID, the HTTP method, the path with vulnerability identifiers replaced by a placeholder, the status code and a request ID. Requests are counted per organisation; there is no opt-out for API request analytics.</p>

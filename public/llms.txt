@@ -65,7 +65,7 @@ go install github.com/vulnesis/cli@latest
 # GitHub Actions: uses: Vulnesis/cli@v0  (v0 moves to each new 0.x release; pin an exact tag for a reproducible build)
 ```
 
-Telemetry opt-out: `VULNETIX_NO_ANALYTICS=1` or `DO_NOT_TRACK=1`.
+Telemetry opt-out: `DO_NOT_TRACK=1` (every version) or `VULNESIS_NO_ANALYTICS=1` (CLI 0.2.0 and later). From 0.6.3 the earlier name `VULNETIX_NO_ANALYTICS=1` works as well.
 
 Authentication is optional (unauthenticated by default):
 
