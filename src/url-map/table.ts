@@ -10,7 +10,7 @@
 // also the stable identity of a page: menu entries, plan ladders and docs links
 // are keyed by it and never by the new address.
 
-export type HostKey = 'www' | 'resolve' | 'factory' | 'guardian' | 'packageFirewall' | 'aiFirewall' | 'admin'
+export type HostKey = 'www' | 'resolve' | 'factory' | 'guardian' | 'packageFirewall' | 'aiFirewall' | 'malscan' | 'admin'
 
 export const HOSTS: Record<HostKey, string> = {
     www: 'www.vulnes.is',
@@ -23,6 +23,7 @@ export const HOSTS: Record<HostKey, string> = {
     // packages.vulnes.is and guardrails.vulnes.is are the firewalls themselves.
     packageFirewall: 'package-firewall.vulnes.is',
     aiFirewall: 'ai-firewall.vulnes.is',
+    malscan: 'malscan.vulnes.is',
     admin: 'admin.vulnes.is',
 }
 
@@ -109,9 +110,6 @@ export const ROUTES: Record<string, [HostKey, string]> = {
     '/resolve/licenses': ['resolve', '/licenses'],
     '/resolve/licenses/finding/:findingUuid': ['resolve', '/licenses/finding/:findingUuid'],
     '/resolve/runtime': ['resolve', '/runtime'],
-    '/resolve/malware': ['resolve', '/malware'],
-    '/resolve/malware-threat': ['resolve', '/malware-threat'],
-    '/resolve/threat-actor': ['resolve', '/threat-actor'],
     '/resolve/dependency': ['resolve', '/dependency'],
     '/resolve/packages': ['resolve', '/packages'],
     '/resolve/repositories': ['resolve', '/repositories'],
@@ -180,7 +178,6 @@ export const ROUTES: Record<string, [HostKey, string]> = {
     '/resolve/guardian/sources': ['guardian', '/settings/sources'],
     '/resolve/guardian/settings': ['guardian', '/settings'],
     '/resolve/ioc-catalog': ['guardian', '/ioc-catalog'],
-    '/resolve/stix-catalog': ['guardian', '/stix-catalog'],
     '/resolve/intel-feeds': ['guardian', '/intel-feeds'],
     '/resolve/bug-bounty-correlations': ['guardian', '/bounty-correlations'],
 
@@ -207,9 +204,6 @@ export const ROUTES: Record<string, [HostKey, string]> = {
     '/resolve/package-firewall-lists-deny': ['packageFirewall', '/lists/deny'],
     '/resolve/package-firewall-registries': ['packageFirewall', '/registries'],
     '/resolve/package-firewall-setup': ['packageFirewall', '/setup'],
-    '/resolve/malware-verdicts': ['packageFirewall', '/malware-verdicts'],
-    '/resolve/malware-verdicts-indicators': ['packageFirewall', '/malware-verdicts/indicators'],
-    '/resolve/malware-verdicts-activity': ['packageFirewall', '/malware-verdicts/activity'],
 
     // ── AI Firewall: one page per job ──────────────────────────────────────
     '/resolve/ai-firewall': ['aiFirewall', '/'],
@@ -230,6 +224,34 @@ export const ROUTES: Record<string, [HostKey, string]> = {
     '/resolve/ai-firewall-approvals-history': ['aiFirewall', '/approvals/history'],
     '/resolve/ai-firewall-requests': ['aiFirewall', '/requests'],
 
+    // ── Malscan: one page per job ──────────────────────────────────────────
+    '/resolve/malscan': ['malscan', '/'],
+    '/resolve/malscan-scans': ['malscan', '/scans'],
+
+    // One result: a scan named by `?id=`, or a threat named by `?cveId=` (the
+    // case page that was on Resolve). They share the address (QUERY_PAGES).
+    '/resolve/malscan-case': ['malscan', '/case'],
+    '/resolve/malware-threat': ['malscan', '/case'],
+    '/resolve/malscan-analysis-model': ['malscan', '/analysis-model'],
+    '/resolve/malscan-deeper-analysis': ['malscan', '/deeper-analysis'],
+    '/resolve/malscan-setup': ['malscan', '/setup'],
+    '/resolve/malscan-files': ['malscan', '/files'],
+    '/resolve/malscan-hunt': ['malscan', '/hunt'],
+    '/resolve/malscan-actors': ['malscan', '/actors'],
+    '/resolve/malscan-attacks': ['malscan', '/attacks'],
+    '/resolve/malscan-rules': ['malscan', '/rules'],
+    '/resolve/malscan-blocks': ['malscan', '/blocks'],
+    '/resolve/malscan-exposed': ['malscan', '/exposed'],
+    '/resolve/malscan-removals': ['malscan', '/removals'],
+
+    // Pages that moved here from Resolve, Guardian and the Package Firewall.
+    '/resolve/malware': ['malscan', '/detections'],
+    '/resolve/threat-actor': ['malscan', '/actor'],
+    '/resolve/malware-verdicts': ['malscan', '/verdicts'],
+    '/resolve/malware-verdicts-indicators': ['malscan', '/indicators'],
+    '/resolve/malware-verdicts-activity': ['malscan', '/activity'],
+    '/resolve/stix-catalog': ['malscan', '/published-indicators'],
+
     // ── Admin (Vulnesis staff) ─────────────────────────────────────────────
     '/resolve/admin': ['admin', '/'],
     '/resolve/admin-org': ['admin', '/organisations'],
@@ -246,10 +268,44 @@ export const ROUTES: Record<string, [HostKey, string]> = {
     '/resolve/admin-review-malware-iocs': ['admin', '/review/malware-iocs'],
     '/resolve/admin-review-malware-actors': ['admin', '/review/malware-actors'],
     '/resolve/admin-review-malware-lists': ['admin', '/review/malware-lists'],
+    '/resolve/admin-malware-disputes': ['admin', '/review/malware-disputes'],
+    '/resolve/admin-malware-held': ['admin', '/review/held-malware'],
+    '/resolve/admin-malscan': ['admin', '/malware-sandboxes'],
     '/resolve/admin-review-detection-rules': ['admin', '/review/detection-rules'],
     '/resolve/admin-review-exploit-links': ['admin', '/review/exploit-links'],
     '/resolve/admin-review-gcve': ['admin', '/review/gcve'],
     '/resolve/admin-review-batch/:uuid': ['admin', '/review/batch/:uuid'],
+}
+
+/**
+ * Pages that share their host and path with another page, and the query
+ * parameter that names them. The address with that parameter is this page;
+ * without it, or with an `id`, it is the other one.
+ */
+export const QUERY_PAGES: Record<string, string> = {
+    '/resolve/malware-threat': 'cveId',
+}
+
+/**
+ * Addresses a product console served and another console serves now, by the
+ * console that served them: old path there, then the page's key. That console's
+ * Worker answers each with a permanent redirect, the query kept
+ * (worker/moved-pages.ts). The www redirects need nothing here: ROUTES gives them.
+ */
+export const MOVED: Partial<Record<HostKey, Record<string, string>>> = {
+    resolve: {
+        '/malware': '/resolve/malware',
+        '/malware-threat': '/resolve/malware-threat',
+        '/threat-actor': '/resolve/threat-actor',
+    },
+    guardian: {
+        '/stix-catalog': '/resolve/stix-catalog',
+    },
+    packageFirewall: {
+        '/malware-verdicts': '/resolve/malware-verdicts',
+        '/malware-verdicts/indicators': '/resolve/malware-verdicts-indicators',
+        '/malware-verdicts/activity': '/resolve/malware-verdicts-activity',
+    },
 }
 
 /**

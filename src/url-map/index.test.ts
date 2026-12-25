@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HASH_TABS, HOSTS, LEGACY, ROUTES, toInternal, hashRedirect, hostKeyOf, isLocal, legacyFor, linkFor, locate, redirectRules, resolveRef, routesFor, urlFor } from './index'
+import { HASH_TABS, HOSTS, LEGACY, QUERY_PAGES, ROUTES, toInternal, hashRedirect, hostKeyOf, isLocal, legacyFor, linkFor, locate, redirectRules, resolveRef, routesFor, urlFor } from './index'
 import type { HostKey } from './index'
 
 describe('the table', () => {
@@ -7,6 +7,8 @@ describe('the table', () => {
         const seen = new Map<string, string>()
 
         for (const [key, [host, path]] of Object.entries(ROUTES)) {
+            // Named by the query, so it shares the address on purpose (below).
+            if (QUERY_PAGES[key]) continue
             const address = `${host}${path}`
             expect(seen.get(address), `${key} and ${seen.get(address)} both map to ${address}`).toBeUndefined()
             seen.set(address, key)
@@ -42,7 +44,7 @@ describe('the table', () => {
 
     it('does not let a tab page collide with another page of its host', () => {
         for (const host of Object.keys(HOSTS) as HostKey[]) {
-            const paths = routesFor(host).map(r => r.path)
+            const paths = routesFor(host).filter(r => !QUERY_PAGES[r.key]).map(r => r.path)
             expect(new Set(paths).size, host).toBe(paths.length)
         }
     })
@@ -106,7 +108,6 @@ describe('urlFor', () => {
         expect(urlFor('/resolve/package-firewall')).toBe('https://package-firewall.vulnes.is/')
         expect(urlFor('/resolve/package-firewall-lists?pkg=npm%3Aleft-pad&add=deny')).toBe('https://package-firewall.vulnes.is/lists?pkg=npm%3Aleft-pad&add=deny')
         expect(urlFor('/resolve/package-firewall-requests?decision=BLOCK')).toBe('https://package-firewall.vulnes.is/requests?decision=BLOCK')
-        expect(urlFor('/resolve/malware-verdicts')).toBe('https://package-firewall.vulnes.is/malware-verdicts')
         expect(urlFor('/resolve/ai-firewall')).toBe('https://ai-firewall.vulnes.is/')
         expect(urlFor('/resolve/ai-firewall-approvals?kind=mcp')).toBe('https://ai-firewall.vulnes.is/approvals?kind=mcp')
         expect(urlFor('/resolve/ai-firewall-requests')).toBe('https://ai-firewall.vulnes.is/requests')
@@ -164,8 +165,8 @@ describe('links inside a console', () => {
         expect(linkFor('/resolve/factory-board?lane=review', 'factory')).toEqual({ local: true, to: '/board?lane=review' })
         expect(linkFor('/resolve/vault', 'factory')).toEqual({ local: false, href: 'https://resolve.vulnes.is/settings/vault' })
         expect(linkFor('/resolve/billing#addons', 'packageFirewall')).toEqual({ local: false, href: 'https://www.vulnes.is/resolve/billing#addons' })
-        expect(isLocal('/resolve/malware-verdicts', 'packageFirewall')).toBe(true)
-        expect(isLocal('/resolve/malware-verdicts', 'resolve')).toBe(false)
+        expect(isLocal('/resolve/malware-verdicts', 'malscan')).toBe(true)
+        expect(isLocal('/resolve/malware-verdicts', 'packageFirewall')).toBe(false)
     })
 
     it('knows a console by its hostname', () => {
@@ -212,10 +213,53 @@ describe('a console\'s routes', () => {
             { path: '/lists/deny', key: '/resolve/package-firewall-lists-deny' },
             { path: '/registries', key: '/resolve/package-firewall-registries' },
             { path: '/setup', key: '/resolve/package-firewall-setup' },
-            { path: '/malware-verdicts', key: '/resolve/malware-verdicts' },
-            { path: '/malware-verdicts/indicators', key: '/resolve/malware-verdicts-indicators' },
-            { path: '/malware-verdicts/activity', key: '/resolve/malware-verdicts-activity' },
         ])
+    })
+
+    it('gives Malscan its pages, the ones that moved from the other consoles included', () => {
+        expect(routesFor('malscan')).toEqual([
+            { path: '/', key: '/resolve/malscan' },
+            { path: '/scans', key: '/resolve/malscan-scans' },
+            { path: '/case', key: '/resolve/malscan-case' },
+            { path: '/case', key: '/resolve/malware-threat' },
+            { path: '/analysis-model', key: '/resolve/malscan-analysis-model' },
+            { path: '/deeper-analysis', key: '/resolve/malscan-deeper-analysis' },
+            { path: '/setup', key: '/resolve/malscan-setup' },
+            { path: '/files', key: '/resolve/malscan-files' },
+            { path: '/hunt', key: '/resolve/malscan-hunt' },
+            { path: '/actors', key: '/resolve/malscan-actors' },
+            { path: '/attacks', key: '/resolve/malscan-attacks' },
+            { path: '/rules', key: '/resolve/malscan-rules' },
+            { path: '/blocks', key: '/resolve/malscan-blocks' },
+            { path: '/exposed', key: '/resolve/malscan-exposed' },
+            { path: '/removals', key: '/resolve/malscan-removals' },
+            { path: '/detections', key: '/resolve/malware' },
+            { path: '/actor', key: '/resolve/threat-actor' },
+            { path: '/verdicts', key: '/resolve/malware-verdicts' },
+            { path: '/indicators', key: '/resolve/malware-verdicts-indicators' },
+            { path: '/activity', key: '/resolve/malware-verdicts-activity' },
+            { path: '/published-indicators', key: '/resolve/stix-catalog' },
+        ])
+        expect(urlFor('/resolve/malscan-case?id=s1')).toBe('https://malscan.vulnes.is/case?id=s1')
+        expect(urlFor('/resolve/malware-threat?cveId=MAL-1&source=osv')).toBe('https://malscan.vulnes.is/case?cveId=MAL-1&source=osv')
+        expect(urlFor('/resolve/malware-verdicts')).toBe('https://malscan.vulnes.is/verdicts')
+    })
+
+    it('tells the two pages at /case apart by the query', () => {
+        expect(toInternal('malscan', '/case?id=s1')).toBe('/resolve/malscan-case?id=s1')
+        expect(toInternal('malscan', '/case?cveId=MAL-1&source=osv#x')).toBe('/resolve/malware-threat?cveId=MAL-1&source=osv#x')
+        expect(toInternal('malscan', '/case/?cveId=MAL-1')).toBe('/resolve/malware-threat?cveId=MAL-1')
+        expect(toInternal('malscan', '/case?id=s1&cveId=MAL-1')).toBe('/resolve/malscan-case?id=s1&cveId=MAL-1')
+        expect(toInternal('malscan', '/case')).toBe('/resolve/malscan-case')
+        expect(toInternal('malscan', '/case?cveIdx=1')).toBe('/resolve/malscan-case?cveIdx=1')
+
+        for (const [key, name] of Object.entries(QUERY_PAGES)) {
+            const [host, path] = ROUTES[key]!
+            const other = Object.entries(ROUTES).filter(([k, [h, p]]) => k !== key && h === host && p === path)
+
+            expect(other.length, `${key} shares its address with one page`).toBe(1)
+            expect(toInternal(host, `${path}?${name}=1`)).toBe(`${key}?${name}=1`)
+        }
     })
 
     it('keeps the Guardian Intel+ pages with Guardian', () => {
@@ -226,7 +270,7 @@ describe('a console\'s routes', () => {
     })
 
     it('gives every product a home at /', () => {
-        for (const host of ['resolve', 'factory', 'guardian', 'packageFirewall', 'aiFirewall', 'admin'] as HostKey[]) {
+        for (const host of ['resolve', 'factory', 'guardian', 'packageFirewall', 'aiFirewall', 'malscan', 'admin'] as HostKey[]) {
             expect(routesFor(host).some(r => r.path === '/'), host).toBe(true)
         }
     })

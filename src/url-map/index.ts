@@ -2,10 +2,10 @@
 //
 // Pure and dependency-free on purpose: the product consoles, the marketing
 // site's build, the redirect generator and a Worker all import it.
-import { HASH_TABS, HOSTS, HOST_KEYS, LEGACY, ROUTES } from './table'
+import { HASH_TABS, HOSTS, HOST_KEYS, LEGACY, QUERY_PAGES, ROUTES } from './table'
 import type { HostKey } from './table'
 
-export { HASH_TABS, HOSTS, HOST_KEYS, LEGACY, ROUTES } from './table'
+export { HASH_TABS, HOSTS, HOST_KEYS, LEGACY, MOVED, QUERY_PAGES, ROUTES } from './table'
 export type { HostKey } from './table'
 
 export interface Target {
@@ -234,7 +234,7 @@ const reverseFor = (host: HostKey): Compiled[] => {
 
     const rows: Compiled[] = []
     for (const [key, [h, to]] of Object.entries(ROUTES)) {
-        if (h !== host) continue
+        if (h !== host || QUERY_PAGES[key]) continue
 
         // compile(new pattern) with the old key as its target
         rows.push(compile(to, h, key))
@@ -255,6 +255,13 @@ const reverseFor = (host: HostKey): Compiled[] => {
 export const toInternal = (host: HostKey, ref: string): string => {
     const { path, query, hash } = split(ref)
     const clean = trim(path)
+    const params = new URLSearchParams(query)
+
+    for (const [key, name] of Object.entries(QUERY_PAGES)) {
+        const [h, to] = ROUTES[key]!
+
+        if (h === host && to === clean && params.has(name) && !params.has('id')) return `${key}${suffix({ query, hash })}`
+    }
 
     for (const c of reverseFor(host)) {
         const m = c.re.exec(clean)
