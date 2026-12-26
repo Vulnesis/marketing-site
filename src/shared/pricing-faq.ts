@@ -49,6 +49,10 @@ export const PRICING_FAQ: PricingFaq[] = [
         link: { to: '/features/community', label: 'See everything that is free on Community' },
     },
     {
+        question: 'What does the repository monitor scan, and how is the repository count measured?',
+        answer: 'Nothing is monitored until you add a repository. Each one you add is scanned every 6 hours with the scanners you choose. Pro monitors 5 repositories, Business 30 and Enterprise 100, counted over a rolling 28 days, so a repository you remove keeps its place until 28 days after its last monitor result. Community includes uploads only: an SBOM, SARIF or VEX file is checked when you upload it, and is not checked again later.',
+    },
+    {
         question: 'How is a "query" counted?',
         answer: 'A query is one authenticated request to the VDB API, such as one CVE lookup or one package lookup. Every answer to an authenticated request counts: a 200, a 404 for an unknown CVE, a 400 for a bad parameter and a plan-locked answer. A request rejected for a missing or invalid credential does not count, and neither does a 429. Each API key is counted on its own over the previous 24 hours, and the CLI answers repeat lookups from its local cache without calling the API.',
     },
