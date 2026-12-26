@@ -6,7 +6,7 @@ import SeoPageLayout from '@/components/SeoPageLayout.vue'
     <SeoPageLayout
         title="Privacy Policy"
         description="Privacy Policy for Vulnesis Pty Ltd: how we collect, use and protect your personal information."
-        keywords="privacy policy, personal information, data protection, vulnetix"
+        keywords="privacy policy, personal information, data protection, vulnesis"
     >
         <section
             class="py-12"
@@ -281,23 +281,55 @@ import SeoPageLayout from '@/components/SeoPageLayout.vue'
                                 <h2>Cookies and analytics</h2>
 
                                 <h3>Google Analytics</h3>
-                                <p>We may use Google Analytics to understand how people use our website. This involves cookies that collect information about your browsing activity. You can opt out of Google's advertising features through your Google account settings, browser add-ons, or your device's privacy settings. Google provides various tools and options to control how your data is used for advertising purposes. You can learn more about how Google uses your data and your available options on Google's privacy pages.</p>
-                                <p>The same Google Analytics tag runs on the signed-in Resolve Platform pages under <code>/resolve</code>, where it records page views and product events such as sign-in, checkout and the actions you take on a page.</p>
+                                <p>We use Google Analytics to understand how people use our marketing pages. This involves cookies that collect information about your browsing activity. You can opt out of Google's advertising features through your Google account settings, browser add-ons, or your device's privacy settings. Google provides various tools and options to control how your data is used for advertising purposes. You can learn more about how Google uses your data and your available options on Google's privacy pages.</p>
+                                <p>Google Analytics runs only on our marketing pages on <code>www.vulnes.is</code> and on <code>breachnotes.vulnes.is</code>. The product does not load it: not the pages behind sign-in, not sign-in, registration and checkout, and not the public vulnerability, registry, rule and TEA Explorer pages. It also does not run on the home page, the pricing page, the demo request page and the newsletter unsubscribe page, and not while you are signed in.</p>
+                                <p>On the marketing pages of <code>www.vulnes.is</code> Google receives:</p>
+                                <ul>
+                                    <li>The address of the page without search terms, and of the page before it only the host name. When you move from one marketing page to another, it receives both addresses, which can include the campaign, plan or audience the link was made for.</li>
+                                    <li>Page views, how far you scroll, clicks on buttons and links, downloads, video plays, and the choices you make in the demos on a page.</li>
+                                    <li>Your IP address, browser, language and screen size, and the ID in the cookie that Google Analytics sets.</li>
+                                </ul>
+                                <p>On <code>breachnotes.vulnes.is</code> Google receives the same kinds of data, including the address of the page.</p>
+
+                                <h3>Cloudflare Web Analytics</h3>
+                                <p>Many of our websites on <code>vulnes.is</code>, including <code>www.vulnes.is</code>, the console and the sign-in pages, also load Cloudflare Web Analytics. Some, such as <code>docs.vulnes.is</code> and <code>breachnotes.vulnes.is</code>, do not. It shows us how many visits a page gets and how fast it loads. It runs on signed-in pages too.</p>
+                                <p>For each page you open, your browser sends this to Cloudflare directly:</p>
+                                <ul>
+                                    <li>The address of the page and of the page before it, without the part after a question mark or a <code>#</code>. In the console, the rest of the address can contain an ID, for example of a finding, scan or image. On a vulnerability page it contains the vulnerability's identifier.</li>
+                                    <li>How long the page took to load and to respond.</li>
+                                    <li>The name and version of your browser and operating system, and your IP address, as with any web request.</li>
+                                </ul>
+                                <p><a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">Cloudflare says</a> that it uses no cookies or local storage for this and does not identify people by their IP address or browser. We can see the figures for the last six months. You can read more in <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/" target="_blank" rel="noopener noreferrer">Cloudflare's description of the data it collects</a> and its <a href="https://developers.cloudflare.com/web-analytics/faq/" target="_blank" rel="noopener noreferrer">answers to common questions</a>.</p>
 
                                 <h2>Product telemetry</h2>
-                                <p>Our command line tools and API also send usage events to Google Analytics through its Measurement Protocol. None of them sends your source code, file contents, findings or API keys.</p>
+                                <p>The install script and the CLI also send usage events to Google Analytics through its Measurement Protocol. Neither sends your source code, file contents, findings or API keys. As with any web request, Google also sees the IP address the event comes from.</p>
 
                                 <h3>Install script</h3>
-                                <p>When <code>install.sh</code> finishes, it sends one <code>cli_install</code> event with your operating system, CPU architecture and the version installed. It runs in the background and never blocks or fails the install.</p>
+                                <p>When <code>install.sh</code> finishes, it sends one <code>cli_install</code> event with your operating system, CPU architecture, the version installed and a random ID. It runs in the background and never blocks or fails the install.</p>
 
                                 <h3>Vulnesis CLI</h3>
-                                <p>The CLI sends an event for each command you run, VDB query, sign-in and scan, with the command name, scan type, file count, CLI version, operating system and architecture, and the error message when a command fails. It identifies your machine by a hash of its hostname, operating system and architecture, not by the hostname itself. It sends nothing in CI pipelines other than GitHub Actions.</p>
+                                <p>The CLI sends an event for each command you run, VDB query, sign-in and scan. The events hold the command name without its arguments, the scan type and file count, the VDB API version, the sign-in method and whether it succeeded, the CLI version, the platform it runs on (such as GitHub Actions), the operating system and the architecture. It identifies your machine by a hash of its hostname, operating system and architecture, not by the hostname itself. In CI systems that set <code>CI=true</code>, other than GitHub Actions, it sends nothing.</p>
 
                                 <h3>Turning it off</h3>
-                                <p>Set <code>DO_NOT_TRACK=1</code> or <code>VULNESIS_NO_ANALYTICS=1</code> in your environment. Both the install script and the CLI then send nothing. <code>DO_NOT_TRACK=1</code> works in every version. <code>VULNESIS_NO_ANALYTICS</code> works from CLI 0.2.0, and from 0.6.3 the earlier name <code>VULNETIX_NO_ANALYTICS</code> works as well. For a single CLI run, use <code>--no-analytics</code>.</p>
+                                <p>Set <code>DO_NOT_TRACK=1</code> or <code>VULNESIS_NO_ANALYTICS=1</code> in your environment. Both the install script and the CLI then send nothing. <code>DO_NOT_TRACK=1</code> works in every version. <code>VULNESIS_NO_ANALYTICS</code> works from CLI 0.2.0, and from 0.6.3 the earlier name <code>VULNETIX_NO_ANALYTICS</code> works as well. For a single CLI run, use <code>--no-analytics</code>. From CLI 0.6.3, a run with <code>--dry-run</code> sends no usage events either.</p>
 
                                 <h3>VDB API</h3>
-                                <p>Each successful request to the VDB API at <code>api-vdb.vulnes.is</code> sends an <code>api_request</code> event with your organisation ID, the HTTP method, the path with vulnerability identifiers replaced by a placeholder, the status code and a request ID. Requests are counted per organisation; there is no opt-out for API request analytics.</p>
+                                <p>The VDB API at <code>api-vdb.vulnes.is</code> sends no events to Google Analytics. It keeps its own record of requests made with an API key: the key's ID, the time, the method, the address requested without the part after a question mark, the result code, the response time, your IP address and the user agent. A key belongs to one member or service account, so a record can usually be traced to a person. The server log also holds the address requested, the key's ID and the IP address. We use these records to run the service, count your daily quota and keep it secure.</p>
+                                <p>The request log in the console shows the address requested, the time and the IP address. On Teams and higher plans it covers the keys of all active members of your organisation, so your colleagues can see your requests.</p>
+
+                                <h2 id="browser-extension">Browser extension</h2>
+                                <p>This section covers the Vulnesis extension for Chrome, Firefox and other Chromium browsers.</p>
+
+                                <h3>What the extension sends</h3>
+                                <p>The extension finds vulnerability identifiers (such as CVE numbers) in the text of a page inside your browser. It sends an identifier to <code>api-vdb.vulnes.is</code> only when you hover over it, open its details, open the sidebar or export, or if you turned on prefetch. Your API key goes with each lookup. When you enter an API key, the extension checks it by looking up one fixed CVE. Signing in with a device code uses <code>www.vulnes.is</code>. The extension does not send page addresses, page titles, other page text or anything you type into a page, and it contains no analytics or tracking.</p>
+                                <p>The link to the full record opens <code>www.vulnes.is</code> with the identifier in the address. That page does not load Google Analytics. It loads Cloudflare Web Analytics, which receives the address without the part after the question mark, so not the identifier.</p>
+
+                                <h3>What we record</h3>
+                                <p>A lookup is a request to the VDB API, so the section above applies to it. When you hover over an identifier, open the sidebar or use prefetch, the address requested holds the identifier. The details view and the export also send identifiers in the body of a request, which is not part of the record. We cannot see on which page you found an identifier.</p>
+                                <p>These records have no fixed end date today: they stay until we delete them. To ask us to delete the records of your organisation, write to <a href="mailto:support@vulnes.is">support@vulnes.is</a>. Signing out or removing the extension deletes only what is in your browser.</p>
+
+                                <h3>What stays in your browser</h3>
+                                <p>The extension stores your API key, your settings and lookup results in your browser profile. Results are kept for up to 24 hours, and signing out deletes the key and the results. Until you close the browser it also keeps the address, the title and the identifiers of open pages. A CSV export writes the page address and title into the file on your computer. Browser storage is not encrypted, so anyone with access to your browser profile can read the key.</p>
 
                                 <h2>Amendments</h2>
                                 <p>We may update this policy at any time by posting the revised version on our website. We recommend that you review our website regularly to stay current with any policy changes.</p>

@@ -69,7 +69,7 @@ export const createSiteRouter = ({ path, leave }: SiteRouterOptions = {}): Route
     router.beforeEach((to, from) => {
         if (from.matched.length === 0) return true
 
-        const contact = (path: string): boolean => CONTACT_PAGES.includes(trim(path))
+        const contact = (path: string): boolean => CONTACT_PAGES.includes(trim(path).toLowerCase())
         const stays = to.name !== NOT_FOUND
 
         if (stays && contact(to.path) === contact(from.path)) return true

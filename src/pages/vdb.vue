@@ -21,7 +21,8 @@ const router = useRouter()
 
 onMounted(() => {
     if (route.hash === '#pricing' || route.query.plan) {
-        router.replace({ path: '/pricing', query: route.query, hash: route.hash })
+        // A full load, as every way to a page with a contact form (site/app/router.ts), without an entry for Back.
+        window.location.replace(router.resolve({ path: '/pricing', query: route.query, hash: route.hash }).href)
 
         return
     }
