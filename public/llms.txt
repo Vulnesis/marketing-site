@@ -335,7 +335,8 @@ The Vulnesis VDB REST API is generally available at **v2**.
   - [Read and compare SBOMs](https://docs.vulnes.is/sbom/read/import-and-validate.md)
   - [CBOM](https://docs.vulnes.is/sbom/cbom/overview.md)
   - [AI-BOM](https://docs.vulnes.is/sbom/aibom/overview.md)
-  - [In the Resolve Platform](https://docs.vulnes.is/sbom/console/sbom-monitoring.md)
+  - [Repository Monitor](https://docs.vulnes.is/sbom/console/repository-monitor.md)
+  - [Uploaded SBOMs](https://docs.vulnes.is/sbom/console/sbom-monitoring.md)
   - [GitHub Actions](https://docs.vulnes.is/sbom/github-actions/sbom.md)
   - [Reference](https://docs.vulnes.is/sbom/reference/document-metadata.md)
 - [VEX](https://docs.vulnes.is/vex.md): Read, validate, merge and apply OpenVEX, CycloneDX VEX and CSAF VEX, and suppress findings with ignore rules, nosec comments and VEX-created rules.
