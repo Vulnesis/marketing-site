@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { VDB_SOURCES } from '@shared/marketing-counts'
 
@@ -261,14 +261,27 @@ const configs: AnnouncementConfig[] = [
 
 const route = useRoute()
 
+// The page is prerendered, and the build knows neither the reader's host nor
+// what they have dismissed. Both are read after mounting: a first render that
+// differs from the prerendered page leaves the old banner there, with a close
+// button that does nothing. shell.html hides a dismissed banner until then.
+
 // Current browser host. A banner whose alwaysShowHosts includes this host
 // ignores its startDate (used to preview scheduled banners on dev/preview hosts
-// before go-live). Guarded for any non-browser context.
-const currentHost = typeof window !== 'undefined' ? window.location.host : ''
+// before go-live).
+const currentHost = ref('')
 
-const dismissedMap = ref<Record<string, boolean>>(
-    Object.fromEntries(configs.map(c => [c.id, localStorage.getItem(`announcement-dismissed-${c.id}`) === '1'])),
-)
+const dismissedMap = ref<Record<string, boolean>>({})
+
+onMounted(() => {
+    currentHost.value = window.location.host
+    try {
+        for (const c of configs) {
+            if (localStorage.getItem(`announcement-dismissed-${c.id}`) === '1') dismissedMap.value[c.id] = true
+        }
+    }
+    catch { /* storage blocked: nothing was remembered */ }
+})
 
 function isVisible(config: AnnouncementConfig): boolean {
     if (dismissedMap.value[config.id]) return false
@@ -284,7 +297,7 @@ function isVisible(config: AnnouncementConfig): boolean {
         if (!allowed) return false
     }
 
-    const alwaysShow = config.alwaysShowHosts.includes(currentHost)
+    const alwaysShow = config.alwaysShowHosts.includes(currentHost.value)
     if (alwaysShow) return true
 
     const now = Date.now()
@@ -301,7 +314,10 @@ function bannerStyle(config: AnnouncementConfig) {
 
 function dismiss(config: AnnouncementConfig) {
     dismissedMap.value[config.id] = true
-    localStorage.setItem(`announcement-dismissed-${config.id}`, '1')
+    try {
+        localStorage.setItem(`announcement-dismissed-${config.id}`, '1')
+    }
+    catch { /* storage blocked: dismissed for this page only */ }
 }
 </script>
 
@@ -310,6 +326,7 @@ function dismiss(config: AnnouncementConfig) {
         v-for="config in visibleConfigs"
         :key="config.id"
         class="announcement"
+        :data-announcement="config.id"
         :style="bannerStyle(config)"
     >
         <div class="announcement__inner">

@@ -264,6 +264,22 @@
        INLINE CRITICAL SCRIPTS (Theme Detection)
        ============================================ -->
   <script>
+    // Hide announcements the reader has closed before the prerendered page paints.
+    (function() {
+      const prefix = 'announcement-dismissed-';
+      try {
+        const rules = Object.keys(localStorage)
+          .filter(key => key.startsWith(prefix) && /^[a-z0-9-]+$/.test(key.slice(prefix.length)))
+          .map(key => '.announcement[data-announcement="' + key.slice(prefix.length) + '"]{display:none}');
+        if (!rules.length) return;
+        const style = document.createElement('style');
+        style.textContent = rules.join('');
+        document.head.appendChild(style);
+      } catch (e) { /* storage blocked: nothing was remembered */ }
+    })();
+  </script>
+
+  <script>
     // Phase 2 2025 Brand Colors - Theme Detection
     (function() {
       let storedTheme = null;
