@@ -164,6 +164,7 @@ export const footerBottomLinks: SiteLink[] = [
     { text: 'Security', to: '/security', sitemap: { changefreq: 'yearly', priority: '0.5' } },
     { text: 'VDP', to: '/vdp', sitemap: { changefreq: 'yearly', priority: '0.5' } },
     { text: 'Privacy Policy', to: '/privacy', sitemap: { changefreq: 'yearly', priority: '0.5' } },
+    { text: 'Status', href: 'https://status.vulnes.is/', external: true },
     { text: 'Media & Branding', to: '/branding', sitemap: { changefreq: 'yearly', priority: '0.4' } },
     { text: 'security.txt', href: '/.well-known/security.txt', sitemap: { changefreq: 'yearly', priority: '0.4' } },
     { text: 'llms.txt', href: '/llms.txt', sitemap: { changefreq: 'yearly', priority: '0.4' } },
