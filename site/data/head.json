@@ -24881,7 +24881,7 @@
  },
  "/pricing": {
   "title": "Pricing: Vulnesis plans and add-ons | Vulnesis",
-  "description": "Vulnesis pricing by product: a free Community plan, Pro, Business and Enterprise, the Package Firewall, Guardian Intel+ and Guardian SIEM add-ons, and Keleustes Sandbox capacity.",
+  "description": "Vulnesis pricing by product: a free Community plan, Pro, Business and Enterprise, the Package Firewall, Guardian Intel+, Deeper malware analysis and Guardian SIEM add-ons, and Keleustes Sandbox capacity.",
   "keywords": "Vulnesis pricing, vulnerability database pricing, Package Firewall pricing, Keleustes Sandbox pricing, Software Factory agent capacity, Guardian Intel+ add-on, Package Firewall add-on, Guardian SIEM pricing, Vulnesis Pro, Vulnesis Business, free vulnerability API",
   "robots": "index, follow",
   "ogType": "website",
@@ -24894,7 +24894,7 @@
     "@id": "https://www.vulnes.is/pricing#webpage",
     "url": "https://www.vulnes.is/pricing",
     "name": "Vulnesis pricing",
-    "description": "Vulnesis pricing by product: a free Community plan, Pro, Business and Enterprise, the Package Firewall, Guardian Intel+ and Guardian SIEM add-ons, and Keleustes Sandbox capacity.",
+    "description": "Vulnesis pricing by product: a free Community plan, Pro, Business and Enterprise, the Package Firewall, Guardian Intel+, Deeper malware analysis and Guardian SIEM add-ons, and Keleustes Sandbox capacity.",
     "isPartOf": {
      "@type": "WebSite",
      "name": "Vulnesis",
@@ -25007,6 +25007,23 @@
       "position": 6,
       "item": {
        "@type": "Offer",
+       "name": "Deeper malware analysis",
+       "price": "65",
+       "priceCurrency": "USD",
+       "description": "Add-on that works on any Vulnesis plan, Community included, bought in Billing",
+       "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "65",
+        "priceCurrency": "USD",
+        "unitText": "MONTH"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+       "@type": "Offer",
        "name": "Keleustes Sandbox",
        "price": "85",
        "priceCurrency": "USD",
@@ -25021,7 +25038,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 7,
+      "position": 8,
       "item": {
        "@type": "Offer",
        "name": "Guardian",
@@ -25038,7 +25055,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 8,
+      "position": 9,
       "item": {
        "@type": "Offer",
        "name": "Research access",
@@ -25082,7 +25099,7 @@
       "name": "What are the add-ons, and how do I get one?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "An add-on is a feature you switch on for your organisation on top of a Vulnesis plan. Package Firewall is $125 a month and covers every registry beyond the pkg.go.dev API and AUR, which stay free on every plan. Guardian Intel+ is $399 a month, works on any plan, and covers detection rule feeds in Countermeasures and Virtual Patching, sensor provisioning and attack surface. Guardian, the SIEM, is sold in daily ingest packs on the Business plan. You buy each one yourself from Billing in the Resolve Platform with Stripe Checkout, it starts straight away, and you can cancel it at any time from the Stripe portal; it then stops at the end of the period you paid for. Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise."
+       "text": "An add-on is a feature you switch on for your organisation on top of a Vulnesis plan. Package Firewall is $125 a month and covers every registry beyond the pkg.go.dev API and AUR, which stay free on every plan. Guardian Intel+ is $399 a month, works on any plan, and covers detection rule feeds in Countermeasures and Virtual Patching, sensor provisioning and attack surface. Deeper malware analysis is $65 a month, works on any plan, and runs up to 500 files a month that you submit to Malscan, away from your systems, to see what they do. Guardian, the SIEM, is sold in daily ingest packs on the Business plan. You buy each one yourself from Billing in the Resolve Platform with Stripe Checkout, it starts straight away, and you can cancel it at any time from the Stripe portal; it then stops at the end of the period you paid for. Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence, and Deeper malware analysis when you turn it on; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise."
       }
      },
      {

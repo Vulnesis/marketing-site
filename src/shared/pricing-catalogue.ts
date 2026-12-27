@@ -7,14 +7,14 @@
 // (see usePricing.ts), so Stripe stays the source of truth for anything wired
 // to checkout.
 //
-// The self-serve SKUs are Vulnesis Pro and Vulnesis Business (base subscriptions that bundle Resolve), the Guardian Intel+
-// and Package Firewall add-ons (bought from Billing, #addons), Keleustes Sandbox,
+// The self-serve SKUs are Vulnesis Pro and Vulnesis Business (base subscriptions that bundle Resolve), the Guardian Intel+,
+// Package Firewall and Deeper malware analysis add-ons (bought from Billing, #addons), Keleustes Sandbox,
 // Guardian and the one-off Research data dump. Everything else is Free or
 // routed to a sales/EOI form.
 //
 // Mirrors the data-file pattern of `package-firewall-config.ts`.
 
-import { ADDONS_ANCHOR, FIREWALL_FREE_NOTE, addonPriceWords } from './addons'
+import { ADDONS_ANCHOR, FIREWALL_FREE_NOTE, addonLabel, addonPriceWords } from './addons'
 import { GUARDIAN_COMPARISON, GUARDIAN_FACTS, GUARDIAN_LEAD, GUARDIAN_PACKS, GUARDIAN_SMALLEST_PACK, packLine, packPriceWords } from './guardian-packs'
 import { VDB_SOURCES } from './marketing-counts'
 import { packageFirewallEcosystems } from './package-firewall-config'
@@ -43,7 +43,7 @@ const FIREWALL_REGISTRY_COUNT = packageFirewallEcosystems.filter(e => e.id !== '
 export const SELF_HOSTED_DOCS_URL = DOCS.onprem
 
 /** What Enterprise includes, written the same on the page, in the questions and in the crawler copy. */
-export const ENTERPRISE_ADDONS_RULE = 'Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise.'
+export const ENTERPRISE_ADDONS_RULE = 'Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence, and Deeper malware analysis when you turn it on; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise.'
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -51,6 +51,7 @@ export type ProductGroup =
     | 'console'   // hosted SaaS seat ladder (rendered as a comparison table)
     | 'feed'      // standalone data-feed API subscription (SOC / integrators)
     | 'firewall'  // Package Firewall
+    | 'malware'   // Deeper malware analysis: files a customer submits are run
     | 'sandbox'   // Keleustes Sandbox: the machine the Software Factory runs on, per subscription
     | 'siem'      // Guardian: an add-on to the Business plan, sold in daily ingest packs
     | 'research'  // individual research access + one-off dumps
@@ -137,7 +138,7 @@ export const personas: Persona[] = [
         label: 'SOC / Detection',
         icon: 'mdi-shield-search',
         blurb: 'Detection rule feeds, sensor provisioning and attack surface in the Guardian Intel+ add-on, or scale operators with a Business plan and search your own AWS and Cloudflare logs with Guardian.',
-        recommendedProducts: ['soc-intelligence', 'console-teams', 'guardian'],
+        recommendedProducts: ['soc-intelligence', 'console-teams', 'guardian', 'malware-analysis'],
     },
     {
         id: 'developer',
@@ -283,6 +284,27 @@ export const addonProducts: PricingProduct[] = [
             '25 policy controls · malware / KEV / EOL blocking',
             'Policies, curation and mirrors per ecosystem',
             'Included with Enterprise',
+        ],
+        cta: 'Add in Billing →',
+        ctaKind: 'link',
+        plan: null,
+        link: ADDONS_ANCHOR,
+        badge: 'Add-on',
+        style: 'pro',
+    },
+    {
+        slug: 'malware-analysis',
+        group: 'malware',
+        name: addonLabel('malscan_detonation'),
+        price: addonPriceWords('malscan_detonation'),
+        period: 'USD / month',
+        priceDetail: 'Add-on that works on any Vulnesis plan, Community included, bought in Billing',
+        desc: 'Send Malscan a file and we run it, away from your systems, to see what it does. It can find malware that hides from a read of the file.',
+        features: [
+            '500 files a month; the same file sent twice counts once',
+            'Only files you submit are run, and we delete them afterwards',
+            'Every file is still scanned by our rules, with or without the add-on',
+            'Included with Enterprise, off until an owner or admin turns it on',
         ],
         cta: 'Add in Billing →',
         ctaKind: 'link',
@@ -602,6 +624,12 @@ export const comparisonRows: ComparisonRow[] = [
         label: 'Guardian Intel+: detection rule feeds, sensor provisioning, attack surface',
         note: 'Works on any plan',
         values: { community: 'Add-on', pro: 'Add-on', teams: 'Add-on', enterprise: 'Included' },
+    },
+    // On with the purchase; an Enterprise owner or admin turns it on.
+    {
+        label: 'Deeper malware analysis: we run the files you submit to see what they do',
+        note: 'Works on any plan',
+        values: { community: 'Add-on', pro: 'Add-on', teams: 'Add-on', enterprise: 'Included, opt-in' },
     },
 
     // Virtual patches and countermeasures: the defences derived from the

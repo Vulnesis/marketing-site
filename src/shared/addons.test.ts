@@ -63,10 +63,12 @@ describe('plan-feature-addons.json', () => {
 })
 
 describe('add-on catalogue', () => {
-    it('prices Package Firewall at $125 and Guardian Intel+ at $399 a month', () => {
+    it('prices Package Firewall at $125, Guardian Intel+ at $399 and Deeper malware analysis at $65 a month', () => {
         expect(ADDONS.package_firewall.priceCents).toBe(12500)
         expect(ADDONS.soc_intelligence.priceCents).toBe(39900)
+        expect(ADDONS.malscan_detonation.priceCents).toBe(6500)
         expect(addonPriceWords('package_firewall')).toBe('$125')
+        expect(addonPriceLine('malscan_detonation')).toBe('$65 / mo')
         expect(addonPriceLine('soc_intelligence')).toBe('$399 / mo')
         expect(addonPriceLine('guardian')).toBe('From $599 / mo')
     })
@@ -74,6 +76,7 @@ describe('add-on catalogue', () => {
     it('says what each unlocks', () => {
         expect(ADDONS.package_firewall.unlocks).toBe('Unlocks every registry beyond pkg.go.dev API and AUR.')
         expect(ADDONS.soc_intelligence.unlocks).toBe('Detection rules feeds, sensor provisioning and attack surface.')
+        expect(ADDONS.malscan_detonation.unlocks).toContain('500 files a month')
     })
 
     it('recognises add-on ids', () => {

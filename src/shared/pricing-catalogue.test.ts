@@ -99,12 +99,21 @@ describe('add-on cards', () => {
         expect(features).not.toContain('AI Firewall and Package Firewall configured on launch')
     })
 
+    it('sells Deeper malware analysis at $65 from Billing, and Enterprise turns it on', () => {
+        const p = productBySlug('malware-analysis')
+
+        expect(p).toMatchObject({ name: 'Deeper malware analysis', price: '$65', ctaKind: 'link', link: ADDONS_ANCHOR, plan: null })
+        expect(p?.features.join(' ')).toContain('500 files a month')
+        expect(comparisonRows.find(r => r.label.startsWith('Deeper malware analysis'))?.values).toEqual({ community: 'Add-on', pro: 'Add-on', teams: 'Add-on', enterprise: 'Included, opt-in' })
+        expect(JSON.stringify(p)).not.toMatch(/sandbox|model|score/i)
+    })
+
     it('says Guardian Intel+ works on any plan, and Enterprise includes it and the Package Firewall', () => {
         const soc = productBySlug('soc-intelligence')
 
         expect(soc?.priceDetail).toContain('works on any Vulnesis plan')
         expect(comparisonRows.find(r => r.label.startsWith('Guardian Intel+'))?.note).toBe('Works on any plan')
-        expect(ENTERPRISE_ADDONS_RULE).toBe('Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise.')
+        expect(ENTERPRISE_ADDONS_RULE).toBe('Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence, and Deeper malware analysis when you turn it on; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise.')
         expect(productBySlug('guardian')?.features).toContain('Enterprise: an ingest pack on a quote')
     })
 

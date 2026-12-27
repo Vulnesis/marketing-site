@@ -1,5 +1,5 @@
-// The paid add-ons and what they unlock. Two are Stripe subscriptions held in
-// vdb-site's AddonSubscription table (Package Firewall, Guardian Intel+);
+// The paid add-ons and what they unlock. Three are Stripe subscriptions held in
+// vdb-site's AddonSubscription table (Package Firewall, Guardian Intel+, Deeper malware analysis);
 // Guardian is sold in packs by the Guardian Worker and is listed here for its
 // copy only. `plan-feature-addons.json` is the byte copy of vdb-site's
 // feature-to-add-on map, pinned by a test on each side.
@@ -10,12 +10,12 @@
 import featureAddons from './plan-feature-addons.json'
 
 /** The add-ons that are an AddonSubscription row. */
-export type AddonKind = 'package_firewall' | 'soc_intelligence'
+export type AddonKind = 'package_firewall' | 'soc_intelligence' | 'malscan_detonation'
 
 /** Every add-on the console sells, Guardian included. */
 export type AddonId = AddonKind | 'guardian'
 
-export const ADDON_KINDS: AddonKind[] = ['package_firewall', 'soc_intelligence']
+export const ADDON_KINDS: AddonKind[] = ['package_firewall', 'soc_intelligence', 'malscan_detonation']
 
 export const ADDONS_ANCHOR = '/resolve/billing#addons'
 
@@ -51,6 +51,12 @@ export const ADDONS: Record<AddonId, AddonInfo> = {
         label: 'Guardian Intel+',
         priceCents: 39900,
         unlocks: 'Detection rules feeds, sensor provisioning and attack surface.',
+    },
+    malscan_detonation: {
+        id: 'malscan_detonation',
+        label: 'Deeper malware analysis',
+        priceCents: 6500,
+        unlocks: 'Runs files you submit, away from your systems, to see what they do. 500 files a month.',
     },
     guardian: {
         id: 'guardian',
