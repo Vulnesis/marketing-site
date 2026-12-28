@@ -50,7 +50,7 @@ export const PRICING_FAQ: PricingFaq[] = [
     },
     {
         question: 'What does the repository monitor scan, and how is the repository count measured?',
-        answer: 'Nothing is monitored until you add a repository. Each one you add is scanned every 6 hours with the scanners you choose. Pro monitors 5 repositories, Business 30 and Enterprise 100, counted over a rolling 28 days, so a repository you remove keeps its place until 28 days after its last monitor result. Community includes uploads only: an SBOM, SARIF or VEX file is checked when you upload it, and is not checked again later.',
+        answer: 'Nothing is monitored until you add a repository. Each one you add is scanned at once, then on a schedule, with the scanners you choose. Pro monitors 5 repositories, Business 30 and Enterprise 100, counted over a rolling 28 days, so a repository you remove keeps its place until 28 days after its last monitor result. Community includes uploads only: an SBOM, SARIF or VEX file is checked when you upload it, and is not checked again later.',
     },
     {
         question: 'How is a "query" counted?',

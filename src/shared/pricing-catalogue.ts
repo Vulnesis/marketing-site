@@ -589,7 +589,7 @@ export const comparisonRows: ComparisonRow[] = [
     // An add-on on every tier; Enterprise includes it. pkg.go.dev API and AUR
     // are free everywhere (addons.ts FREE_FIREWALL_ECOSYSTEM_IDS).
     {
-        label: 'Repository monitor: repositories scanned every 6 hours, counted over a rolling 28 days',
+        label: 'Repository monitor: repositories scanned on a schedule, counted over a rolling 28 days',
         values: { community: 'Uploads only', pro: '5', teams: '30', enterprise: '100' },
     },
     {
