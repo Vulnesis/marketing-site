@@ -87,7 +87,10 @@ const standards: ProjectCard[] = [
         title: 'GCVE advisory database',
         licence: 'CC-BY-4.0',
         body: 'Every vulnerability Vulnesis finds is issued as GCVE GNA 110 and committed here first, in CVE JSON 5, OSV and Vulnesis formats, so the original source of our own records is something you can clone.',
-        links: [{ label: 'Vulnesis/advisory-database', href: 'https://github.com/Vulnesis/advisory-database' }],
+        links: [
+            { label: 'Vulnesis/advisory-database', href: 'https://github.com/Vulnesis/advisory-database' },
+            { label: 'Open feed', href: 'https://gcve.vulnes.is/' },
+        ],
     },
     {
         title: 'Transparency Exchange API',

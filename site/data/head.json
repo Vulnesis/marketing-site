@@ -764,6 +764,50 @@
       }
      }
     ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Vulnesis advisory database (GCVE GNA 110)",
+    "description": "The security advisories that Vulnesis publishes as GCVE Numbering Authority 110: malicious packages, vulnerabilities and weaknesses in open source packages, with withdrawn records kept and marked. In CVE JSON 5, OSV and the Vulnesis format.",
+    "url": "https://gcve.vulnes.is/",
+    "sameAs": "https://github.com/Vulnesis/advisory-database",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "keywords": [
+     "GCVE",
+     "vulnerability database",
+     "malicious packages",
+     "OSV",
+     "CVE JSON 5",
+     "OpenVEX",
+     "software composition analysis"
+    ],
+    "creator": {
+     "@type": "Organization",
+     "name": "Vulnesis",
+     "url": "https://www.vulnes.is"
+    },
+    "distribution": [
+     {
+      "@type": "DataDownload",
+      "name": "GCVE",
+      "encodingFormat": "application/x-ndjson",
+      "contentUrl": "https://gcve.vulnes.is/dumps/gna-110.ndjson"
+     },
+     {
+      "@type": "DataDownload",
+      "name": "OSV",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://gcve.vulnes.is/v1/full/osv.ndjson.gz"
+     },
+     {
+      "@type": "DataDownload",
+      "name": "Summary table (CSV)",
+      "encodingFormat": "application/gzip",
+      "contentUrl": "https://gcve.vulnes.is/v1/tables/advisories.csv.gz"
+     }
+    ]
    }
   ]
  },

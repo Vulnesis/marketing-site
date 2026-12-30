@@ -90,7 +90,13 @@ onMounted(() => {
                                 href="https://github.com/Vulnesis/advisory-database"
                                 target="_blank"
                                 rel="noopener"
-                            >github.com/Vulnesis/advisory-database</a>
+                            >github.com/Vulnesis/advisory-database</a>,
+                            or as files with daily changes from
+                            <a
+                                href="https://gcve.vulnes.is/"
+                                target="_blank"
+                                rel="noopener"
+                            >gcve.vulnes.is</a>
                         </li>
                     </ul>
 
