@@ -135,6 +135,7 @@ export const footerColumns: FooterColumn[] = [
             { text: 'Vulnesis KEV', to: '/articles/vulnetix-kev', sitemap: { changefreq: 'weekly', priority: '0.7' } },
             { text: 'Malware Intel', to: '/articles/malware-intelligence', sitemap: { changefreq: 'weekly', priority: '0.7' } },
             { text: 'Exploit Intel', to: '/articles/exploit-intelligence-signals', sitemap: { changefreq: 'weekly', priority: '0.7' } },
+            { text: 'What is GCVE?', to: '/resources/gcve', sitemap: { changefreq: 'monthly', priority: '0.7' } },
             { text: 'CRIT Validator', href: 'https://crit.vulnes.is/validator/', external: true },
             { text: 'Developers\' Triage Guide', href: 'https://0x73746f66.github.io/vuln-coordinator/', external: true },
             { text: 'Pricing', to: '/pricing', sitemap: { changefreq: 'monthly', priority: '0.8' } },

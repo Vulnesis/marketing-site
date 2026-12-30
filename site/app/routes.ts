@@ -16,6 +16,7 @@ export const pages: Record<string, PageLoader> = {
     "/compare/package-firewall-vs-socket": () => import('@/pages/compare/package-firewall-vs-socket.vue'),
     "/compare/package-firewall-vs-jfrog": () => import('@/pages/compare/package-firewall-vs-jfrog.vue'),
     "/compare/package-firewall-vs-devguard": () => import('@/pages/compare/package-firewall-vs-devguard.vue'),
+    "/resources/gcve": () => import('@/pages/resources/gcve.vue'),
     "/compare/sbom-cbom-aibom": () => import('@/pages/compare/sbom-cbom-aibom.vue'),
     "/why-sca-tools-fail": () => import('@/pages/why-sca-tools-fail.vue'),
     "/vulnerability-history": () => import('@/pages/VulnHistoryPage.vue'),

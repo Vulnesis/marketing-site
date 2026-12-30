@@ -14,6 +14,7 @@ export const publicRoutePaths = [
     '/compare/package-firewall-vs-jfrog',
     '/compare/package-firewall-vs-devguard',
     '/compare/sbom-cbom-aibom',
+    '/resources/gcve',
     '/why-sca-tools-fail',
     '/vulnerability-history',
     '/mttr',
