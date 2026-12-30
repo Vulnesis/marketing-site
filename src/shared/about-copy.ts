@@ -50,7 +50,7 @@ export const ABOUT_PEOPLE = {
     lede: `Founded by Christopher Langton and Sean Marshall.`,
     storyTitle: `Our story`,
     story: [
-        `Vulnesis started from security teams buried in vulnerability alerts and manual reporting, with little time left for proactive work.`,
+        `Vulnesis was formerly called Vulnetix. It started from security teams buried in vulnerability alerts and manual reporting, with little time left for proactive work.`,
         `Before starting Vulnesis, the founders built internal versions of it for 4 enterprise companies and government organisations.`,
         `Christopher Langton (CISO and CTO) has spent 20+ years in enterprise security and holds a NSW Government Innovation Award. Sean Marshall (CEO) is an exited founder who has been building products for just as long.`,
     ],
