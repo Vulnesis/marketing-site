@@ -296,7 +296,7 @@ const faq: readonly FaqItem[] = [
     },
     {
         question: 'Where are GCVE records published?',
-        answer: 'A GCVE-110 identifier resolves in the Vulnesis Vulnerability Database once its record is published. As part of the name change from Vulnetix to Vulnesis, all records were renumbered on 31 December 2026; earlier numbers are no longer valid. Once a record has been reviewed, it is also published to the public GitHub repository Vulnesis/advisory-database in three formats: CVE JSON 5 (cvelistv5), OSV, and the Vulnesis advisory schema, which lives in the same repository. Corrections are made at the source and republished. When we withdraw a record that republishes another publisher\'s advisory, it stays in the repository, marked REJECTED or withdrawn. When a detection of our own is wrong, we remove the record.',
+        answer: 'A GCVE-110 identifier resolves in the Vulnesis Vulnerability Database once its record is published. As part of the name change from Vulnetix to Vulnesis, all records were renumbered on 31 December 2026; earlier numbers are no longer valid. Once a record has been reviewed, it is also published to the public GitHub repository Vulnesis/advisory-database in three formats: CVE JSON 5 (cvelistv5), OSV, and the Vulnesis advisory schema, which lives in the same repository. Corrections are made at the source and republished. When we withdraw a record, it stays in the repository, marked REJECTED or withdrawn. The one exception was the renumbering of 31 December 2026, when we removed the detections of our own that we had withdrawn before.',
     },
     {
         question: 'Can I report a vulnerability in Vulnesis itself?',
