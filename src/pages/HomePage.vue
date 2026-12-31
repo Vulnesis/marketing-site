@@ -1069,7 +1069,7 @@ onUnmounted(() => {
                         <code class="hm-trio__cmd">$ vulnesis vdb vuln CVE-2021-44228</code>
                         <div class="hm-trio__links">
                             <RouterLink to="/vdb" class="hm-lk" @click="trackLink('vdb', 'vdb_card')">Explore the VDB</RouterLink>
-                            <RouterLink to="/articles/vulnetix-kev" class="hm-lk" @click="trackLink('vulnetix_kev', 'vdb_card')">Vulnesis KEV</RouterLink>
+                            <RouterLink to="/articles/vulnesis-kev" class="hm-lk" @click="trackLink('vulnetix_kev', 'vdb_card')">Vulnesis KEV</RouterLink>
                             <a :href="DOCS.vdbApi" target="_blank" rel="noopener noreferrer" class="hm-lk" @click="trackLink('docs', 'vdb_card')">VDB API docs</a>
                         </div>
                     </div>

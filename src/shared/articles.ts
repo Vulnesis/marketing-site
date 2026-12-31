@@ -384,8 +384,8 @@ export const articles: ArticleMeta[] = [
         featured: false,
     },
     {
-        slug: 'vulnetix-kev',
-        path: '/articles/vulnetix-kev',
+        slug: 'vulnesis-kev',
+        path: '/articles/vulnesis-kev',
         title: 'Vulnesis KEV: evidence the authority lists haven\'t Reached Yet',
         description: 'A live analysis of Vulnesis KEV,  an independent, evidence-driven catalogue of CVEs with corroborated exploitation signals that aren\'t (yet) on CISA, ENISA, or VulnCheck KEV. Qualifying-signal breakdowns, added-over-time pace, vendor concentration, ransomware overlap, and a searchable table of every entry.',
         keywords: 'Vulnesis KEV, known exploited vulnerabilities, CISA KEV, ENISA, VulnCheck KEV, exploitation evidence, CrowdSec, MISP, Shadowserver, Snort, Nuclei, Metasploit, ransomware, EPSS, vulnerability prioritisation',

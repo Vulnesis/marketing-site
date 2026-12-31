@@ -132,7 +132,7 @@ export const footerColumns: FooterColumn[] = [
             { text: 'Our Mission', to: '/mission', sitemap: { changefreq: 'monthly', priority: '0.7' } },
             { text: 'Research Lab', to: '/articles', sitemap: { changefreq: 'weekly', priority: '0.8' } },
             { text: 'Blog Archive', to: '/articles/archive', sitemap: { changefreq: 'weekly', priority: '0.6' } },
-            { text: 'Vulnesis KEV', to: '/articles/vulnetix-kev', sitemap: { changefreq: 'weekly', priority: '0.7' } },
+            { text: 'Vulnesis KEV', to: '/articles/vulnesis-kev', sitemap: { changefreq: 'weekly', priority: '0.7' } },
             { text: 'Malware Intel', to: '/articles/malware-intelligence', sitemap: { changefreq: 'weekly', priority: '0.7' } },
             { text: 'Exploit Intel', to: '/articles/exploit-intelligence-signals', sitemap: { changefreq: 'weekly', priority: '0.7' } },
             { text: 'What is GCVE?', to: '/resources/gcve', sitemap: { changefreq: 'monthly', priority: '0.7' } },

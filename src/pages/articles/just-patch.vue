@@ -1665,8 +1665,8 @@ type _Untouched = CveCountPoint | CveMilestone
                         catalogue and its KEV equivalent apply EU-side risk weighting and
                         cover advisories the US lens does not.
                         <a
-                            href="/articles/vulnetix-kev"
-                            @click.prevent="go('/articles/vulnetix-kev')"
+                            href="/articles/vulnesis-kev"
+                            @click.prevent="go('/articles/vulnesis-kev')"
                         >Vulnesis KEV</a>
                         tracks the exploited vulnerabilities that the authority lists
                         haven't reached yet. GCVE federates 25+ public advisory sources
@@ -1763,8 +1763,8 @@ type _Untouched = CveCountPoint | CveMilestone
                     <p class="prose">
                         That blind spot is the gap
                         <a
-                            href="/articles/vulnetix-kev"
-                            @click.prevent="go('/articles/vulnetix-kev')"
+                            href="/articles/vulnesis-kev"
+                            @click.prevent="go('/articles/vulnesis-kev')"
                         >Vulnesis KEV</a>
                         exists to fill, not to replace CISA's list, but to carry the
                         exploitation evidence in the interval before an authority list
@@ -4539,8 +4539,8 @@ type _Untouched = CveCountPoint | CveMilestone
                             between a vulnerability being exploited and a government list
                             saying so, the interval a defender is otherwise blind in. The
                             <a
-                                href="/articles/vulnetix-kev"
-                                @click.prevent="go('/articles/vulnetix-kev')"
+                                href="/articles/vulnesis-kev"
+                                @click.prevent="go('/articles/vulnesis-kev')"
                             >Vulnesis KEV</a>
                             article sets out the qualifying logic in full.
                         </p>
@@ -4566,8 +4566,8 @@ type _Untouched = CveCountPoint | CveMilestone
                     >vendor disclosure trends</a> shows
                     that CVE is already a minority of the world's advisories;
                     <a
-                        href="/articles/vulnetix-kev"
-                        @click.prevent="go('/articles/vulnetix-kev')"
+                        href="/articles/vulnesis-kev"
+                        @click.prevent="go('/articles/vulnesis-kev')"
                     >Vulnesis KEV</a> tracks
                     the exploited vulnerabilities that the authority lists haven't reached
                     yet; and the

@@ -347,8 +347,8 @@ const vdbLayers = [
                 Scores your analysts set are marked as org scored wherever they appear, so a queue position that
                 came from your own judgement is visible as such. See
                 <RouterLink
-                    to="/articles/vulnetix-kev"
-                    @click="trackCta('/articles/vulnetix-kev')"
+                    to="/articles/vulnesis-kev"
+                    @click="trackCta('/articles/vulnesis-kev')"
                 >
                     Vulnesis KEV
                 </RouterLink>

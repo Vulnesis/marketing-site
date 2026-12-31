@@ -80,7 +80,7 @@ export const MARKETING_FILES = [
     `src/pages/UnsubscribeNewsletter.vue`,
     `src/pages/vdb.vue`,
     `src/pages/vdp.vue`,
-    `src/pages/vulnetix-vs-plextrac-nucleus.vue`,
+    `src/pages/vulnesis-vs-plextrac-nucleus.vue`,
     `src/pages/VulnHistoryPage.vue`,
     `src/pages/why-mttr-is-a-bad-metric.vue`,
     `src/pages/why-sca-tools-fail.vue`,

@@ -324,9 +324,9 @@ const mechanics = [
                         @click="trackCrossLink('/articles/announcing-risk-prioritization')"
                     >Risk Prioritization announcement</RouterLink>, see how the exploitation catalogue is built in
                     <RouterLink
-                        to="/articles/vulnetix-kev"
+                        to="/articles/vulnesis-kev"
                         class="rz-link"
-                        @click="trackCrossLink('/articles/vulnetix-kev')"
+                        @click="trackCrossLink('/articles/vulnesis-kev')"
                     >Vulnesis KEV</RouterLink>, or read how the maturity tiers are graded in
                     <RouterLink
                         to="/articles/exploit-intelligence-signals"

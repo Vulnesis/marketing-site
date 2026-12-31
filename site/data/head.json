@@ -2281,7 +2281,7 @@
       "name": "Which MCP clients work?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Twelve are verified against the live endpoint: Claude Code, Claude Desktop, Cursor, VS Code and Copilot, Windsurf, Zed, Cline, Roo Code, Goose, Continue, JetBrains AI and Codex CLI. Any client that can add a remote HTTP MCP server with a custom header works, because there is nothing Vulnetix-specific to support. Each client spells its config differently, so every tutorial names the trap: Windsurf wants serverUrl where everyone else wants url, Goose wants uri, and VS Code wants servers rather than mcpServers."
+       "text": "Twelve are verified against the live endpoint: Claude Code, Claude Desktop, Cursor, VS Code and Copilot, Windsurf, Zed, Cline, Roo Code, Goose, Continue, JetBrains AI and Codex CLI. Any client that can add a remote HTTP MCP server with a custom header works, because there is nothing Vulnesis-specific to support. Each client spells its config differently, so every tutorial names the trap: Windsurf wants serverUrl where everyone else wants url, Goose wants uri, and VS Code wants servers rather than mcpServers."
       }
      },
      {
@@ -17314,7 +17314,7 @@
  },
  "/tools/plextrac": {
   "title": "PlexTrac integration guide | Vulnesis",
-  "description": "Integrate PlexTrac with Vulnesis. Export pentest findings via the PlexTrac REST API, convert to Vulnetix-compatible format, and centralise vulnerability management across all engagements.",
+  "description": "Integrate PlexTrac with Vulnesis. Export pentest findings via the PlexTrac REST API, convert to Vulnesis-compatible format, and centralise vulnerability management across all engagements.",
   "keywords": "PlexTrac, pentest reporting, findings management, REST API, JSON export, Vulnesis",
   "robots": "index, follow",
   "ogType": "article",
@@ -17325,7 +17325,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "PlexTrac",
-    "description": "Integrate PlexTrac with Vulnesis. Export pentest findings via the PlexTrac REST API, convert to Vulnetix-compatible format, and centralise vulnerability management across all engagements.",
+    "description": "Integrate PlexTrac with Vulnesis. Export pentest findings via the PlexTrac REST API, convert to Vulnesis-compatible format, and centralise vulnerability management across all engagements.",
     "url": "https://www.vulnes.is/tools/plextrac",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Linux, macOS, Windows",
@@ -27227,5 +27227,13 @@
     ]
    }
   ]
+ },
+ "/vulnesis-vs-plextrac-nucleus": {
+  "title": "Vulnesis vs PlexTrac and Nucleus | Vulnesis",
+  "description": "A comparison of the Vulnesis, PlexTrac and Nucleus vulnerability management platforms, with a scoring table in which you set the weights.",
+  "robots": "index, follow",
+  "ogType": "article",
+  "ogImage": "https://www.vulnes.is/images/og.png",
+  "twitterImage": "https://www.vulnes.is/images/og.png"
  }
 }

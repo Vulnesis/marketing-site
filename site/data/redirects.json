@@ -9,5 +9,7 @@
  "/features/pix-sandbox": "/features/keleustes-sandbox",
  "/articles/announcing-pix": "/articles/announcing-strix",
  "/articles/announcing-pix-sandbox": "/articles/announcing-keleustes-sandbox",
- "/articles/pix-personal-assistant": "/articles/strix-personal-assistant"
+ "/articles/pix-personal-assistant": "/articles/strix-personal-assistant",
+ "/articles/vulnetix-kev": "/articles/vulnesis-kev",
+ "/vulnetix-vs-plextrac-nucleus": "/vulnesis-vs-plextrac-nucleus"
 }
