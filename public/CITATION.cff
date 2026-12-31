@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this database, please cite it as below. For a record that republishes another publisher's advisory, credit that publisher too.
+title: Vulnesis Advisory Database (GCVE GNA 110)
+type: dataset
+authors:
+  - name: Vulnesis
+    website: https://www.vulnes.is
+abstract: >-
+  Security advisories that Vulnesis publishes as GCVE Numbering Authority 110, on vulnerabilities,
+  weaknesses and malicious packages, in CVE JSON 5.1, OSV and the Vulnesis format. It holds findings of
+  Vulnesis and advisories of other publishers, which each record names. Withdrawn records stay in the
+  database and are marked as withdrawn.
+keywords:
+  - GCVE
+  - vulnerability database
+  - security advisories
+  - malicious packages
+  - software composition analysis
+  - OSV
+  - OpenVEX
+license: CC-BY-4.0
+repository-code: https://github.com/Vulnesis/advisory-database
+url: https://gcve.vulnes.is/

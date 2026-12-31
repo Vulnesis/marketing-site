@@ -100,6 +100,20 @@ onMounted(() => {
                         </li>
                     </ul>
 
+                    <h2 id="cite">
+                        Cite the Vulnesis Advisory Database
+                    </h2>
+                    <p>
+                        Vulnesis. <em>Vulnesis Advisory Database (GCVE GNA 110)</em>. https://gcve.vulnes.is/. Accessed on
+                        YYYY-MM-DD.
+                    </p>
+                    <p>
+                        For one record, add its id and its page, for example
+                        <code>https://www.vulnes.is/vdb/GCVE-110-2026-000000001</code>. If the record republishes another
+                        publisher's advisory, credit that publisher too. Reference managers can read
+                        <a href="/CITATION.cff">CITATION.cff</a>.
+                    </p>
+
                     <h2 id="become-a-gna">
                         Become a GNA
                     </h2>
