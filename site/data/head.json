@@ -1925,6 +1925,77 @@
    }
   ]
  },
+ "/features/access-broker": {
+  "title": "Access Broker: a sign-in and a check in front of your apps and APIs | Vulnesis",
+  "description": "Access Broker proves who is calling, checks each request against your authorisations and attaches the secret your app needs. Callers never hold the secret, and each decision is in the log.",
+  "keywords": "access broker, identity-aware proxy, zero trust access, secret injection, OpenID Connect proxy, SAML proxy, SSH key sign-in, access request, access log, Terraform access rules, Vulnesis",
+  "robots": "index, follow",
+  "ogType": "website",
+  "ogImage": "https://www.vulnes.is/images/og.png",
+  "twitterImage": "https://www.vulnes.is/images/og.png",
+  "jsonLd": [
+   {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vulnesis Access Broker",
+    "description": "Access Broker proves who is calling, checks each request against your authorisations and attaches the secret your app needs. Callers never hold the secret, and each decision is in the log.",
+    "url": "https://www.vulnes.is/features/access-broker",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web",
+    "featureList": [
+     "Sign-in with Vulnesis, OpenID Connect, SAML, Tailscale through tsidp, SSH keys, Nostr, Bluesky, decentralised identifiers and SQRL",
+     "Programs identified by a token, a key, a signed request or their network",
+     "Authorisations for people, groups, methods, paths and networks, checked on every request",
+     "App secrets attached from the Secrets vault, never given to the caller",
+     "Deny lists and allow lists",
+     "Access requests with every check that ran and a read-only look at the app as that person",
+     "A log of each decision",
+     "Settings as Terraform, YAML or CLI"
+    ],
+    "publisher": {
+     "@type": "Organization",
+     "name": "Vulnesis",
+     "url": "https://www.vulnes.is",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.vulnes.is/images/og.png"
+     },
+     "description": "Unified AppSec platform built on the Vulnesis VDB, which aggregates 150+ vulnerability and exploit sources. One CLI for SCA, SAST, secrets, IaC, container, binary and malware scanning; an install-time Package Firewall; an AI Firewall that governs model calls; Software Factory agents that open verified pull requests for people to approve; and a free vulnerability-intelligence API.",
+     "sameAs": [
+      "https://github.com/Vulnesis",
+      "https://github.com/Vulnesis/cli",
+      "https://github.com/Vulnesis/strix-ai-coding-assistant",
+      "https://twitter.com/vulnetix",
+      "https://www.linkedin.com/company/vulnesis"
+     ]
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.vulnes.is/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Platform",
+      "item": "https://www.vulnes.is/platform"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Access Broker",
+      "item": "https://www.vulnes.is/features/access-broker"
+     }
+    ]
+   }
+  ]
+ },
  "/features/vscode-plugin": {
   "title": "VS Code plugin: security findings on the line that causes them | Vulnesis",
   "description": "Vulnerable dependencies, insecure code, leaked secrets, container and infrastructure misconfiguration, surfaced in your editor as you type. Scanning runs locally so source code never leaves your machine. Works in VS Code, Cursor, Windsurf, VSCodium, Gitpod, Coder, Kiro, Positron and more.",

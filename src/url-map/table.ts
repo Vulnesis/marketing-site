@@ -10,7 +10,7 @@
 // also the stable identity of a page: menu entries, plan ladders and docs links
 // are keyed by it and never by the new address.
 
-export type HostKey = 'www' | 'resolve' | 'factory' | 'guardian' | 'packageFirewall' | 'aiFirewall' | 'malscan' | 'admin'
+export type HostKey = 'www' | 'resolve' | 'factory' | 'guardian' | 'packageFirewall' | 'aiFirewall' | 'malscan' | 'accessBroker' | 'admin'
 
 export const HOSTS: Record<HostKey, string> = {
     www: 'www.vulnes.is',
@@ -24,6 +24,9 @@ export const HOSTS: Record<HostKey, string> = {
     packageFirewall: 'package-firewall.vulnes.is',
     aiFirewall: 'ai-firewall.vulnes.is',
     malscan: 'malscan.vulnes.is',
+
+    // access.vulnes.is is the Access Broker itself.
+    accessBroker: 'access-broker.vulnes.is',
     admin: 'admin.vulnes.is',
 }
 
@@ -251,6 +254,25 @@ export const ROUTES: Record<string, [HostKey, string]> = {
     '/resolve/malware-verdicts-indicators': ['malscan', '/indicators'],
     '/resolve/malware-verdicts-activity': ['malscan', '/activity'],
     '/resolve/stix-catalog': ['malscan', '/published-indicators'],
+
+    // ── Access Broker ──────────────────────────────────────────────────────
+    '/resolve/access-broker': ['accessBroker', '/'],
+    '/resolve/access-broker-my-apps': ['accessBroker', '/my-apps'],
+    '/resolve/access-broker-requests': ['accessBroker', '/requests'],
+    '/resolve/access-broker-identities': ['accessBroker', '/identities'],
+    '/resolve/access-broker-rules': ['accessBroker', '/rules'],
+    '/resolve/access-broker-apps': ['accessBroker', '/apps'],
+    '/resolve/access-broker-logs': ['accessBroker', '/logs'],
+    '/resolve/access-broker-providers': ['accessBroker', '/providers'],
+    '/resolve/access-broker-methods': ['accessBroker', '/methods'],
+    '/resolve/access-broker-allow-lists': ['accessBroker', '/allow-lists'],
+    '/resolve/access-broker-deny-lists': ['accessBroker', '/deny-lists'],
+
+    // One list of the organisation: `?name=` to change it, `?use=` for a new one.
+    '/resolve/access-broker-list': ['accessBroker', '/list'],
+    '/resolve/access-broker-settings': ['accessBroker', '/settings'],
+    '/resolve/access-broker-platform-iac': ['accessBroker', '/platform-iac'],
+    '/resolve/access-broker-platform-drift': ['accessBroker', '/platform-drift'],
 
     // ── Admin (Vulnesis staff) ─────────────────────────────────────────────
     '/resolve/admin': ['admin', '/'],

@@ -59,6 +59,7 @@ export const DOCS_PATHS = {
     jail: '/quality-gates/jail/how-jail-works/',
     compliance: '/compliance/',
     siem: '/siem/',
+    accessBroker: '/organization/security/access-broker/',
     virtualPatching: '/virtual-patching/',
     campaigns: '/vulnerability-management/campaigns/campaigns/',
     risk: '/vulnerability-management/prioritisation/risk-strategies/',
@@ -71,6 +72,7 @@ export const DOCS_PATHS = {
     platformIacExport: '/platform-iac/cli/export/',
     platformIacApply: '/platform-iac/cli/apply/',
     platformIacTerraform: '/platform-iac/terraform/',
+    accessRuleKind: '/platform-iac/kinds/access-rule/',
     platformIacConfigApi: '/platform-iac/reference/config-api/',
     cloudSecurity: '/cloud-security/',
 

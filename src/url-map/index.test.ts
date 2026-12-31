@@ -245,6 +245,27 @@ describe('a console\'s routes', () => {
         expect(urlFor('/resolve/malware-verdicts')).toBe('https://malscan.vulnes.is/verdicts')
     })
 
+    it('gives Access Broker its pages, on its console and not on the service', () => {
+        expect(routesFor('accessBroker')).toEqual([
+            { path: '/', key: '/resolve/access-broker' },
+            { path: '/my-apps', key: '/resolve/access-broker-my-apps' },
+            { path: '/requests', key: '/resolve/access-broker-requests' },
+            { path: '/identities', key: '/resolve/access-broker-identities' },
+            { path: '/rules', key: '/resolve/access-broker-rules' },
+            { path: '/apps', key: '/resolve/access-broker-apps' },
+            { path: '/logs', key: '/resolve/access-broker-logs' },
+            { path: '/providers', key: '/resolve/access-broker-providers' },
+            { path: '/methods', key: '/resolve/access-broker-methods' },
+            { path: '/allow-lists', key: '/resolve/access-broker-allow-lists' },
+            { path: '/deny-lists', key: '/resolve/access-broker-deny-lists' },
+            { path: '/list', key: '/resolve/access-broker-list' },
+            { path: '/settings', key: '/resolve/access-broker-settings' },
+            { path: '/platform-iac', key: '/resolve/access-broker-platform-iac' },
+            { path: '/platform-drift', key: '/resolve/access-broker-platform-drift' },
+        ])
+        expect(urlFor('/resolve/access-broker-requests?state=open')).toBe('https://access-broker.vulnes.is/requests?state=open')
+    })
+
     it('tells the two pages at /case apart by the query', () => {
         expect(toInternal('malscan', '/case?id=s1')).toBe('/resolve/malscan-case?id=s1')
         expect(toInternal('malscan', '/case?cveId=MAL-1&source=osv#x')).toBe('/resolve/malware-threat?cveId=MAL-1&source=osv#x')
@@ -270,7 +291,7 @@ describe('a console\'s routes', () => {
     })
 
     it('gives every product a home at /', () => {
-        for (const host of ['resolve', 'factory', 'guardian', 'packageFirewall', 'aiFirewall', 'malscan', 'admin'] as HostKey[]) {
+        for (const host of ['resolve', 'factory', 'guardian', 'packageFirewall', 'aiFirewall', 'malscan', 'accessBroker', 'admin'] as HostKey[]) {
             expect(routesFor(host).some(r => r.path === '/'), host).toBe(true)
         }
     })

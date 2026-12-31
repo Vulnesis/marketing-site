@@ -14,6 +14,7 @@ and host:
 | Guardian | siem.vulnes.is |
 | Package Firewall | package-firewall.vulnes.is |
 | AI Firewall | ai-firewall.vulnes.is |
+| Access Broker | access-broker.vulnes.is |
 
 Account pages (sign-in, billing, members), the free Community pages (Lookup,
 Exploit Database, Registry) and the vulnerability record pages (`/vdb/<id>`)

@@ -1,7 +1,7 @@
-// The paid add-ons and what they unlock. Three are Stripe subscriptions held in
-// vdb-site's AddonSubscription table (Package Firewall, Guardian Intel+, Deeper malware analysis);
-// Guardian is sold in packs by the Guardian Worker and is listed here for its
-// copy only. `plan-feature-addons.json` is the byte copy of vdb-site's
+// The paid add-ons and what they unlock. Four are Stripe subscriptions held in
+// vdb-site's AddonSubscription table (Package Firewall, Guardian Intel+, Deeper malware analysis,
+// Access Broker). Guardian is sold in packs by the Guardian Worker and is listed
+// here for its copy only. `plan-feature-addons.json` is the byte copy of vdb-site's
 // feature-to-add-on map, pinned by a test on each side.
 //
 // The page only displays what `GET /v1/billing/addons` says (useAddons.ts):
@@ -10,12 +10,12 @@
 import featureAddons from './plan-feature-addons.json'
 
 /** The add-ons that are an AddonSubscription row. */
-export type AddonKind = 'package_firewall' | 'soc_intelligence' | 'malscan_detonation'
+export type AddonKind = 'package_firewall' | 'soc_intelligence' | 'malscan_detonation' | 'access_broker'
 
 /** Every add-on the console sells, Guardian included. */
 export type AddonId = AddonKind | 'guardian'
 
-export const ADDON_KINDS: AddonKind[] = ['package_firewall', 'soc_intelligence', 'malscan_detonation']
+export const ADDON_KINDS: AddonKind[] = ['package_firewall', 'soc_intelligence', 'malscan_detonation', 'access_broker']
 
 export const ADDONS_ANCHOR = '/resolve/billing#addons'
 
@@ -37,6 +37,9 @@ export interface AddonInfo {
 
     /** The words in front of the price when it is not flat. */
     pricePrefix?: string
+
+    /** What one price buys a month of, when it is billed by use and not flat. */
+    per?: string
 }
 
 export const ADDONS: Record<AddonId, AddonInfo> = {
@@ -58,6 +61,13 @@ export const ADDONS: Record<AddonId, AddonInfo> = {
         priceCents: 6500,
         unlocks: 'Runs files you submit, away from your systems, to see what they do. 500 files a month.',
     },
+    access_broker: {
+        id: 'access_broker',
+        label: 'Access Broker',
+        priceCents: 700,
+        per: 'active identity',
+        unlocks: 'A sign-in, a check and a log in front of your apps and APIs. Billed after use, for each person or machine that signed in and was let through in the month.',
+    },
     guardian: {
         id: 'guardian',
         label: 'Guardian',
@@ -70,11 +80,11 @@ export const ADDONS: Record<AddonId, AddonInfo> = {
 /** "$125": whole dollars, as the add-ons are priced. */
 export const addonPriceWords = (id: AddonId): string => `$${Math.round(ADDONS[id].priceCents / 100).toLocaleString('en-US')}`
 
-/** "$125 / mo", with "From" in front when the price is the smallest pack. */
+/** "$125 / mo", with "From" in front when the price is the smallest pack, or "$7 per active identity / mo". */
 export const addonPriceLine = (id: AddonId): string => {
     const a = ADDONS[id]
 
-    return `${a.pricePrefix ? `${a.pricePrefix} ` : ''}${addonPriceWords(id)} / mo`
+    return `${a.pricePrefix ? `${a.pricePrefix} ` : ''}${addonPriceWords(id)}${a.per ? ` per ${a.per}` : ''} / mo`
 }
 
 export const isAddonId = (v: string | null | undefined): v is AddonId => !!v && v in ADDONS

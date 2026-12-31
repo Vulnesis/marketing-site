@@ -73,6 +73,11 @@ describe('add-on catalogue', () => {
         expect(addonPriceLine('guardian')).toBe('From $599 / mo')
     })
 
+    it('prices Access Broker at $7 a month for each active identity', () => {
+        expect(ADDONS.access_broker.priceCents).toBe(700)
+        expect(addonPriceLine('access_broker')).toBe('$7 per active identity / mo')
+    })
+
     it('says what each unlocks', () => {
         expect(ADDONS.package_firewall.unlocks).toBe('Unlocks every registry beyond pkg.go.dev API and AUR.')
         expect(ADDONS.soc_intelligence.unlocks).toBe('Detection rules feeds, sensor provisioning and attack surface.')

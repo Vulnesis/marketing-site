@@ -102,6 +102,7 @@ export const pages: Record<string, PageLoader> = {
     "/features/secrets-scanning": () => import('@/pages/features/secrets-scanning.vue'),
     "/features/package-firewall": () => import('@/pages/features/package-firewall.vue'),
     "/features/ai-firewall": () => import('@/pages/features/ai-firewall.vue'),
+    "/features/access-broker": () => import('@/pages/features/access-broker.vue'),
     "/features/keleustes-sandbox": () => import('@/pages/features/keleustes-sandbox.vue'),
     "/features/keleustes": () => import('@/pages/features/keleustes.vue'),
     "/features/software-factory": () => import('@/pages/features/software-factory.vue'),
