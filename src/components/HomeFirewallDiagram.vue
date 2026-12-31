@@ -320,7 +320,7 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
         </svg>
 
         <figcaption class="hfw__caption">
-            Two proxies, one policy story: the AI Firewall governs every LLM call, the Package Firewall
+            Two proxies, one policy story: AI Firewall governs every LLM call, Package Firewall
             refuses a bad dependency before it is ever downloaded.
         </figcaption>
     </figure>

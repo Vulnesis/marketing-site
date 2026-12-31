@@ -8,6 +8,7 @@ import SfShots from '@/components/software-factory/sf-shots.vue'
 import ShShot from '@/components/safe-patching/sh-shot.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import { CLI_AGENT_SURFACE, EDITOR_SURFACE, MCP_SURFACE, PIX_SURFACE } from '@shared/agent-surface'
+import { AI_FIREWALL_PROVIDERS } from '@shared/ai-features-copy'
 import { DOCS } from '@shared/docs-links'
 import { BELAI_BUILTIN_COUNTS } from '@shared/belai-builtins'
 import { useGA4 } from '@shared/ga4-client'
@@ -57,6 +58,7 @@ const shot = (file: string): string => `https://vulnes.is/marketing/images/${fil
 const riskStrategyScreenshot = shot('risk-strategy-spot-v2-light.webp')
 const euCraReportScreenshot = shot('eu-cra-overview-spot-light.webp')
 const scannerCoverageScreenshot = shot('coverage-overview-spot-light.webp')
+const accessBrokerScreenshot = shot('access-broker-my-apps-spot-light.webp')
 const reachabilityScreenshot = shot('reachability-finding-spot-light.webp')
 
 const heroTick = ref(0)
@@ -285,30 +287,54 @@ const whyNowQuotes: WhyNowQuote[] = [
     { tag: '04 · reporting', text: 'Leadership needs clear metrics, but our data is scattered across systems.', anchor: '#reports', arrow: '↑' },
 ]
 
-interface SocSignalStep {
-    label: string
-    detail: string
-}
-
-const socSignalSteps: SocSignalStep[] = [
-    { label: 'Ingest · STIX 2.1 malware feeds', detail: 'Per-ecosystem DNS, URL and package indicators, published with sha256 sidecars for SIEM, CTI, EDR and firewall workflows.' },
-    { label: 'Mitigate · YARA, Suricata and Snort', detail: 'Deploy detection coverage when no vendor patch or safe package version exists yet.' },
-    { label: 'Validate · Exploit payload evidence', detail: 'Use known payloads to confirm controls alert, block or contain the path they claim to cover.' },
+// One request on its way through Access Broker.
+const brokerChecks = [
+    { label: 'Address', value: 'On no deny list' },
+    { label: 'Caller', value: 'Jo, signed in with OpenID Connect' },
+    { label: 'Authorisation', value: 'wiki-readers allows it' },
 ]
 
-interface SocCapability {
-    title: string
-    description: string
+const brokerPoints: TitledText[] = [
+    { title: 'Sign in the way you already do', description: 'OpenID Connect, SAML, Tailscale or an SSH key. People and programs both get a name.' },
+    { title: 'Refused? Ask on the same page', description: 'An owner sees the request and every check behind it, then approves for a time or for good.' },
+    { title: 'Each decision is in the log', description: 'Who asked, what was checked, which authorisation decided and which secret was attached. Never the secret itself.' },
+]
+
+// Malscan, part by part. `route` is a page of this site, `docs` a page of the docs.
+interface MalscanPart extends TitledText {
+    route?: string
+    docs?: string
+}
+
+const malscanParts: MalscanPart[] = [
+    { title: 'Scan what is installed', description: 'On a laptop or in CI, over the install directories of eleven ecosystems. No sign-in needed.', docs: DOCS.malwareQuickstart },
+    { title: 'Submit a file', description: 'An attachment, a vendor\'s install script, or a package you have not installed yet.', docs: DOCS.malwareSubmitFile },
+    { title: 'Deeper analysis', description: 'An add-on that runs a submitted file away from your systems and lists what it did.', route: '/pricing' },
+    { title: 'Verdicts', description: 'Confirm a detection or mark it a false positive, and see how far your decision reaches.', docs: DOCS.malwareVerdicts },
+    { title: 'Hunt', description: 'Look for one package, checksum, address or actor everywhere there is data for you.', route: '/features/malscan' },
+    { title: 'Exposed and removals', description: 'Which repositories and hosts still hold it, and what a later scan shows as gone.', route: '/features/malscan' },
+]
+
+interface SocCapability extends TitledText {
     route: string
 }
 
 const socCapabilities: SocCapability[] = [
-    { title: 'Malware STIX feeds', description: 'STIX bundles for CTI platforms, SIEM enrichment, EDR blocklists and network controls.', route: '/integrations/stix' },
     { title: 'No-patch detection rules', description: 'YARA plus Suricata/Snort rules for vulnerable software that cannot be patched today.', route: '/features/countermeasures' },
     { title: 'Exploit payload validation', description: 'Verify IDS, IPS, WAF, EDR and detection-control effectiveness with mapped payloads.', route: '/resolve/exploit-database' },
-    { title: 'Malscan on-device checks', description: 'Find malicious scripts and known-bad packages already on disk.', route: '/features/malscan' },
-    { title: 'Package Firewall coverage', description: `Bad packages refused at download, across ${firewallEcosystemCount} registries.`, route: '/features/package-firewall' },
     { title: 'End-of-life visibility', description: 'Unsupported runtimes and software surfaced as their own queue.', route: '/resolve/eol-software' },
+]
+
+const onpremFacts: TitledText[] = [
+    { title: 'Two ways to install', description: 'Fork our single-host reference deployment, or run the images with your own tooling.' },
+    { title: 'Included in Enterprise', description: 'The Self-hosted licence comes with Enterprise. On another plan, ask for a quote.' },
+    { title: 'What stays hosted', description: 'The Resolve web app, Software Factory and Guardian are not part of On-Prem.' },
+]
+
+const onpremOptions: TitledText[] = [
+    { title: 'Package Firewall', description: 'Optional. Managed by command or policy file.' },
+    { title: 'AI Firewall', description: 'Optional. Managed by command or policy file.' },
+    { title: 'Your own AI endpoints', description: 'Optional. AI features stay off without them.' },
 ]
 
 const enterprisePillars: TitledText[] = [
@@ -647,39 +673,108 @@ onUnmounted(() => {
             <div class="hm-wrap">
                 <div class="hm-fw-panel reveal-on-scroll">
                     <div class="hm-fw-panel__head">
-                        <span class="hm-ey hm-ey--mint">Two firewalls · one control plane</span>
+                        <span class="hm-ey hm-ey--mint">Package Firewall and AI Firewall</span>
                         <h2 class="hm-h2 hm-h2--on-dark">Governed before it ever reaches your build</h2>
                         <p class="hm-lede hm-lede--on-dark">
-                            The same policy point sits in front of every LLM call your teams make and every
-                            dependency they install, so a refusal happens at the proxy rather than in a report
-                            written afterwards.
+                            Package Firewall stands in front of every dependency your teams install. AI Firewall
+                            stands in front of every LLM call they make. Both refuse at the proxy, under one control
+                            plane, rather than in a report written afterwards.
                         </p>
                     </div>
                     <HomeFirewallDiagram />
                     <div class="hm-fw-panel__row">
-                        <pre class="hm-term" aria-label="An npm install of a blocked version refused with status 428"><code><span class="hm-term__dim"># Pin a blocked version and the answer is a semantic status:
-# 423 malware · 426 vulnerable · 425 cooldown · 428 bad actor</span>
-<span class="hm-term__prompt">$</span> npm install @example/telemetry-client@2.4.0
-<span class="hm-term__err">npm error code E428</span>
-<span class="hm-term__err">npm error 428 Precondition Required</span>
-<span class="hm-term__dim"># Refused before the tarball downloads, so no postinstall
-# script ever runs on the build agent.</span></code></pre>
                         <div class="hm-fw-panel__copy">
-                            <span class="hm-pill hm-pill--mint">Add-on · Package Firewall</span>
-                            <h3 class="hm-h3 hm-h3--on-dark">Prevention, not another finding</h3>
+                            <h3 class="hm-h3 hm-h3--lg hm-h3--on-dark">Package Firewall</h3>
+                            <p class="hm-fw-panel__line">Prevention, not another finding</p>
                             <p class="hm-body hm-body--on-dark">
-                                A scanner tells you the malicious package is installed. The firewall means it never was.
-                                One policy engine sits in front of {{ firewallEcosystemCount }} package registries and the
-                                pkg.go.dev API, from npm and PyPI through Debian and RPM to OCI images, Helm charts and
-                                Terraform modules. Every refusal names its reason in the status code and the body. The pkg.go.dev API and AUR are free on every plan; every other registry is the Package Firewall add-on.
+                                A scanner tells you the malicious package is installed. Package Firewall means it never
+                                was. One policy engine sits in front of {{ firewallEcosystemCount }} package registries and the
+                                pkg.go.dev API, and every refusal names its reason. The pkg.go.dev API and AUR are free on
+                                every plan; every other registry is an add-on.
                             </p>
                             <div class="hm-actions">
-                                <RouterLink to="/features/package-firewall" class="hm-lk hm-lk--mint" @click="trackLink('package_firewall', 'firewalls')">Set up the firewall</RouterLink>
-                                <RouterLink to="/features/ai-firewall" class="hm-lk hm-lk--mint" @click="trackLink('ai_firewall', 'firewalls')">Explore the AI Firewall</RouterLink>
-                                <RouterLink to="/features/community" class="hm-lk hm-lk--mint" @click="trackLink('community', 'firewalls')">What's free</RouterLink>
-                                <a :href="DOCS.packageFirewall" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" @click="trackLink('docs_package_firewall', 'firewalls')">Package Firewall docs</a>
-                                <a :href="DOCS.aiFirewall" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" @click="trackLink('docs_ai_firewall', 'firewalls')">AI Firewall docs</a>
+                                <RouterLink to="/features/package-firewall" class="hm-lk hm-lk--mint" @click="trackLink('package_firewall', 'firewalls')">Explore Package Firewall</RouterLink>
+                                <RouterLink to="/pricing" class="hm-lk hm-lk--mint" @click="trackLink('pricing', 'firewalls')">Pricing</RouterLink>
+                                <a :href="DOCS.packageFirewall" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" aria-label="Package Firewall docs" @click="trackLink('docs_package_firewall', 'firewalls')">Docs</a>
                             </div>
+                            <pre class="hm-term" aria-label="An npm install of a blocked version, refused with status 428"><code><span class="hm-term__prompt">$</span> npm install @example/telemetry-client@2.4.0
+<span class="hm-term__err">npm error code E428</span>
+<span class="hm-term__err">npm error 428 Precondition Required</span>
+<span class="hm-term__dim"># Refused before the tarball downloads,
+# so no postinstall script ever runs.</span></code></pre>
+                        </div>
+                        <div class="hm-fw-panel__copy">
+                            <h3 class="hm-h3 hm-h3--lg hm-h3--on-dark">AI Firewall</h3>
+                            <p class="hm-fw-panel__line">One gateway for every model your teams call</p>
+                            <p class="hm-body hm-body--on-dark">
+                                Your apps and coding agents carry one Vulnesis key. AI Firewall checks the provider, the
+                                model, the content and the agent tools, then adds your own provider key from the vault.
+                                The gateway and the key vault are free on every plan, across {{ AI_FIREWALL_PROVIDERS }} providers.
+                                Policy comes with Pro, and guardrails with Business.
+                            </p>
+                            <div class="hm-actions">
+                                <RouterLink to="/features/ai-firewall" class="hm-lk hm-lk--mint" @click="trackLink('ai_firewall', 'firewalls')">Explore AI Firewall</RouterLink>
+                                <RouterLink to="/pricing" class="hm-lk hm-lk--mint" @click="trackLink('pricing', 'firewalls')">Pricing</RouterLink>
+                                <a :href="DOCS.aiFirewall" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" aria-label="AI Firewall docs" @click="trackLink('docs_ai_firewall', 'firewalls')">Docs</a>
+                            </div>
+                            <pre class="hm-term" aria-label="A prompt with a private key in it, refused with status 403"><code><span class="hm-term__prompt">$</span> curl guardrails.vulnes.is/openai/$ORG/v1/chat/completions …
+<span class="hm-term__err">HTTP 403  policy_violation</span>
+<span class="hm-term__err">code        request_blocked</span>
+<span class="hm-term__err">blocked_by  Private key material</span>
+<span class="hm-term__dim"># The prompt never reaches the provider.</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Access Broker -->
+        <section id="access-broker" class="hm-section hm-section--flush-top">
+            <div class="hm-wrap">
+                <span class="hm-ey hm-ey--strong reveal-on-scroll">Access Broker</span>
+                <h2 class="hm-h2 hm-h2--broker reveal-on-scroll">Let callers in without giving them the secret</h2>
+                <p class="hm-lede reveal-on-scroll">
+                    Put Access Broker in front of a web app or an API. It finds out who is calling, checks that they may
+                    make this request, and attaches the app's secret on the way through. There is nothing to install on
+                    the client.
+                </p>
+                <div class="hm-actions reveal-on-scroll">
+                    <RouterLink to="/features/access-broker" class="hm-btn hm-btn--ink" @click="trackLink('access_broker', 'access_broker')">Explore Access Broker</RouterLink>
+                    <a :href="DOCS.accessBroker" target="_blank" rel="noopener noreferrer" class="hm-lk" aria-label="Access Broker docs" @click="trackLink('docs_access_broker', 'access_broker')">Docs</a>
+                </div>
+                <div class="hm-flow reveal-on-scroll" role="group" aria-label="One request through Access Broker">
+                    <div class="hm-flow__box">
+                        <h3 class="hm-item-title">The caller sends</h3>
+                        <code class="hm-flow__code">GET wiki-acme.vulnesis.com/pages/1</code>
+                        <span class="hm-item-desc">Without the app's secret</span>
+                    </div>
+                    <svg class="hm-flow__arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10H26M18 3l8 7-8 7" /></svg>
+                    <div class="hm-flow__box hm-flow__box--ink">
+                        <h3 class="hm-item-title hm-flow__title">Access Broker checks</h3>
+                        <dl class="hm-flow__checks">
+                            <div v-for="c in brokerChecks" :key="c.label">
+                                <dt>{{ c.label }}</dt>
+                                <dd>{{ c.value }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <svg class="hm-flow__arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10H26M18 3l8 7-8 7" /></svg>
+                    <div class="hm-flow__box">
+                        <h3 class="hm-item-title">Your app gets</h3>
+                        <code class="hm-flow__code">GET wiki.example.com/pages/1</code>
+                        <code class="hm-flow__code hm-flow__code--added">Authorization: Bearer ••••••••</code>
+                        <span class="hm-item-desc">Attached from your secrets vault</span>
+                    </div>
+                </div>
+                <div class="hm-split hm-broker">
+                    <div class="hm-frame hm-broker__shot reveal-on-scroll">
+                        <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">access-broker.vulnes.is</span></div>
+                        <img v-zoom-image :src="accessBrokerScreenshot" alt="My apps in Access Broker: five apps that are ready to open, a connection check, and three more apps the person can ask for" loading="lazy" width="2400" height="1692">
+                    </div>
+                    <div class="hm-broker__points reveal-on-scroll">
+                        <div v-for="p in brokerPoints" :key="p.title" class="hm-ruled">
+                            <h3 class="hm-item-title">{{ p.title }}</h3>
+                            <p class="hm-item-desc">{{ p.description }}</p>
                         </div>
                     </div>
                 </div>
@@ -955,30 +1050,69 @@ onUnmounted(() => {
             </div>
         </section>
 
-        <!-- 11. SOC operations: no-patch detection and control validation -->
-        <section id="soc" class="hm-section">
+        <!-- 11. Malscan, the whole product -->
+        <section id="malscan" class="hm-section">
             <div class="hm-wrap">
-                <div class="hm-split hm-split--top">
+                <div class="hm-split">
                     <div class="hm-split__text">
-                        <span class="hm-ey hm-ey--strong reveal-on-scroll">SOC operations</span>
-                        <h2 class="hm-h2 reveal-on-scroll">Turn vulnerability intelligence into controls the SOC can run today</h2>
+                        <span class="hm-ey hm-ey--strong reveal-on-scroll">Malscan</span>
+                        <h2 class="hm-h2 hm-h2--balance reveal-on-scroll">Find the malware that is already installed</h2>
                         <p class="hm-lede reveal-on-scroll">
-                            When a patch is missing, risky, or waiting on a maintenance window, VDB intelligence still
-                            gives analysts something concrete to deploy and validate.
+                            A package name says what you asked for. The files on disk say what arrived. Malscan reads
+                            those files for hostile install scripts, known-bad hosts and known-bad hashes, and fails the
+                            build when a package is malicious.
                         </p>
                         <div class="hm-actions reveal-on-scroll">
-                            <RouterLink to="/pricing" class="hm-btn hm-btn--ink" @click="trackLink('pricing', 'soc')">Pricing</RouterLink>
-                            <RouterLink to="/integrations/stix" class="hm-lk" @click="trackLink('stix_feeds', 'soc')">Browse the malware STIX feeds</RouterLink>
+                            <RouterLink to="/features/malscan" class="hm-btn hm-btn--ink" @click="trackLink('malscan', 'malscan')">Explore Malscan</RouterLink>
+                            <RouterLink to="/pricing" class="hm-lk" @click="trackLink('pricing', 'malscan')">Pricing</RouterLink>
+                            <a :href="DOCS.malware" target="_blank" rel="noopener noreferrer" class="hm-lk" aria-label="Malscan docs" @click="trackLink('docs_malscan', 'malscan')">Docs</a>
                         </div>
                     </div>
-                    <div class="hm-soc-flow hm-split__text reveal-on-scroll" aria-label="SOC intelligence workflow">
-                        <div v-for="step in socSignalSteps" :key="step.label" class="hm-soc-flow__row">
-                            <span class="hm-soc-flow__label">{{ step.label }}</span>
-                            <span class="hm-soc-flow__detail">{{ step.detail }}</span>
-                        </div>
+                    <pre class="hm-term hm-split__text reveal-on-scroll" aria-label="A Malscan report that names one malicious npm package"><code><span class="hm-term__prompt">$</span> vulnesis malscan
+
+<span class="hm-term__err">✖ MALWARE in 1 package</span>
+  1 malicious · 1 suspicious · 1,246 clean
+
+<span class="hm-term__err">◆ CRITICAL</span>  npm  event-stream-helper
+  runs code on install
+    <span class="hm-term__dim">package.json:8</span>   "postinstall": "node lib/setup.js"
+  contacts a known-bad host
+    <span class="hm-term__dim">lib/setup.js:41</span>  fetch('https://cdn-update[.]top/s')
+
+<span class="hm-term__dim"># Exit status 1: the build stops here.</span></code></pre>
+                </div>
+                <div class="hm-g3 hm-ruled-grid reveal-on-scroll">
+                    <component
+                        :is="part.docs ? 'a' : 'RouterLink'"
+                        v-for="part in malscanParts"
+                        :key="part.title"
+                        v-bind="part.docs ? { href: part.docs, target: '_blank', rel: 'noopener noreferrer' } : { to: part.route }"
+                        class="hm-ruled-link"
+                        @click="trackLink(part.title, 'malscan')"
+                    >
+                        <span class="hm-item-title">{{ part.title }}</span>
+                        <span class="hm-item-desc">{{ part.description }}</span>
+                    </component>
+                </div>
+                <div class="hm-malscan-feeds reveal-on-scroll">
+                    <p>
+                        Use the same intelligence elsewhere: as STIX 2.1 feeds in your SIEM, EDR and network controls, or in
+                        Package Firewall, which refuses the package before it installs.
+                    </p>
+                    <div class="hm-malscan-feeds__links">
+                        <RouterLink to="/integrations/stix" @click="trackLink('stix_feeds', 'malscan')">Malware STIX feeds</RouterLink>
+                        <RouterLink to="/features/package-firewall" @click="trackLink('package_firewall', 'malscan')">Package Firewall</RouterLink>
                     </div>
                 </div>
-                <div class="hm-g3 hm-soc-links reveal-on-scroll">
+            </div>
+        </section>
+
+        <!-- SOC operations: what the vulnerability data gives analysts besides malware -->
+        <section id="soc" class="hm-section hm-section--flush-top">
+            <div class="hm-wrap">
+                <span class="hm-ey hm-ey--strong reveal-on-scroll">SOC operations</span>
+                <h2 class="hm-h2 hm-h2--sm hm-h2--narrow reveal-on-scroll">Something to deploy when there is no patch</h2>
+                <div class="hm-g3 hm-ruled-grid reveal-on-scroll">
                     <RouterLink
                         v-for="cap in socCapabilities"
                         :key="cap.title"
@@ -1123,6 +1257,49 @@ onUnmounted(() => {
                     class="hm-lk hm-lk--spaced reveal-on-scroll"
                     @click="ga4.trackInteraction('mission_link_click', 'navigation', 'homepage_together')"
                 >Why we build it this way</RouterLink>
+            </div>
+        </section>
+
+        <!-- On-Prem: the data platform on the customer's own Kubernetes -->
+        <section id="on-prem" class="hm-section hm-section--ink hm-dark">
+            <div class="hm-wrap">
+                <span class="hm-ey hm-ey--mint reveal-on-scroll">Vulnesis On-Prem</span>
+                <h2 class="hm-h2 hm-h2--on-dark hm-h2--onprem reveal-on-scroll">Our vulnerability database, on your own Kubernetes</h2>
+                <p class="hm-lede hm-lede--on-dark reveal-on-scroll">
+                    Run the data platform behind Vulnesis inside your network. It collects from the publishers directly,
+                    stores everything on your disks, and answers on your domain with keys you issue. Nothing at runtime
+                    calls a Vulnesis service.
+                </p>
+                <div class="hm-actions reveal-on-scroll">
+                    <RouterLink to="/pricing" class="hm-btn hm-btn--sand" @click="trackLink('pricing', 'on_prem')">Ask for a quote</RouterLink>
+                    <a :href="DOCS.onprem" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" @click="trackLink('docs_onprem', 'on_prem')">On-prem docs</a>
+                    <a :href="DOCS.onpremHardware" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" @click="trackLink('docs_onprem_hardware', 'on_prem')">Hardware</a>
+                </div>
+                <div class="hm-onprem reveal-on-scroll" role="group" aria-label="What runs in your infrastructure">
+                    <span class="hm-ey hm-ey--mint">Your infrastructure</span>
+                    <div class="hm-flow">
+                        <div class="hm-onprem__node"><h3 class="hm-item-title hm-item-title--on-dark">Processors</h3><p class="hm-item-desc hm-item-desc--on-dark">One image for each source. Choose which ones run, and when.</p></div>
+                        <svg class="hm-flow__arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10H26M18 3l8 7-8 7" /></svg>
+                        <div class="hm-onprem__stores">
+                            <div class="hm-onprem__node"><h3 class="hm-item-title hm-item-title--on-dark">Postgres</h3><p class="hm-item-desc hm-item-desc--on-dark">Vulnerabilities, exploits, packages and scores</p></div>
+                            <div class="hm-onprem__node"><h3 class="hm-item-title hm-item-title--on-dark">Object store</h3><p class="hm-item-desc hm-item-desc--on-dark">The upstream files, as they were fetched</p></div>
+                        </div>
+                        <svg class="hm-flow__arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10H26M18 3l8 7-8 7" /></svg>
+                        <div class="hm-onprem__node"><h3 class="hm-item-title hm-item-title--on-dark">VDB API</h3><p class="hm-item-desc hm-item-desc--on-dark">Your domain and your keys, for the Vulnesis CLI and your own tools</p></div>
+                    </div>
+                    <div class="hm-g3 hm-onprem__options">
+                        <div v-for="o in onpremOptions" :key="o.title" class="hm-onprem__node hm-onprem__node--option">
+                            <h3 class="hm-item-title hm-item-title--on-dark">{{ o.title }}</h3>
+                            <p class="hm-item-desc hm-item-desc--on-dark">{{ o.description }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hm-g3 hm-ruled-grid reveal-on-scroll">
+                    <div v-for="x in onpremFacts" :key="x.title" class="hm-ruled hm-ruled--on-dark">
+                        <h3 class="hm-item-title hm-item-title--on-dark">{{ x.title }}</h3>
+                        <p class="hm-item-desc hm-item-desc--on-dark">{{ x.description }}</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -2011,17 +2188,32 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
 
 .hm-fw-panel__row {
     display: flex;
-    gap: 32px;
+    gap: 56px;
     align-items: stretch;
     margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid color-mix(in srgb, var(--vx-bone) 14%, transparent);
 }
 
 .hm-fw-panel__copy {
     flex: 1 1 0;
     min-width: 0;
 
-    .hm-h3 { margin-top: 14px; }
-    .hm-actions { margin-top: 20px; gap: 18px; }
+    display: flex;
+    flex-direction: column;
+
+    .hm-h3 { margin: 0; }
+    .hm-actions { margin: 20px 0 24px; gap: 14px 24px; }
+
+    // Both answers sit on one line, however long the copy above them is.
+    .hm-term { flex: 0 0 auto; margin-top: auto; }
+}
+
+.hm-fw-panel__line {
+    margin: 14px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--vx-cream);
 }
 
 .hm-term {
@@ -2045,6 +2237,92 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
 .hm-term__dim { color: color-mix(in srgb, var(--vx-bone) 50%, transparent); }
 .hm-term__prompt { color: var(--vx-mint); }
 .hm-term__err { color: var(--vx-coral); }
+
+// One request or one data path, left to right; top to bottom when narrow. Shared by
+// Access Broker and On-Prem.
+.hm-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.15fr) 28px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+
+.hm-flow__arrow {
+    display: block;
+    width: 28px;
+    height: 20px;
+    margin: 0 auto;
+    color: $mint-on-light;
+
+    path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+    .hm-dark & { color: var(--vx-mint); }
+}
+
+.hm-flow__box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border-radius: 14px;
+    background: var(--vx-white);
+    border: 1px solid $hair;
+
+    &--ink { background: var(--vx-ink); border-color: var(--vx-ink); color: var(--vx-bone); }
+}
+
+.hm-flow__title { color: var(--vx-mint); }
+
+.hm-flow__code {
+    padding: 0;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--vx-ink);
+    overflow-wrap: anywhere;
+
+    &--added { padding: 6px 8px; border-radius: 6px; background: var(--vx-sand); }
+}
+
+.hm-flow__checks {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+
+    div {
+        display: grid;
+        grid-template-columns: 16px 104px minmax(0, 1fr);
+        gap: 8px;
+
+        &::before { content: '\2713' / ''; color: var(--vx-mint); }
+    }
+
+    dt { color: var(--vx-fg-on-dark-soft); }
+    dd { margin: 0; }
+}
+
+// Access Broker
+.hm-h2--broker { max-width: 24ch; text-wrap: balance; }
+#access-broker .hm-flow { margin-top: 56px; }
+.hm-broker { margin-top: 56px; }
+.hm-broker__shot { flex: 1.7 1 0; min-width: 0; }
+
+.hm-broker__points {
+    display: grid;
+    flex: 1 1 0;
+    gap: 28px;
+    min-width: 0;
+}
+
+.hm-ruled {
+    padding-top: 14px;
+    border-top: 2px solid var(--vx-ink);
+
+    &--on-dark { border-top: 1px solid color-mix(in srgb, var(--vx-bone) 40%, transparent); }
+}
 
 // 4. Categories
 .hm-categories__intro { flex: 0 1 400px; min-width: 0; }
@@ -2395,39 +2673,26 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     color: var(--vx-mint);
 }
 
-// 11. SOC
-.hm-soc-flow {
+// 11. Malscan and SOC
+.hm-h2--balance { text-wrap: balance; }
+.hm-ruled-grid { margin-top: 48px; row-gap: 32px; }
+
+.hm-malscan-feeds {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 18px;
-    border-radius: 18px;
-    background: var(--vx-ink);
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 48px;
+    padding: 24px 28px;
+    border-radius: 14px;
+    background: var(--vx-sand);
+
+    p { max-width: 62ch; margin: 0; font-size: 16px; line-height: 1.55; }
+    a { font-size: 15px; font-weight: 600; color: var(--vx-ink); text-decoration: underline; }
 }
 
-.hm-soc-flow__row {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 14px 16px;
-    border-radius: 10px;
-    background: var(--vx-ink-2);
-}
-
-.hm-soc-flow__label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    color: var(--vx-mint);
-}
-
-.hm-soc-flow__detail {
-    font-size: 14px;
-    line-height: 1.5;
-    color: $on-dark-body;
-}
-
-.hm-soc-links { margin-top: 40px; }
+.hm-malscan-feeds__links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 
 .hm-ruled-link {
     display: block;
@@ -2609,6 +2874,33 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     .hm-lede + .hm-lede { margin-top: 14px; }
 }
 
+// On-Prem
+.hm-h2--onprem { max-width: 22ch; text-wrap: balance; }
+
+.hm-onprem {
+    display: grid;
+    gap: 24px;
+    margin-top: 56px;
+    padding: 32px;
+    border: 1px solid var(--vx-mint-40);
+    border-radius: 18px;
+}
+
+.hm-onprem__stores { display: grid; gap: 12px; }
+.hm-onprem__options { gap: 12px; }
+
+.hm-onprem__node {
+    padding: 16px 18px;
+    border: 1px solid color-mix(in srgb, var(--vx-bone) 20%, transparent);
+    border-radius: 10px;
+    background: var(--vx-ink-2);
+
+    &--option {
+        background: transparent;
+        border: 1px dashed color-mix(in srgb, var(--vx-bone) 40%, transparent);
+    }
+}
+
 // 17. FAQ
 .hm-faq { margin-top: 36px; gap: 28px 48px; }
 
@@ -2655,7 +2947,14 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     }
 
     .hm-categories__intro,
-    .hm-install { flex-basis: auto; }
+    .hm-broker__shot,
+    .hm-broker__points,
+    .hm-split > .hm-term,
+    .hm-fw-panel__copy,
+    .hm-install { flex: 0 1 auto; }
+
+    .hm-flow { grid-template-columns: minmax(0, 1fr); }
+    .hm-flow__arrow { transform: rotate(90deg); }
 
     .hm-g3,
     .hm-g4,
@@ -2707,6 +3006,7 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
 
     .hm-fw-panel { padding: 40px 20px; border-radius: 16px; }
     .hm-sand-panel { padding: 28px 20px; }
+    .hm-onprem { padding: 18px; }
 
     .hm-categories__row { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
     .hm-categories__abbr { font-size: 30px; }
