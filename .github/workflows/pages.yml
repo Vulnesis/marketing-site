@@ -69,3 +69,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
+
+  # Tells Bing, Yandex and the other IndexNow engines about our pages, after the
+  # new files are live. A search engine that is down does not fail the deploy.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Submit the pages
+        run: node scripts/seo-indexnow.mjs

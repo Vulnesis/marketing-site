@@ -3,7 +3,7 @@
 // shot. Google does not consume IndexNow; it discovers /sitemap.xml via robots.txt.
 //
 // Run:  node scripts/seo-indexnow.mjs [--dry-run]
-// Wired into `yarn deploy` (immediacy) and .github/workflows/seo.yml (daily cron).
+// Runs after every deploy: the indexnow job in .github/workflows/pages.yml.
 //
 // The IndexNow key is PUBLIC by design — it is hosted at /<KEY>.txt as the ownership
 // proof, so there is no secret here. KEY below MUST match public/<KEY>.txt.
@@ -53,12 +53,27 @@ function verifyKeyFile() {
     if (contents !== KEY) fail(`key file public/${KEY}.txt contents ("${contents}") do not match KEY ("${KEY}")`)
 }
 
-async function fetchSitemapUrls() {
-    const res = await fetch(SITEMAP_URL, { headers: { 'User-Agent': 'vulnetix-indexnow/1.0' } })
-    if (!res.ok) fail(`failed to fetch sitemap ${SITEMAP_URL}: HTTP ${res.status}`)
-    const xml = await res.text()
+async function fetchXml(url) {
+    const res = await fetch(url, { headers: { 'User-Agent': 'vulnesis-indexnow/1.0' } })
+    if (!res.ok) fail(`failed to fetch sitemap ${url}: HTTP ${res.status}`)
 
-    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim())
+    return res.text()
+}
+
+const locsOf = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim())
+
+// The pages a sitemap names. /sitemap.xml is an index of other sitemaps: submitting its own
+// entries would send the addresses of two XML files and none of our pages.
+export async function pageUrls(url, read = fetchXml) {
+    const xml = await read(url)
+    if (!/<sitemapindex[\s>]/.test(xml)) return locsOf(xml)
+    const parts = await Promise.all(locsOf(xml).map(read))
+
+    return [...new Set(parts.flatMap(locsOf))]
+}
+
+async function fetchSitemapUrls() {
+    const locs = await pageUrls(SITEMAP_URL)
     if (locs.length === 0) fail('sitemap contained no <loc> entries')
 
     const kept = []
@@ -130,4 +145,4 @@ async function main() {
     console.log(`[indexnow] done — submitted ${urlList.length} URLs`)
 }
 
-main().catch(e => fail(e?.stack || String(e)))
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(e => fail(e?.stack || String(e)))
