@@ -345,17 +345,32 @@ const agentGates: AgentGate[] = [
     { key: 'onprem_sandbox', product: 'Vulnesis On-Prem', title: 'Untrusted code, sealed off', description: 'The optional sandbox in your own cluster holds no credentials and cannot reach your database. Its one way out is a proxy with your list of hosts.', proof: 'unlisted host → refused before DNS', docs: DOCS.onpremSandbox },
 ]
 
-// One request on its way through Access Broker.
-const brokerChecks = [
-    { label: 'Address', value: 'On no deny list' },
-    { label: 'Caller', value: 'Jo, signed in with OpenID Connect' },
-    { label: 'Authorisation', value: 'wiki-readers allows it' },
-]
+// Each point sits above the console picture that shows it. `picture` is wide, `phone` a
+// closer cut of the same screen.
+interface BrokerPoint extends TitledText {
+    picture: string
+    phone: string
+    size: [number, number]
+    alt: string
+}
 
-const brokerPoints: TitledText[] = [
-    { title: 'Sign in the way you already do', description: 'OpenID Connect, SAML, Tailscale or an SSH key. People and programs both get a name.' },
-    { title: 'Refused? Ask on the same page', description: 'An owner sees the request and every check behind it, then approves for a time or for good.' },
-    { title: 'Each decision is in the log', description: 'Who asked, what was checked, which authorisation decided and which secret was attached. Never the secret itself.' },
+const brokerPoints: BrokerPoint[] = [
+    {
+        title: 'Refused? Ask on the same page',
+        description: 'An owner sees who asks, for what and why, then allows it for a time or for good.',
+        picture: shot('access-broker-request-card-light.webp'),
+        phone: shot('access-broker-request-card-phone-light.webp'),
+        size: [1408, 374],
+        alt: 'An access request: priya@example.com wants Grafana, with their message, why the request was refused, and buttons to look into it, allow it for a time, allow it for good or reject it',
+    },
+    {
+        title: 'Each decision is in the log',
+        description: 'Who asked, which authorisation decided and which secret was attached. Never the secret itself.',
+        picture: shot('access-broker-log-record-light.webp'),
+        phone: shot('access-broker-log-record-phone-light.webp'),
+        size: [1721, 434],
+        alt: 'An opened log record: invoice-sync may use the Billing API because of the authorisation invoice-sync, with the vault entry billing-api-key attached',
+    },
 ]
 
 // Malscan, part by part. `route` is a page of this site, `docs` a page of the docs.
@@ -780,51 +795,37 @@ onUnmounted(() => {
         <!-- Access Broker -->
         <section id="access-broker" class="hm-section hm-section--flush-top">
             <div class="hm-wrap">
-                <span class="hm-ey hm-ey--strong reveal-on-scroll">Access Broker</span>
-                <h2 class="hm-h2 hm-h2--broker reveal-on-scroll">Let callers in without giving them the secret</h2>
-                <p class="hm-lede reveal-on-scroll">
-                    Put Access Broker in front of a web app or an API. It finds out who is calling, checks that they may
-                    make this request, and attaches the app's secret on the way through. There is nothing to install on
-                    the client.
-                </p>
-                <div class="hm-actions reveal-on-scroll">
-                    <RouterLink to="/features/access-broker" class="hm-btn hm-btn--ink" @click="trackLink('access_broker', 'access_broker')">Explore Access Broker</RouterLink>
-                    <a :href="DOCS.accessBroker" target="_blank" rel="noopener noreferrer" class="hm-lk" aria-label="Access Broker docs" @click="trackLink('docs_access_broker', 'access_broker')">Docs</a>
-                </div>
-                <div class="hm-flow reveal-on-scroll" role="group" aria-label="One request through Access Broker">
-                    <div class="hm-flow__box">
-                        <h3 class="hm-item-title">The caller sends</h3>
-                        <code class="hm-flow__code">GET wiki-acme.vulnesis.com/pages/1</code>
-                        <span class="hm-item-desc">Without the app's secret</span>
+                <div class="hm-split hm-split--wide-gap">
+                    <div class="hm-split__text reveal-on-scroll">
+                        <span class="hm-ey hm-ey--strong">Access Broker</span>
+                        <h2 class="hm-h2 hm-h2--broker">Let callers in without giving them the secret</h2>
+                        <p class="hm-lede">
+                            People sign in the way they already do and find their apps on one page. Nobody holds the
+                            app's own password or key, so there is no copy to pass on, and none to change when somebody
+                            leaves.
+                        </p>
+                        <div class="hm-actions">
+                            <RouterLink to="/features/access-broker" class="hm-btn hm-btn--ink" @click="trackLink('access_broker', 'access_broker')">Explore Access Broker</RouterLink>
+                            <a :href="DOCS.accessBroker" target="_blank" rel="noopener noreferrer" class="hm-lk" aria-label="Access Broker docs" @click="trackLink('docs_access_broker', 'access_broker')">Docs</a>
+                        </div>
                     </div>
-                    <svg class="hm-flow__arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10H26M18 3l8 7-8 7" /></svg>
-                    <div class="hm-flow__box hm-flow__box--ink">
-                        <h3 class="hm-item-title hm-flow__title">Access Broker checks</h3>
-                        <dl class="hm-flow__checks">
-                            <div v-for="c in brokerChecks" :key="c.label">
-                                <dt>{{ c.label }}</dt>
-                                <dd>{{ c.value }}</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <svg class="hm-flow__arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10H26M18 3l8 7-8 7" /></svg>
-                    <div class="hm-flow__box">
-                        <h3 class="hm-item-title">Your app gets</h3>
-                        <code class="hm-flow__code">GET wiki.example.com/pages/1</code>
-                        <code class="hm-flow__code hm-flow__code--added">Authorization: Bearer ••••••••</code>
-                        <span class="hm-item-desc">Attached from your secrets vault</span>
+                    <div class="hm-split__media hm-split__media--wide reveal-on-scroll">
+                        <div class="hm-frame">
+                            <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">access-broker.vulnes.is</span></div>
+                            <img v-zoom-image :src="accessBrokerScreenshot" alt="My apps in Access Broker: five apps that are ready to open, a connection check, and three more apps the person can ask for" loading="lazy" width="2400" height="1692">
+                        </div>
                     </div>
                 </div>
-                <div class="hm-split hm-broker">
-                    <div class="hm-frame hm-broker__shot reveal-on-scroll">
-                        <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">access-broker.vulnes.is</span></div>
-                        <img v-zoom-image :src="accessBrokerScreenshot" alt="My apps in Access Broker: five apps that are ready to open, a connection check, and three more apps the person can ask for" loading="lazy" width="2400" height="1692">
-                    </div>
-                    <div class="hm-broker__points reveal-on-scroll">
-                        <div v-for="p in brokerPoints" :key="p.title" class="hm-ruled">
+                <div class="hm-broker reveal-on-scroll">
+                    <div v-for="p in brokerPoints" :key="p.title" class="hm-broker__point">
+                        <div class="hm-ruled">
                             <h3 class="hm-item-title">{{ p.title }}</h3>
                             <p class="hm-item-desc">{{ p.description }}</p>
                         </div>
+                        <picture class="hm-frame hm-broker__shot">
+                            <source media="(max-width: 560px)" :srcset="p.phone">
+                            <img :src="p.picture" :alt="p.alt" loading="lazy" :width="p.size[0]" :height="p.size[1]">
+                        </picture>
                     </div>
                 </div>
             </div>
@@ -2323,8 +2324,7 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
 .hm-term__prompt { color: var(--vx-mint); }
 .hm-term__err { color: var(--vx-coral); }
 
-// One request or one data path, left to right; top to bottom when narrow. Shared by
-// Access Broker and On-Prem.
+// One data path, left to right; top to bottom when narrow.
 .hm-flow {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.15fr) 28px minmax(0, 1fr);
@@ -2344,63 +2344,23 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     .hm-dark & { color: var(--vx-mint); }
 }
 
-.hm-flow__box {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 22px;
-    border-radius: 14px;
-    background: var(--vx-white);
-    border: 1px solid $hair;
-
-    &--ink { background: var(--vx-ink); border-color: var(--vx-ink); color: var(--vx-bone); }
-}
-
-.hm-flow__title { color: var(--vx-mint); }
-
-.hm-flow__code {
-    padding: 0;
-    background: none;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--vx-ink);
-    overflow-wrap: anywhere;
-
-    &--added { padding: 6px 8px; border-radius: 6px; background: var(--vx-sand); }
-}
-
-.hm-flow__checks {
-    display: grid;
-    gap: 12px;
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
-
-    div {
-        display: grid;
-        grid-template-columns: 16px 104px minmax(0, 1fr);
-        gap: 8px;
-
-        &::before { content: '\2713' / ''; color: var(--vx-mint); }
-    }
-
-    dt { color: var(--vx-fg-on-dark-soft); }
-    dd { margin: 0; }
-}
-
 // Access Broker
 .hm-h2--broker { max-width: 24ch; text-wrap: balance; }
-#access-broker .hm-flow { margin-top: 56px; }
-.hm-broker { margin-top: 56px; }
-.hm-broker__shot { flex: 1.7 1 0; min-width: 0; }
-
-.hm-broker__points {
+.hm-broker {
     display: grid;
-    flex: 1 1 0;
-    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 64px;
+}
+
+.hm-broker__point {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
     min-width: 0;
 }
+
+.hm-broker__shot { flex: 1 0 auto; padding: 6px; }
 
 .hm-ruled {
     padding-top: 14px;
@@ -3016,12 +2976,11 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     }
 
     .hm-categories__intro,
-    .hm-broker__shot,
-    .hm-broker__points,
     .hm-split > .hm-term,
     .hm-install { flex: 0 1 auto; }
 
-    .hm-flow { grid-template-columns: minmax(0, 1fr); }
+    .hm-flow,
+    .hm-broker { grid-template-columns: minmax(0, 1fr); }
     .hm-flow__arrow { transform: rotate(90deg); }
 
     .hm-g3,

@@ -128,7 +128,7 @@ const regY = (i: number) => T.regY0 + Math.floor(i / T.cols) * (T.h + T.gapY)
 const brokerClientY = (i: number) => C.brokerY0 + i * C.step
 const appY = (i: number) => T.appY0 + Math.floor(i / T.cols) * (T.h + T.gapY)
 const aiLaneY = (i: number) => 140 + i * 42
-const pkgLaneY = (i: number) => 380 + i * 52
+const pkgLaneY = (i: number) => 390 + i * 52
 
 const brokerLaneY = (i: number) => 614 + i * 52
 
@@ -436,11 +436,6 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
             <text class="hfw__more" x="12" y="1398">your own, over HTTP, WebSocket or gRPC</text>
             </g>
         </svg>
-
-        <figcaption class="hfw__caption">
-            Three proxies, one policy story: AI Firewall governs every LLM call, Package Firewall refuses
-            a bad dependency before it is ever downloaded, and Access Broker checks every request to your own apps.
-        </figcaption>
     </figure>
 </template>
 
@@ -476,7 +471,7 @@ $sans: mk.$sans;
     font-size: 12px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    fill: rgba(255, 255, 255, 0.42);
+    fill: rgba(255, 255, 255, 0.66);
 }
 
 .hfw__node {
@@ -513,7 +508,7 @@ $sans: mk.$sans;
 .hfw__more {
     font-family: $mono;
     font-size: 11px;
-    fill: rgba(255, 255, 255, 0.4);
+    fill: rgba(255, 255, 255, 0.66);
 }
 
 .hfw__slab > rect {
@@ -554,7 +549,7 @@ $sans: mk.$sans;
 .hfw__row-detail {
     font-family: $mono;
     font-size: 10px;
-    fill: rgba(255, 255, 255, 0.45);
+    fill: rgba(255, 255, 255, 0.68);
 }
 
 .hfw__wire {
@@ -586,16 +581,5 @@ $sans: mk.$sans;
 
 @media (prefers-reduced-motion: reduce) {
     .hfw.is-live .hfw__pulse { animation: none; opacity: 0; }
-}
-
-.hfw__caption {
-    margin-top: 1rem;
-    font-family: $sans;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.45);
-    text-align: center;
-    max-width: 680px;
-    margin-inline: auto;
 }
 </style>
