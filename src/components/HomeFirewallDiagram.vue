@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * "Two firewalls, one control plane", the homepage version of the gateway
- * diagram. Both proxies share a policy story, so the homepage shows them in one
+ * Package Firewall, AI Firewall and Access Broker on one control plane, the
+ * homepage version of the gateway diagram. The three proxies share a policy story, so the homepage shows them in one
  * image rather than repeating the per-feature diagrams.
  *
  * The registry count comes from `packageFirewallEcosystems` so it tracks the
@@ -52,6 +52,7 @@ const pkgClients = [
 const aiLane = [
     { title: 'Provider & model policy', detail: 'allow / deny, /v1/models filtered' },
     { title: 'Guardrails & PII redaction', detail: 'RE2 patterns, block · redact · flag' },
+    { title: 'Sealed context', detail: 'nonce + hash, forged blocks stripped' },
     { title: 'BYOK vault', detail: 'KMS ciphertext, 0 prompts logged' },
 ]
 
@@ -60,6 +61,36 @@ const pkgLane = [
     { title: 'CVSS · EPSS · KEV · ESS', detail: 'your floor, exploited-in-the-wild first' },
     { title: 'Cooldown & Safe Harbour', detail: 'the nearest clean version instead' },
 ]
+
+const brokerClients = [
+    { id: 'person', label: 'People in a browser' },
+    { id: 'terminal', label: 'Scripts · CI jobs' },
+    { id: 'service', label: 'Services · agents' },
+]
+
+const brokerLane = [
+    { title: 'Who is calling', detail: 'OpenID Connect, SAML, Tailscale, SSH' },
+    { title: 'Authorisations', detail: 'every request, by method and path' },
+    { title: 'Secret attached', detail: 'from the vault, never held by the caller' },
+]
+
+const brokerApps = [
+    { id: 'window', name: 'Web apps' },
+    { id: 'braces', name: 'APIs' },
+    { id: 'chart', name: 'Dashboards' },
+    { id: 'sliders', name: 'Admin tools' },
+]
+
+// Line icons on a 24 grid: a caller or an app of the customer's own has no brand mark.
+const icons: Record<string, string> = {
+    person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.5 20c.8-3.6 3.8-5.5 7.500-5.500s6.700 1.900 7.500 5.500',
+    terminal: 'M3 5h18v14H3zM7 10l2.500 2L7 14M12.500 15H17',
+    service: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+    window: 'M3 5h18v14H3zM3 9.500h18M6 7.250h.01',
+    braces: 'M9 4C6 4 7.500 10 4.500 12 7.500 14 6 20 9 20M15 4c3 0 1.500 6 4.500 8-3 2-1.500 8-4.500 8',
+    chart: 'M4 4v16h16M8.500 16v-4M13 16V7M17.500 16v-6',
+    sliders: 'M4 8h9M17 8h3M4 16h3M11 16h9M15 6v4M9 14v4',
+}
 
 // Gateway providers in all (Kiro is the thirteenth); the diagram draws the first six.
 const providerCount = 13
@@ -84,18 +115,22 @@ const registries = [
     { id: 'debian', name: 'Debian' },
 ]
 
-// ── Wide layout (1200 × 620) ───────────────────────────────────────────────
-const C = { x: 34, w: 208, h: 48, aiY0: 96, pkgY0: 316, step: 58 }
-const slab = { x: 430, y: 70, w: 340, h: 490 }
-const T = { x: 828, w: 163, h: 46, gapX: 10, gapY: 10, provY0: 96, regY0: 322, cols: 2 }
+// ── Wide layout (1200 × 820) ───────────────────────────────────────────────
+const C = { x: 34, w: 208, h: 48, aiY0: 96, pkgY0: 316, brokerY0: 602, step: 58 }
+const slab = { x: 430, y: 70, w: 340, h: 716 }
+const T = { x: 828, w: 163, h: 46, gapX: 10, gapY: 10, provY0: 96, regY0: 322, appY0: 618, cols: 2 }
 
 const aiClientY = (i: number) => C.aiY0 + i * C.step
 const pkgClientY = (i: number) => C.pkgY0 + i * C.step
 const tileX = (i: number) => T.x + (i % T.cols) * (T.w + T.gapX)
 const provY = (i: number) => T.provY0 + Math.floor(i / T.cols) * (T.h + T.gapY)
 const regY = (i: number) => T.regY0 + Math.floor(i / T.cols) * (T.h + T.gapY)
-const aiLaneY = (i: number) => 152 + i * 52
+const brokerClientY = (i: number) => C.brokerY0 + i * C.step
+const appY = (i: number) => T.appY0 + Math.floor(i / T.cols) * (T.h + T.gapY)
+const aiLaneY = (i: number) => 140 + i * 42
 const pkgLaneY = (i: number) => 380 + i * 52
+
+const brokerLaneY = (i: number) => 614 + i * 52
 
 const inPath = (y: number, target: number) =>
     `M ${C.x + C.w} ${y} C 320 ${y}, 350 ${target}, ${slab.x} ${target}`
@@ -103,7 +138,7 @@ const inPath = (y: number, target: number) =>
 const outPath = (source: number, y: number) =>
     `M ${slab.x + slab.w} ${source} C 800 ${source}, 800 ${y}, ${T.x} ${y}`
 
-// ── Stacked layout (400 × 1180), used below 960px ──────────────────────────
+// ── Stacked layout (400 × 1674), used below 960px ──────────────────────────
 const S = { w: 185, gap: 10, h: 44 }
 
 const sTileX = (i: number) => 10 + (i % 2) * (S.w + S.gap)
@@ -115,19 +150,21 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
         <!-- Wide -->
         <svg
             class="hfw__svg hfw__svg--wide"
-            viewBox="0 0 1200 620"
+            viewBox="0 0 1200 820"
             role="img"
             aria-labelledby="hfw-title hfw-desc"
             preserveAspectRatio="xMidYMid meet"
         >
-            <title id="hfw-title">Two Vulnesis firewalls on one control plane: LLM traffic and package installs</title>
+            <title id="hfw-title">AI Firewall, Package Firewall and Access Broker on one Vulnesis control plane</title>
             <desc id="hfw-desc">
-                LLM clients and package managers both resolve through Vulnesis. The AI Firewall applies
-                provider and model policy, regex guardrails, PII redaction and a KMS-encrypted key vault
+                LLM clients, package managers and the callers of your own apps all go through Vulnesis. The AI Firewall applies
+                provider and model policy, regex guardrails, PII redaction, a check of sealed context blocks and a KMS-encrypted key vault
                 before forwarding to OpenAI, Anthropic, Mistral, Groq, DeepSeek, OpenRouter or one of seven more providers. The
                 Package Firewall applies malware and threat-actor intelligence, CVSS, EPSS, CISA KEV,
                 Coalition ESS, a cooldown window and Safe Harbour guidance before serving npm, PyPI,
-                Cargo, Go, Maven, NuGet, Docker, Debian and the rest.
+                Cargo, Go, Maven, NuGet, Docker, Debian and the rest. Access Broker
+                finds out who is calling, checks each request against your authorisations and attaches the
+                secret from the vault before your web apps, APIs, dashboards and admin tools answer.
             </desc>
 
             <text class="hfw__rail-label" x="138" y="56" text-anchor="middle">What your teams run</text>
@@ -171,6 +208,24 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
                         :style="{ animationDelay: `${1.4 + i * 0.2}s` }"
                     />
                 </template>
+                <template v-for="(c, i) in brokerClients" :key="`broker-in-${c.id}`">
+                    <path class="hfw__wire" :d="inPath(brokerClientY(i) + C.h / 2, 656 + i * 18)" />
+                    <path
+                        class="hfw__pulse"
+                        :d="inPath(brokerClientY(i) + C.h / 2, 656 + i * 18)"
+                        pathLength="600"
+                        :style="{ animationDelay: `${0.8 + i * 0.3}s` }"
+                    />
+                </template>
+                <template v-for="i in 2" :key="`app-out-${i}`">
+                    <path class="hfw__wire" :d="outPath(642 + i * 16, appY((i - 1) * T.cols) + T.h / 2)" />
+                    <path
+                        class="hfw__pulse"
+                        :d="outPath(642 + i * 16, appY((i - 1) * T.cols) + T.h / 2)"
+                        pathLength="600"
+                        :style="{ animationDelay: `${1.6 + i * 0.2}s` }"
+                    />
+                </template>
             </g>
 
             <!-- Clients -->
@@ -191,6 +246,15 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
                 <rect :x="C.x" :y="pkgClientY(i)" :width="C.w" :height="C.h" rx="10" />
                 <BrandGlyph :id="c.id" :x="C.x + 14" :y="pkgClientY(i) + 13" :size="22" />
                 <text class="hfw__node-label" :x="C.x + 48" :y="pkgClientY(i) + 29">{{ c.label }}</text>
+            </g>
+            <g
+                v-for="(c, i) in brokerClients"
+                :key="c.id"
+                class="hfw__node"
+            >
+                <rect :x="C.x" :y="brokerClientY(i)" :width="C.w" :height="C.h" rx="10" />
+                <svg class="hfw__icon" :x="C.x + 14" :y="brokerClientY(i) + 13" width="22" height="22" viewBox="0 0 24 24"><path :d="icons[c.id]" /></svg>
+                <text class="hfw__node-label" :x="C.x + 48" :y="brokerClientY(i) + 29">{{ c.label }}</text>
             </g>
 
             <!-- Control plane -->
@@ -214,6 +278,16 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
                     <template v-for="(row, i) in pkgLane" :key="row.title">
                         <text class="hfw__row-title" :x="slab.x + 28" :y="pkgLaneY(i) + 18">{{ row.title }}</text>
                         <text class="hfw__row-detail" :x="slab.x + 28" :y="pkgLaneY(i) + 33">{{ row.detail }}</text>
+                    </template>
+                </g>
+
+                <g class="hfw__lane hfw__lane--ai">
+                    <rect :x="slab.x + 12" y="560" :width="slab.w - 24" height="214" rx="14" />
+                    <text class="hfw__lane-name" :x="slab.x + 28" y="586">Access Broker</text>
+                    <text class="hfw__lane-host" :x="slab.x + 28" y="606">your-app.vulnesis.com</text>
+                    <template v-for="(row, i) in brokerLane" :key="row.title">
+                        <text class="hfw__row-title" :x="slab.x + 28" :y="brokerLaneY(i) + 18">{{ row.title }}</text>
+                        <text class="hfw__row-detail" :x="slab.x + 28" :y="brokerLaneY(i) + 33">{{ row.detail }}</text>
                     </template>
                 </g>
             </g>
@@ -240,12 +314,23 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
                 <text class="hfw__node-label" :x="tileX(i) + 44" :y="regY(i) + 28">{{ r.name }}</text>
             </g>
             <text class="hfw__more" :x="T.x + 2" y="568">+ {{ registryCount - registries.length }} more registries, plus pkg.go.dev</text>
+
+            <g
+                v-for="(a, i) in brokerApps"
+                :key="a.id"
+                class="hfw__node hfw__node--ai"
+            >
+                <rect :x="tileX(i)" :y="appY(i)" :width="T.w" :height="T.h" rx="10" />
+                <svg class="hfw__icon" :x="tileX(i) + 13" :y="appY(i) + 13" width="20" height="20" viewBox="0 0 24 24"><path :d="icons[a.id]" /></svg>
+                <text class="hfw__node-label" :x="tileX(i) + 44" :y="appY(i) + 28">{{ a.name }}</text>
+            </g>
+            <text class="hfw__more" :x="T.x + 2" y="748">your own, over HTTP, WebSocket or gRPC</text>
         </svg>
 
         <!-- Stacked -->
         <svg
             class="hfw__svg hfw__svg--stacked"
-            viewBox="0 0 400 1280"
+            viewBox="0 0 400 1674"
             role="img"
             aria-hidden="true"
             focusable="false"
@@ -263,23 +348,33 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
                 <text class="hfw__node-label hfw__node-label--sm" :x="sTileX(i) + 42" :y="sRowY(46, i) + 27">{{ c.label }}</text>
             </g>
 
-            <g class="hfw__wires">
-                <path class="hfw__wire" d="M 200 260 L 200 288" />
-                <path class="hfw__pulse" d="M 200 260 L 200 288" pathLength="600" />
-                <path class="hfw__wire" d="M 200 762 L 200 790" />
-                <path class="hfw__pulse hfw__pulse--pkg" d="M 200 762 L 200 790" pathLength="600" style="animation-delay: 0.9s" />
+            <g
+                v-for="(c, i) in brokerClients"
+                :key="`s-${c.id}`"
+                class="hfw__node"
+            >
+                <rect :x="sTileX(i + 7)" :y="sRowY(46, i + 7)" :width="S.w" :height="S.h" rx="10" />
+                <svg class="hfw__icon" :x="sTileX(i + 7) + 12" :y="sRowY(46, i + 7) + 12" width="20" height="20" viewBox="0 0 24 24"><path :d="icons[c.id]" /></svg>
+                <text class="hfw__node-label hfw__node-label--sm" :x="sTileX(i + 7) + 42" :y="sRowY(46, i + 7) + 27">{{ c.label }}</text>
             </g>
 
-            <g class="hfw__slab">
-                <rect x="10" y="296" width="380" height="458" rx="18" />
+            <g class="hfw__wires" transform="translate(0 54)">
+                <path class="hfw__wire" d="M 200 260 L 200 288" />
+                <path class="hfw__pulse" d="M 200 260 L 200 288" pathLength="600" />
+                <path class="hfw__wire" d="M 200 976 L 200 1004" />
+                <path class="hfw__pulse hfw__pulse--pkg" d="M 200 976 L 200 1004" pathLength="600" style="animation-delay: 0.9s" />
+            </g>
+
+            <g class="hfw__slab" transform="translate(0 54)">
+                <rect x="10" y="296" width="380" height="672" rx="18" />
 
                 <g class="hfw__lane hfw__lane--ai">
                     <rect x="22" y="310" width="356" height="216" rx="14" />
                     <text class="hfw__lane-name" x="38" y="336">AI Firewall</text>
                     <text class="hfw__lane-host" x="38" y="355">guardrails.vulnes.is</text>
                     <template v-for="(row, i) in aiLane" :key="`s-${row.title}`">
-                        <text class="hfw__row-title" x="38" :y="378 + i * 48">{{ row.title }}</text>
-                        <text class="hfw__row-detail" x="38" :y="393 + i * 48">{{ row.detail }}</text>
+                        <text class="hfw__row-title" x="38" :y="378 + i * 38">{{ row.title }}</text>
+                        <text class="hfw__row-detail" x="38" :y="393 + i * 38">{{ row.detail }}</text>
                     </template>
                 </g>
 
@@ -292,7 +387,19 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
                         <text class="hfw__row-detail" x="38" :y="619 + i * 44">{{ row.detail }}</text>
                     </template>
                 </g>
+
+                <g class="hfw__lane hfw__lane--ai">
+                    <rect x="22" y="750" width="356" height="204" rx="14" />
+                    <text class="hfw__lane-name" x="38" y="776">Access Broker</text>
+                    <text class="hfw__lane-host" x="38" y="795">your-app.vulnesis.com</text>
+                    <template v-for="(row, i) in brokerLane" :key="`s-${row.title}`">
+                        <text class="hfw__row-title" x="38" :y="818 + i * 44">{{ row.title }}</text>
+                        <text class="hfw__row-detail" x="38" :y="833 + i * 44">{{ row.detail }}</text>
+                    </template>
+                </g>
             </g>
+
+            <g transform="translate(0 268)">
 
             <text class="hfw__rail-label" x="200" y="810" text-anchor="middle">Upstream</text>
 
@@ -317,11 +424,22 @@ const sRowY = (y0: number, i: number) => y0 + Math.floor(i / 2) * (S.h + S.gap)
                 <text class="hfw__node-label" :x="sTileX(i) + 42" :y="sRowY(1020, i) + 27">{{ r.name }}</text>
             </g>
             <text class="hfw__more" x="12" y="1256">+ {{ registryCount - registries.length }} more registries</text>
+            <g
+                v-for="(a, i) in brokerApps"
+                :key="`s-${a.id}`"
+                class="hfw__node hfw__node--ai"
+            >
+                <rect :x="sTileX(i)" :y="sRowY(1274, i)" :width="S.w" :height="S.h" rx="10" />
+                <svg class="hfw__icon" :x="sTileX(i) + 12" :y="sRowY(1274, i) + 12" width="20" height="20" viewBox="0 0 24 24"><path :d="icons[a.id]" /></svg>
+                <text class="hfw__node-label" :x="sTileX(i) + 42" :y="sRowY(1274, i) + 27">{{ a.name }}</text>
+            </g>
+            <text class="hfw__more" x="12" y="1398">your own, over HTTP, WebSocket or gRPC</text>
+            </g>
         </svg>
 
         <figcaption class="hfw__caption">
-            Two proxies, one policy story: AI Firewall governs every LLM call, Package Firewall
-            refuses a bad dependency before it is ever downloaded.
+            Three proxies, one policy story: AI Firewall governs every LLM call, Package Firewall refuses
+            a bad dependency before it is ever downloaded, and Access Broker checks every request to your own apps.
         </figcaption>
     </figure>
 </template>
@@ -382,6 +500,14 @@ $sans: mk.$sans;
     font-weight: 600;
     fill: rgba(255, 255, 255, 0.9);
     &--sm { font-size: 11px; }
+}
+
+.hfw__icon path {
+    fill: none;
+    stroke: $mint;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .hfw__more {

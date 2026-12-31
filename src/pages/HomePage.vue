@@ -286,6 +286,65 @@ const whyNowQuotes: WhyNowQuote[] = [
     { tag: '04 · reporting', text: 'Leadership needs clear metrics, but our data is scattered across systems.', anchor: '#reports', arrow: '↑' },
 ]
 
+// The core of the platform: a checkpoint on every way in and out. `proof` is the answer the
+// caller gets when it is refused, or what is left of a value that was held back.
+interface Gate extends TitledText {
+    key: string
+    line: string
+    proof: string
+    route: string
+    docs: string
+    priced: boolean
+}
+
+const gates: Gate[] = [
+    {
+        key: 'package_firewall',
+        title: 'Package Firewall',
+        line: 'Prevention, not another finding',
+        description: `A scanner tells you the malicious package is installed. Package Firewall means it never was, across ${firewallEcosystemCount} registries and the pkg.go.dev API. That API and AUR are free on every plan; every other registry is an add-on.`,
+        proof: 'npm error 428 Precondition Required',
+        route: '/features/package-firewall',
+        docs: DOCS.packageFirewall,
+        priced: true,
+    },
+    {
+        key: 'ai_firewall',
+        title: 'AI Firewall',
+        line: 'One gateway for every model you call',
+        description: `Your apps and agents carry one Vulnesis key, and your provider keys stay in the vault. The gateway and the vault are free on every plan, across ${AI_FIREWALL_PROVIDERS} providers. Policy comes with Pro, and guardrails with Business.`,
+        proof: '403 policy_violation: Private key material',
+        route: '/features/ai-firewall',
+        docs: DOCS.aiFirewall,
+        priced: true,
+    },
+    {
+        key: 'access_broker',
+        title: 'Access Broker',
+        line: 'One check in front of the apps you run',
+        description: 'People, scripts and services connect to one name. Access Broker finds out who is calling, checks each request, then adds the app\'s secret from the vault. Whoever is refused can ask an owner for access.',
+        proof: '403 Access denied. Reference 25c3b149…',
+        route: '/features/access-broker',
+        docs: DOCS.accessBroker,
+        // On when the pricing page lists it.
+        priced: false,
+    },
+]
+
+interface AgentGate extends TitledText {
+    key: string
+    product: string
+    proof: string
+    docs: string
+}
+
+const agentGates: AgentGate[] = [
+    { key: 'sealed_context', product: 'Belai + AI Firewall', title: 'Context that cannot be forged', description: 'Belai seals its context blocks with a signed nonce and a hash. AI Firewall strips a block that fails the check, so text in a file cannot pose as the harness.', proof: 'forged block → stripped', docs: DOCS.aiFirewallNonces },
+    { key: 'vault_secrets', product: 'Belai in Keleustes Sandbox', title: 'Secrets the agent never sees', description: 'The vault gives a secret to the command that needs it, not to the agent. If the value shows up in the output, the model reads only its name.', proof: '$DB_PASSWORD → [vault:DB_PASSWORD]', docs: DOCS.pixSandboxes },
+    { key: 'sandbox_egress', product: 'Keleustes Sandbox', title: 'Every way out is decided', description: 'The machine starts with the internet off. Each web request is decided by hostname: log it while you learn, then refuse what you did not allow.', proof: 'metrics.sdk-vendor.io → refused', docs: DOCS.sandboxEgress },
+    { key: 'onprem_sandbox', product: 'Vulnesis On-Prem', title: 'Untrusted code, sealed off', description: 'The optional sandbox in your own cluster holds no credentials and cannot reach your database. Its one way out is a proxy with your list of hosts.', proof: 'unlisted host → refused before DNS', docs: DOCS.onpremSandbox },
+]
+
 // One request on its way through Access Broker.
 const brokerChecks = [
     { label: 'Address', value: 'On no deny list' },
@@ -333,6 +392,7 @@ const onpremFacts: TitledText[] = [
 const onpremOptions: TitledText[] = [
     { title: 'Package Firewall', description: 'Optional. Managed by command or policy file.' },
     { title: 'AI Firewall', description: 'Optional. Managed by command or policy file.' },
+    { title: 'Sandbox', description: 'Optional. Untrusted code runs in a pod of its own.' },
     { title: 'Your own AI endpoints', description: 'Optional. AI features stay off without them.' },
 ]
 
@@ -672,55 +732,45 @@ onUnmounted(() => {
             <div class="hm-wrap">
                 <div class="hm-fw-panel reveal-on-scroll">
                     <div class="hm-fw-panel__head">
-                        <span class="hm-ey hm-ey--mint">Package Firewall and AI Firewall</span>
-                        <h2 class="hm-h2 hm-h2--on-dark">Governed before it ever reaches your build</h2>
+                        <span class="hm-ey hm-ey--mint">Package Firewall · AI Firewall · Access Broker</span>
+                        <h2 class="hm-h2 hm-h2--on-dark">Governed before it ever gets through</h2>
                         <p class="hm-lede hm-lede--on-dark">
-                            Package Firewall stands in front of every dependency your teams install. AI Firewall
-                            stands in front of every LLM call they make. Both refuse at the proxy, under one control
-                            plane, rather than in a report written afterwards.
+                            Every package, prompt and request passes one Vulnesis checkpoint. It checks first, adds the
+                            secret itself, and refuses there and then, not in a report written afterwards.
                         </p>
                     </div>
                     <HomeFirewallDiagram />
-                    <div class="hm-fw-panel__row">
-                        <div class="hm-fw-panel__copy">
-                            <h3 class="hm-h3 hm-h3--lg hm-h3--on-dark">Package Firewall</h3>
-                            <p class="hm-fw-panel__line">Prevention, not another finding</p>
-                            <p class="hm-body hm-body--on-dark">
-                                A scanner tells you the malicious package is installed. Package Firewall means it never
-                                was. One policy engine sits in front of {{ firewallEcosystemCount }} package registries and the
-                                pkg.go.dev API, and every refusal names its reason. The pkg.go.dev API and AUR are free on
-                                every plan; every other registry is an add-on.
-                            </p>
-                            <div class="hm-actions">
-                                <RouterLink to="/features/package-firewall" class="hm-lk hm-lk--mint" @click="trackLink('package_firewall', 'firewalls')">Explore Package Firewall</RouterLink>
-                                <RouterLink to="/pricing" class="hm-lk hm-lk--mint" @click="trackLink('pricing', 'firewalls')">Pricing</RouterLink>
-                                <a :href="DOCS.packageFirewall" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" aria-label="Package Firewall docs" @click="trackLink('docs_package_firewall', 'firewalls')">Docs</a>
+                    <div class="hm-g3 hm-gates">
+                        <div v-for="g in gates" :key="g.title" class="hm-gate">
+                            <h3 class="hm-h3 hm-h3--lg hm-h3--on-dark">{{ g.title }}</h3>
+                            <p class="hm-gate__line">{{ g.line }}</p>
+                            <p class="hm-body hm-body--on-dark">{{ g.description }}</p>
+                            <code class="hm-gate__proof">{{ g.proof }}</code>
+                            <div class="hm-gate__links">
+                                <RouterLink :to="g.route" class="hm-lk hm-lk--mint" @click="trackLink(g.key, 'firewalls')">Explore {{ g.title }}</RouterLink>
+                                <RouterLink v-if="g.priced" to="/pricing" class="hm-lk hm-lk--mint" @click="trackLink('pricing', 'firewalls')">Pricing</RouterLink>
+                                <a :href="g.docs" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" :aria-label="`${g.title} docs`" @click="trackLink(`docs_${g.key}`, 'firewalls')">Docs</a>
                             </div>
-                            <pre class="hm-term" aria-label="An npm install of a blocked version, refused with status 428"><code><span class="hm-term__prompt">$</span> npm install @example/telemetry-client@2.4.0
-<span class="hm-term__err">npm error code E428</span>
-<span class="hm-term__err">npm error 428 Precondition Required</span>
-<span class="hm-term__dim"># Refused before the tarball downloads,
-# so no postinstall script ever runs.</span></code></pre>
                         </div>
-                        <div class="hm-fw-panel__copy">
-                            <h3 class="hm-h3 hm-h3--lg hm-h3--on-dark">AI Firewall</h3>
-                            <p class="hm-fw-panel__line">One gateway for every model your teams call</p>
-                            <p class="hm-body hm-body--on-dark">
-                                Your apps and coding agents carry one Vulnesis key. AI Firewall checks the provider, the
-                                model, the content and the agent tools, then adds your own provider key from the vault.
-                                The gateway and the key vault are free on every plan, across {{ AI_FIREWALL_PROVIDERS }} providers.
-                                Policy comes with Pro, and guardrails with Business.
-                            </p>
-                            <div class="hm-actions">
-                                <RouterLink to="/features/ai-firewall" class="hm-lk hm-lk--mint" @click="trackLink('ai_firewall', 'firewalls')">Explore AI Firewall</RouterLink>
-                                <RouterLink to="/pricing" class="hm-lk hm-lk--mint" @click="trackLink('pricing', 'firewalls')">Pricing</RouterLink>
-                                <a :href="DOCS.aiFirewall" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" aria-label="AI Firewall docs" @click="trackLink('docs_ai_firewall', 'firewalls')">Docs</a>
-                            </div>
-                            <pre class="hm-term" aria-label="A prompt with a private key in it, refused with status 403"><code><span class="hm-term__prompt">$</span> curl guardrails.vulnes.is/openai/$ORG/v1/chat/completions …
-<span class="hm-term__err">HTTP 403  policy_violation</span>
-<span class="hm-term__err">code        request_blocked</span>
-<span class="hm-term__err">blocked_by  Private key material</span>
-<span class="hm-term__dim"># The prompt never reaches the provider.</span></code></pre>
+                    </div>
+                    <div class="hm-agents">
+                        <h3 class="hm-h3 hm-h3--on-dark">The same rule around every agent</h3>
+                        <p class="hm-body hm-body--on-dark">An agent works with what it is given. So decide what reaches it, and what leaves.</p>
+                        <div class="hm-g4 hm-agents__grid">
+                            <a
+                                v-for="g in agentGates"
+                                :key="g.title"
+                                :href="g.docs"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="hm-agents__item"
+                                @click="trackLink(g.key, 'firewalls')"
+                            >
+                                <span class="hm-agents__product">{{ g.product }}</span>
+                                <span class="hm-item-title hm-item-title--on-dark">{{ g.title }}</span>
+                                <span class="hm-item-desc hm-item-desc--on-dark">{{ g.description }}</span>
+                                <code class="hm-gate__proof">{{ g.proof }}</code>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1283,7 +1333,7 @@ onUnmounted(() => {
                         <svg class="hm-flow__arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10H26M18 3l8 7-8 7" /></svg>
                         <div class="hm-onprem__node"><h3 class="hm-item-title hm-item-title--on-dark">VDB API</h3><p class="hm-item-desc hm-item-desc--on-dark">Your domain and your keys, for the Vulnesis CLI and your own tools</p></div>
                     </div>
-                    <div class="hm-g3 hm-onprem__options">
+                    <div class="hm-g4 hm-onprem__options">
                         <div v-for="o in onpremOptions" :key="o.title" class="hm-onprem__node hm-onprem__node--option">
                             <h3 class="hm-item-title hm-item-title--on-dark">{{ o.title }}</h3>
                             <p class="hm-item-desc hm-item-desc--on-dark">{{ o.description }}</p>
@@ -2182,34 +2232,73 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     .hm-lede { margin: 18px auto 0; }
 }
 
-.hm-fw-panel__row {
-    display: flex;
-    gap: 56px;
-    align-items: stretch;
+.hm-gates {
+    gap: 40px;
     margin-top: 48px;
     padding-top: 48px;
     border-top: 1px solid color-mix(in srgb, var(--vx-bone) 14%, transparent);
 }
 
-.hm-fw-panel__copy {
-    flex: 1 1 0;
-    min-width: 0;
-
+.hm-gate {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 
     .hm-h3 { margin: 0; }
-    .hm-actions { margin: 20px 0 24px; gap: 14px 24px; }
-
-    // Both answers sit on one line, however long the copy above them is.
-    .hm-term { flex: 0 0 auto; margin-top: auto; }
+    .hm-gate__proof { margin-top: auto; }
 }
 
-.hm-fw-panel__line {
-    margin: 14px 0;
-    font-size: 18px;
+.hm-gate__line {
+    margin: 12px 0;
+    font-size: 17px;
     font-weight: 600;
     color: var(--vx-cream);
+}
+
+.hm-gate .hm-body { margin-bottom: 20px; }
+
+.hm-gate__proof {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--vx-ink-3);
+    border: 1px solid var(--vx-mint-20);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--vx-coral);
+    overflow-wrap: anywhere;
+}
+
+.hm-gate__links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 18px; }
+
+// The same checkpoint, around the agents.
+.hm-agents {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid color-mix(in srgb, var(--vx-bone) 14%, transparent);
+
+    .hm-h3 { margin-top: 0; }
+}
+
+.hm-agents__grid { gap: 28px; margin-top: 28px; }
+
+.hm-agents__item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    text-decoration: none;
+
+    &:hover .hm-item-title { color: var(--vx-mint); }
+    &:focus-visible { outline: 2px solid var(--vx-mint); outline-offset: 6px; }
+    .hm-item-desc { margin-bottom: 16px; }
+    .hm-gate__proof { margin-top: auto; }
+}
+
+.hm-agents__product {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--vx-mint);
 }
 
 .hm-term {
@@ -2921,8 +3010,7 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
 // Responsive
 // ============================================
 @media (max-width: 980px) {
-    .hm-split,
-    .hm-fw-panel__row {
+    .hm-split {
         flex-direction: column;
         align-items: stretch;
     }
@@ -2931,7 +3019,6 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     .hm-broker__shot,
     .hm-broker__points,
     .hm-split > .hm-term,
-    .hm-fw-panel__copy,
     .hm-install { flex: 0 1 auto; }
 
     .hm-flow { grid-template-columns: minmax(0, 1fr); }
