@@ -52,8 +52,8 @@ onMounted(() => {
                         <li><code>GCVE-1-2025-00001</code> was issued by number 1, which is CIRCL.</li>
                         <li><code>GCVE-0-2023-40224</code> is the same vulnerability as <code>CVE-2023-40224</code>. Number 0 is reserved for CVE.</li>
                         <li>
-                            <a href="/vdb/GCVE-110-NPM-2026-007279"><code>GCVE-110-NPM-2026-007279</code></a> was issued by
-                            number 110, which is Vulnesis. The extra part names the family, here npm packages.
+                            <a href="/vdb/GCVE-110-2026-000033525"><code>GCVE-110-2026-000033525</code></a> was issued by
+                            number 110, which is Vulnesis.
                         </li>
                     </ul>
 

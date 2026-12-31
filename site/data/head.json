@@ -769,7 +769,7 @@
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "Vulnesis advisory database (GCVE GNA 110)",
-    "description": "The security advisories that Vulnesis publishes as GCVE Numbering Authority 110: malicious packages, vulnerabilities and weaknesses in open source packages, with withdrawn records kept and marked. In CVE JSON 5, OSV and the Vulnesis format.",
+    "description": "The security advisories that Vulnesis publishes as GCVE Numbering Authority 110: malicious packages, vulnerabilities and weaknesses in open source packages. In CVE JSON 5, OSV and the Vulnesis format.",
     "url": "https://gcve.vulnes.is/",
     "sameAs": "https://github.com/Vulnesis/advisory-database",
     "license": "https://creativecommons.org/licenses/by/4.0/",

@@ -292,11 +292,11 @@ const faq: readonly FaqItem[] = [
     },
     {
         question: 'What identifier will the vulnerability receive?',
-        answer: 'A GCVE identifier under GNA 110, in the form GCVE-110-YYYY-NNNNN. Our CVE Program CNA application is pending; once granted, in-scope reports will also receive a CVE ID.',
+        answer: 'A GCVE identifier under GNA 110, in the form GCVE-110-YYYY-NNNNNNNNN. Our CVE Program CNA application is pending; once granted, in-scope reports will also receive a CVE ID.',
     },
     {
         question: 'Where are GCVE records published?',
-        answer: 'Every GCVE-110 identifier resolves in the Vulnesis Vulnerability Database as soon as it is assigned. Once a record has been reviewed, it is also published to the public GitHub repository Vulnesis/advisory-database in three formats: CVE JSON 5 (cvelistv5), OSV, and the Vulnesis advisory schema, which lives in the same repository. Corrections are made at the source and republished. A withdrawn record stays in the repository, marked REJECTED or withdrawn.',
+        answer: 'A GCVE-110 identifier resolves in the Vulnesis Vulnerability Database once its record is published. As part of the name change from Vulnetix to Vulnesis, all records were renumbered on 31 December 2026; earlier numbers are no longer valid. Once a record has been reviewed, it is also published to the public GitHub repository Vulnesis/advisory-database in three formats: CVE JSON 5 (cvelistv5), OSV, and the Vulnesis advisory schema, which lives in the same repository. Corrections are made at the source and republished. When we withdraw a record that republishes another publisher\'s advisory, it stays in the repository, marked REJECTED or withdrawn. When a detection of our own is wrong, we remove the record.',
     },
     {
         question: 'Can I report a vulnerability in Vulnesis itself?',
@@ -384,7 +384,7 @@ const mailtoLink: string = 'mailto:security@vulnes.is?subject=VDP%20Submission&b
                                     </nav>
                                     <VDivider class="my-3" />
                                     <div class="text-caption mb-1"><strong>GCVE GNA 110</strong> (VVD)</div>
-                                    <div class="text-caption mb-3">Identifiers issued as <code>GCVE-110-YYYY-NNNNN</code>. CVE Program CNA authorisation pending.</div>
+                                    <div class="text-caption mb-3">Identifiers issued as <code>GCVE-110-YYYY-NNNNNNNNN</code>. CVE Program CNA authorisation pending.</div>
                                     <VBtn :href="mailtoLink" color="primary" variant="elevated" size="small" block prepend-icon="mdi-email-lock">Submit a report</VBtn>
                                 </VCardText>
                             </VCard>

@@ -153,7 +153,7 @@ export const DEMO_FINDINGS: readonly DemoFinding[] = [
     { id: 'CVE-2026-41148', summary: 'CVSS 7.1, EPSS 0.1%', risk: { cvss: 7.1, epss: 0.001 }, traceable: false, vendorRank: 6, ageDays: 12 },
     { id: 'GHSA-w5hq-g745-h8pq', summary: 'CVSS 6.3, no EPSS', risk: { cvss: 6.3 }, traceable: false, vendorRank: 7, ageDays: 140 },
     { id: 'VNX-1048', summary: 'SAST, resolves to a file and line, unscored', risk: {}, traceable: true, vendorRank: 8, ageDays: 20 },
-    { id: 'GCVE-110-NPM-2026-001552', summary: 'Malware, no CVSS or EPSS', risk: { malicious: true }, traceable: false, vendorRank: 9, ageDays: 3 },
+    { id: 'GCVE-110-2026-000033525', summary: 'Malware, no CVSS or EPSS', risk: { malicious: true }, traceable: false, vendorRank: 9, ageDays: 3 },
 ]
 
 /** The same ten findings as the capture orders them, for the three-way figure. */
@@ -174,7 +174,7 @@ export const THREE_WAY = {
         { id: 'CVE-2026-41148', score: '7.1', note: '' },
         { id: 'GHSA-w5hq-g745-h8pq', score: '6.3', note: '' },
         { id: 'VNX-1048', score: '', note: 'no score' },
-        { id: 'GCVE-110-NPM-2026-001552', score: '', note: 'no score' },
+        { id: 'GCVE-110-2026-000033525', score: '', note: 'no score' },
     ] as ThreeWayRow[],
     epss: [
         { id: 'CVE-2026-39365', score: '1.5%', note: '' },
@@ -185,11 +185,11 @@ export const THREE_WAY = {
         { id: 'CVE-2026-41305', score: '0.0%', note: '' },
         { id: 'VNX-1048', score: '', note: 'no score' },
         { id: 'GHSA-qx2v-qp2m-jg93', score: '', note: 'no score' },
-        { id: 'GCVE-110-NPM-2026-001552', score: '', note: 'no score' },
+        { id: 'GCVE-110-2026-000033525', score: '', note: 'no score' },
         { id: 'GHSA-w5hq-g745-h8pq', score: '', note: 'no score' },
     ] as ThreeWayRow[],
     strategy: [
-        { id: 'GCVE-110-NPM-2026-001552', score: 'tier 0', note: 'Malware, SCA, no CVSS or EPSS' },
+        { id: 'GCVE-110-2026-000033525', score: 'tier 0', note: 'Malware, SCA, no CVSS or EPSS' },
         { id: 'CVE-2026-39365', score: 'tier 3', note: 'KEV listed' },
         { id: 'CVE-2026-41149', score: 'tier 16', note: 'Prediction only, no exploit evidence' },
         { id: 'CVE-2025-50537', score: 'tier 16', note: 'Prediction only, no exploit evidence' },
@@ -203,4 +203,4 @@ export const THREE_WAY = {
 } as const
 
 /** The finding the figure traces across the three columns. */
-export const THREE_WAY_TRACED = 'GCVE-110-NPM-2026-001552'
+export const THREE_WAY_TRACED = 'GCVE-110-2026-000033525'

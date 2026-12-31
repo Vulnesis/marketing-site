@@ -64,7 +64,7 @@ const height = rowY(10)
             class="r3__svg"
             :viewBox="`0 0 ${width} ${height}`"
             role="img"
-            aria-label="Ten findings from one organisation ranked three ways: vendor CVSS, EPSS, and the organisation's own exploit driven strategy. The malicious package GCVE-110-NPM-2026-001552 is tenth by CVSS, ninth by EPSS and first in the strategy."
+            aria-label="Ten findings from one organisation ranked three ways: vendor CVSS, EPSS, and the organisation's own exploit driven strategy. The malicious package GCVE-110-2026-000033525 is tenth by CVSS, ninth by EPSS and first in the strategy."
         >
             <path
                 v-for="(l, i) in links"
