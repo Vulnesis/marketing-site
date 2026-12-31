@@ -496,6 +496,11 @@ export const consoleNavGroups: ConsoleNavGroup[] = [
                 icon: 'mdi-robot-outline',
             },
             {
+                label: 'Access Broker',
+                to: '/resolve/access-broker',
+                icon: 'mdi-account-key-outline',
+            },
+            {
                 // Profiles, devices and enroll commands for the runtime
                 // sensor; the sensors themselves are Sensors under Threat intel.
                 label: 'Sensor Provisioning',

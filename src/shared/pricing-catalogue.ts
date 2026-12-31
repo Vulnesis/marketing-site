@@ -8,13 +8,13 @@
 // to checkout.
 //
 // The self-serve SKUs are Vulnesis Pro and Vulnesis Business (base subscriptions that bundle Resolve), the Guardian Intel+,
-// Package Firewall and Deeper malware analysis add-ons (bought from Billing, #addons), Keleustes Sandbox,
+// Package Firewall, Access Broker and Deeper malware analysis add-ons (bought from Billing, #addons), Keleustes Sandbox,
 // Guardian and the one-off Research data dump. Everything else is Free or
 // routed to a sales/EOI form.
 //
 // Mirrors the data-file pattern of `package-firewall-config.ts`.
 
-import { ADDONS_ANCHOR, FIREWALL_FREE_NOTE, addonLabel, addonPriceWords } from './addons'
+import { ADDONS, ADDONS_ANCHOR, FIREWALL_FREE_NOTE, addonLabel, addonPriceWords } from './addons'
 import { GUARDIAN_COMPARISON, GUARDIAN_FACTS, GUARDIAN_LEAD, GUARDIAN_PACKS, GUARDIAN_SMALLEST_PACK, packLine, packPriceWords } from './guardian-packs'
 import { VDB_SOURCES } from './marketing-counts'
 import { packageFirewallEcosystems } from './package-firewall-config'
@@ -43,7 +43,7 @@ const FIREWALL_REGISTRY_COUNT = packageFirewallEcosystems.filter(e => e.id !== '
 export const SELF_HOSTED_DOCS_URL = DOCS.onprem
 
 /** What Enterprise includes, written the same on the page, in the questions and in the crawler copy. */
-export const ENTERPRISE_ADDONS_RULE = 'Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence, and Deeper malware analysis when you turn it on; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise.'
+export const ENTERPRISE_ADDONS_RULE = 'Enterprise includes Package Firewall, Guardian Intel+, Access Broker and the Self-hosted licence, and Deeper malware analysis when you turn it on; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise.'
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -51,6 +51,7 @@ export type ProductGroup =
     | 'console'   // hosted SaaS seat ladder (rendered as a comparison table)
     | 'feed'      // standalone data-feed API subscription (SOC / integrators)
     | 'firewall'  // Package Firewall
+    | 'access'    // Access Broker: billed by use, per active identity
     | 'malware'   // Deeper malware analysis: files a customer submits are run
     | 'sandbox'   // Keleustes Sandbox: the machine the Software Factory runs on, per subscription
     | 'siem'      // Guardian: an add-on to the Business plan, sold in daily ingest packs
@@ -166,7 +167,7 @@ export const personas: Persona[] = [
         label: 'Small team',
         icon: 'mdi-account-group-outline',
         blurb: 'Business gives a team ten API keys, team management and enforced SSO. Start free on Community, and add support and onboarding if you want a human in the loop.',
-        recommendedProducts: ['console-teams', 'console-community', 'support-services'],
+        recommendedProducts: ['console-teams', 'console-community', 'access-broker', 'support-services'],
     },
     {
         id: 'reseller',
@@ -289,6 +290,30 @@ export const addonProducts: PricingProduct[] = [
         ctaKind: 'link',
         plan: null,
         link: ADDONS_ANCHOR,
+        badge: 'Add-on',
+        style: 'pro',
+    },
+    {
+        // Billed by use: the price is for one active identity, and the invoice
+        // counts them after the month. Sold on Pro and Business only.
+        slug: 'access-broker',
+        group: 'access',
+        name: addonLabel('access_broker'),
+        price: addonPriceWords('access_broker'),
+        period: `USD / month for each ${ADDONS.access_broker.per}`,
+        priceDetail: 'Add-on to Pro and Business, billed after use, tax added on top',
+        desc: 'Checks who is calling your apps and APIs and what they may do, then attaches the secret the app needs. The caller never holds it.',
+        features: [
+            'An active identity is a person or machine that signed in and had a request allowed in the calendar month (UTC)',
+            'Refused requests and callers without a sign-in do not count',
+            'Sign in with Vulnesis, OpenID Connect, SAML, Tailscale, SSH keys and more',
+            'Included with Enterprise and the Self-hosted licence',
+        ],
+        cta: 'Add in Billing →',
+        ctaKind: 'link',
+        plan: null,
+        link: ADDONS_ANCHOR,
+        learnMore: '/features/access-broker',
         badge: 'Add-on',
         style: 'pro',
     },
@@ -618,6 +643,12 @@ export const comparisonRows: ComparisonRow[] = [
         label: 'Package Firewall',
         note: 'pkg.go.dev API and AUR free',
         values: { community: 'Add-on', pro: 'Add-on', teams: 'Add-on', enterprise: 'Included' },
+    },
+    // Billed by use, and sold on Pro and Business only.
+    {
+        label: 'Access Broker: a sign-in, a check and a log in front of your apps and APIs',
+        note: `${addonPriceWords('access_broker')} a month for each ${ADDONS.access_broker.per}`,
+        values: { community: false, pro: 'Add-on', teams: 'Add-on', enterprise: 'Included' },
     },
     // An add-on that works on any plan and opens its three features there.
     {

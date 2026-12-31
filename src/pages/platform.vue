@@ -295,8 +295,8 @@ const architecture = [
 
 const standards = ['CycloneDX 1.7', 'SPDX 2.3', 'SARIF', 'OpenVEX', 'CSAF', 'OSCAL', 'STIX 2.1', 'TEA']
 
-const trust = [
-    { tag: 'Identity', title: 'Sign in the way your organisation does', body: 'SSO and passkeys on every plan, with enforced SSO and company-domain provisioning on Business and Enterprise.' },
+const trust: { tag: string, title: string, body: string, link?: { to: string, text: string } }[] = [
+    { tag: 'Identity', title: 'Sign in the way your organisation does', body: 'SSO and passkeys on every plan, with enforced SSO and company-domain provisioning on Business and Enterprise.', link: { to: '/features/access-broker', text: 'Put a sign-in in front of your own apps' } },
     { tag: 'Deployment', title: 'SaaS on the edge, or yours', body: 'Cloudflare-native SaaS by default. Enterprise runs on your premises or fully air-gapped with a custom SLA.' },
 ]
 
@@ -733,6 +733,13 @@ onUnmounted(() => {
                             </h3>
                             <p class="pf-stage__body pf-stage__body--lg">
                                 {{ t.body }}
+                                <RouterLink
+                                    v-if="t.link"
+                                    :to="t.link.to"
+                                    @click="trackLink(t.link.to)"
+                                >
+                                    {{ t.link.text }}
+                                </RouterLink>
                             </p>
                         </div>
                         <div class="pf-stage">

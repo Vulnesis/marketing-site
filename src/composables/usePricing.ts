@@ -71,7 +71,7 @@ export function usePricing() {
     // The add-ons are bought in Billing at their own prices (addons.ts), so a
     // product payload never overlays them: an older config still listing the
     // Package Firewall at its former Pro price must not show it.
-    const ADDON_SLUGS = ['firewall', 'soc-intelligence']
+    const ADDON_SLUGS = ['firewall', 'soc-intelligence', 'access-broker']
 
     // Business is sold at the catalogue's price ($450). The price the API reports
     // for `teams` can be the older `$250` price (the product default until the

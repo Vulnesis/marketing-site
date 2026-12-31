@@ -25156,8 +25156,8 @@
  },
  "/pricing": {
   "title": "Pricing: Vulnesis plans and add-ons | Vulnesis",
-  "description": "Vulnesis pricing by product: a free Community plan, Pro, Business and Enterprise, the Package Firewall, Guardian Intel+, Deeper malware analysis and Guardian SIEM add-ons, and Keleustes Sandbox capacity.",
-  "keywords": "Vulnesis pricing, vulnerability database pricing, Package Firewall pricing, Keleustes Sandbox pricing, Software Factory agent capacity, Guardian Intel+ add-on, Package Firewall add-on, Guardian SIEM pricing, Vulnesis Pro, Vulnesis Business, free vulnerability API",
+  "description": "Vulnesis pricing by product: a free Community plan, Pro, Business and Enterprise, the Package Firewall, Access Broker, Guardian Intel+, Deeper malware analysis and Guardian SIEM add-ons, and Keleustes Sandbox capacity.",
+  "keywords": "Vulnesis pricing, vulnerability database pricing, Package Firewall pricing, Keleustes Sandbox pricing, Software Factory agent capacity, Guardian Intel+ add-on, Package Firewall add-on, Access Broker pricing, Guardian SIEM pricing, Vulnesis Pro, Vulnesis Business, free vulnerability API",
   "robots": "index, follow",
   "ogType": "website",
   "ogImage": "https://www.vulnes.is/images/og.png",
@@ -25169,7 +25169,7 @@
     "@id": "https://www.vulnes.is/pricing#webpage",
     "url": "https://www.vulnes.is/pricing",
     "name": "Vulnesis pricing",
-    "description": "Vulnesis pricing by product: a free Community plan, Pro, Business and Enterprise, the Package Firewall, Guardian Intel+, Deeper malware analysis and Guardian SIEM add-ons, and Keleustes Sandbox capacity.",
+    "description": "Vulnesis pricing by product: a free Community plan, Pro, Business and Enterprise, the Package Firewall, Access Broker, Guardian Intel+, Deeper malware analysis and Guardian SIEM add-ons, and Keleustes Sandbox capacity.",
     "isPartOf": {
      "@type": "WebSite",
      "name": "Vulnesis",
@@ -25282,6 +25282,23 @@
       "position": 6,
       "item": {
        "@type": "Offer",
+       "name": "Access Broker",
+       "price": "7",
+       "priceCurrency": "USD",
+       "description": "Add-on to Pro and Business, billed after use, tax added on top",
+       "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "7",
+        "priceCurrency": "USD",
+        "unitText": "active identity per MONTH"
+       }
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+       "@type": "Offer",
        "name": "Deeper malware analysis",
        "price": "65",
        "priceCurrency": "USD",
@@ -25296,7 +25313,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 7,
+      "position": 8,
       "item": {
        "@type": "Offer",
        "name": "Keleustes Sandbox",
@@ -25313,7 +25330,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 8,
+      "position": 9,
       "item": {
        "@type": "Offer",
        "name": "Guardian",
@@ -25330,7 +25347,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 9,
+      "position": 10,
       "item": {
        "@type": "Offer",
        "name": "Research access",

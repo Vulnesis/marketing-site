@@ -113,8 +113,20 @@ describe('add-on cards', () => {
 
         expect(soc?.priceDetail).toContain('works on any Vulnesis plan')
         expect(comparisonRows.find(r => r.label.startsWith('Guardian Intel+'))?.note).toBe('Works on any plan')
-        expect(ENTERPRISE_ADDONS_RULE).toBe('Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence, and Deeper malware analysis when you turn it on; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise.')
+        expect(ENTERPRISE_ADDONS_RULE).toBe('Enterprise includes Package Firewall, Guardian Intel+, Access Broker and the Self-hosted licence, and Deeper malware analysis when you turn it on; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise.')
         expect(productBySlug('guardian')?.features).toContain('Enterprise: an ingest pack on a quote')
+    })
+
+    it('sells Access Broker by active identity on Pro and Business, and Enterprise includes it', () => {
+        const p = productBySlug('access-broker')
+
+        expect(p).toMatchObject({ name: 'Access Broker', price: '$7', period: 'USD / month for each active identity', ctaKind: 'link', link: ADDONS_ANCHOR, learnMore: '/features/access-broker', plan: null })
+        expect(p?.priceDetail).toBe('Add-on to Pro and Business, billed after use, tax added on top')
+        expect(comparisonRows.find(r => r.label.startsWith('Access Broker'))).toMatchObject({
+            note: '$7 a month for each active identity',
+            values: { community: false, pro: 'Add-on', teams: 'Add-on', enterprise: 'Included' },
+        })
+        expect(JSON.stringify(p)).not.toMatch(/[–—]/)
     })
 
     it('counts the Package Firewall registries from the ecosystem list', () => {

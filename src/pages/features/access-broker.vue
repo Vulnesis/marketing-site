@@ -11,7 +11,7 @@ import MkCta from '@/components/marketing/mk-cta.vue'
 import MkHero from '@/components/marketing/mk-hero.vue'
 import SeoPageLayout from '@/components/SeoPageLayout.vue'
 import { useRevealOnScroll } from '@/composables/useRevealOnScroll'
-import { addonPriceWords } from '@/shared/addons'
+import { ADDONS_ANCHOR, addonPriceWords } from '@/shared/addons'
 import { DOCS } from '@/shared/docs-links'
 import { useGA4 } from '@shared/ga4-client'
 import { onMounted } from 'vue'
@@ -85,7 +85,6 @@ spec:
     paths: [/pages/**]`
 
 const limits = [
-    `Some of this page is still being rolled out: requests from accounts that nobody is linked to, the owner's look at the app, what each person usually does, and Check the log.`,
     `The hosted broker does not call private addresses, so your app must be reachable from the internet. Have the app refuse callers that do not come through the broker: the attached secret, or the signed header that names the caller, tells it who did.`,
     `It passes on HTTP, WebSocket, server-sent events and gRPC over HTTP. Other TCP protocols do not go through it.`,
     `A change normally works within about a minute. A person who loses access can keep an open session for about that long, and an open WebSocket for up to an hour.`,
@@ -323,8 +322,14 @@ const limits = [
                     <li>
                         <h3>Pro and Business</h3>
                         <p>
-                            An add-on, in US dollars. You are billed after use, and tax is added on top. It is not
-                            in Billing yet, and comes there soon.
+                            An add-on, in US dollars. You are billed after use, and tax is added on top.
+                            <RouterLink
+                                :to="ADDONS_ANCHOR"
+                                class="sf-inline-link"
+                                @click="trackCrossLink(ADDONS_ANCHOR)"
+                            >
+                                Add it in Billing
+                            </RouterLink>
                         </p>
                     </li>
                     <li>

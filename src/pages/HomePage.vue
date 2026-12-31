@@ -326,8 +326,7 @@ const gates: Gate[] = [
         proof: '403 Access denied. Reference 25c3b149…',
         route: '/features/access-broker',
         docs: DOCS.accessBroker,
-        // On when the pricing page lists it.
-        priced: false,
+        priced: true,
     },
 ]
 
@@ -806,6 +805,7 @@ onUnmounted(() => {
                         </p>
                         <div class="hm-actions">
                             <RouterLink to="/features/access-broker" class="hm-btn hm-btn--ink" @click="trackLink('access_broker', 'access_broker')">Explore Access Broker</RouterLink>
+                            <RouterLink to="/pricing" class="hm-lk" @click="trackLink('pricing', 'access_broker')">Pricing</RouterLink>
                             <a :href="DOCS.accessBroker" target="_blank" rel="noopener noreferrer" class="hm-lk" aria-label="Access Broker docs" @click="trackLink('docs_access_broker', 'access_broker')">Docs</a>
                         </div>
                     </div>

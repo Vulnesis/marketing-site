@@ -180,6 +180,13 @@ export const CONNECTOR_CARDS: ConnectorCard[] = [
             { label: `${packageFirewallEcosystems.length} package registries`, to: '/features/package-firewall' },
         ],
     },
+    {
+        title: 'Your own apps and APIs',
+        tier: 'add-on',
+        tierTone: 'pro',
+        body: 'Access Broker puts a sign-in, a check and a log in front of them, and accepts the accounts you have.',
+        chips: ['OpenID Connect', 'SAML', 'Tailscale', 'SSH keys', 'Terraform'].map(label => ({ label, to: '/features/access-broker' })),
+    },
 ]
 
 /** The open formats in the closing band. */
