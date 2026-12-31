@@ -59,7 +59,6 @@ const riskStrategyScreenshot = shot('risk-strategy-spot-v2-light.webp')
 const euCraReportScreenshot = shot('eu-cra-overview-spot-light.webp')
 const scannerCoverageScreenshot = shot('coverage-overview-spot-light.webp')
 const accessBrokerScreenshot = shot('access-broker-my-apps-spot-light.webp')
-const reachabilityScreenshot = shot('reachability-finding-spot-light.webp')
 
 const heroTick = ref(0)
 const heroTimer = ref<ReturnType<typeof setInterval> | null>(null)
@@ -1232,9 +1231,6 @@ onUnmounted(() => {
                         <span class="hm-ey hm-ey--mint">Vulnesis CLI · Reachability</span>
                         <h3 class="hm-h3 hm-h3--card hm-h3--on-dark">Is the vulnerable function ever called?</h3>
                         <p class="hm-trio__desc hm-trio__desc--on-dark">See where your code uses the function that the advisory names, with the file and line of each match.</p>
-                        <div class="hm-trio__thumb">
-                            <img :src="reachabilityScreenshot" alt="Reachability evidence for a CVE in Resolve" loading="lazy">
-                        </div>
                         <div class="hm-trio__links">
                             <RouterLink to="/features/sca#reachability" class="hm-lk hm-lk--mint" @click="trackLink('reachability', 'reachability_card')">How reachability is computed</RouterLink>
                             <a :href="DOCS.reachability" target="_blank" rel="noopener noreferrer" class="hm-lk hm-lk--mint" @click="trackLink('docs', 'reachability_card')">Reachability docs</a>
@@ -2830,21 +2826,6 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     &--sand { background: var(--vx-sand-30); }
     &--green { background: color-mix(in srgb, var(--vx-mint-light) 15%, transparent); }
     &--plain { background: var(--vx-ink-05); color: var(--vx-fg-muted); }
-}
-
-.hm-trio__thumb {
-    height: 96px;
-    overflow: hidden;
-    border-radius: 8px;
-    border: 1px solid var(--vx-mint-30);
-
-    img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top left;
-    }
 }
 
 .hm-surface {

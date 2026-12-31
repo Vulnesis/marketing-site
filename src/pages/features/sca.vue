@@ -192,8 +192,8 @@ onUnmounted(() => {
                 class="mk-section mk-section--ink"
                 data-band="ink"
             >
-                <div class="fr-wrap fr-split">
-                    <div class="sca__col">
+                <div class="fr-wrap">
+                    <div class="sca__col sca__col--text">
                         <p class="fr-ey fr-ey--mint">
                             Vulnesis CLI · Reachability
                         </p>
@@ -227,22 +227,6 @@ onUnmounted(() => {
                             </RouterLink>
                         </div>
                     </div>
-                    <figure class="fr-frame fr-frame--dark sca__figure">
-                        <div
-                            class="fr-frame__bar"
-                            aria-hidden="true"
-                        >
-                            <i /><i /><i /><span class="fr-frame__url">resolve.vulnes.is/sca/finding</span>
-                        </div>
-                        <MarketingShot
-                            name="reachability-finding-spot"
-                            theme="light"
-                            frame="bare"
-                            :width="2400"
-                            :height="1688"
-                            alt="Reachability evidence for a CVE in Resolve: the affected symbols, the matching calls in your code, and the functions that make those calls"
-                        />
-                    </figure>
                 </div>
             </section>
 
@@ -500,6 +484,7 @@ onUnmounted(() => {
     margin: 6px 0 0;
 }
 .sca__col { flex: 1 1 0; }
+.sca__col--text { max-width: 760px; }
 .sca__figure { flex: 1.2 1 0; }
 
 .sca__p17 {

@@ -15,7 +15,6 @@ const article = articles.find(a => a.slug === `announcing-reachability`)
 
 const reachabilityShots: ShowcaseShot[] = [
     { name: 'sca-spot', width: 2400, height: 1688, alt: 'The Supply chain page in the Resolve Platform. Tiles count open software composition findings and break them out by reachable, fixable, exploitable, malware and end of life. A weekly chart of discoveries sits above the findings table.' },
-    { name: 'reachability-finding-spot', width: 2400, height: 1688, alt: 'The Reachability tab of an SCA finding in the Resolve Platform. A diagram links the symbols the vulnerable PyYAML version declares as affected, such as full_load, to the matching calls in your code, and then to the functions those calls are reached from.' },
 ]
 const ga4 = useGA4()
 const router = useRouter()
@@ -42,7 +41,7 @@ const audienceWins = [
         icon: 'mdi-account-hard-hat-outline',
         eyebrow: 'For developers',
         title: 'Stop chasing dead findings',
-        body: 'Many criticals sit in functions that your code never uses. Reachability moves those down before they hit your queue. On a mature service the typical drop is 60–90% of "critical" SCA noise, leaving the small set that genuinely need a fix this sprint.',
+        body: 'Many criticals sit in functions that your code never uses. Reachability moves those down before they hit your queue.',
     },
     {
         icon: 'mdi-shield-lock-outline',
@@ -206,10 +205,6 @@ const pixHookNote = 'Strix\'s six always-on hooks (manifest-edit gate, post-inst
                 <div class="stats__item">
                     <span class="mk-stat">0</span>
                     <span class="stats__label">Source files uploaded</span>
-                </div>
-                <div class="stats__item">
-                    <span class="mk-stat">60–90%</span>
-                    <span class="stats__label">Typical noise reduction on mature codebases</span>
                 </div>
             </div>
             <div class="mk-head">

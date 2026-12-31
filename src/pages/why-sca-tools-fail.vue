@@ -11,7 +11,6 @@ import { VDB_SOURCES } from '@shared/marketing-counts'
 
 const scaShots: ShowcaseShot[] = [
     { name: 'sca-spot', width: 2400, height: 1688, alt: 'The Supply chain page in the Resolve Platform. Tiles count open software composition findings and break them out by reachable, fixable, exploitable, malware and end of life. A weekly chart of discoveries sits above the findings table.' },
-    { name: 'reachability-finding-spot', width: 2400, height: 1688, alt: 'The Reachability tab of an SCA finding in the Resolve Platform. A diagram links the symbols the vulnerable PyYAML version declares as affected, such as full_load, to the matching calls in your code, and then to the functions those calls are reached from.' },
 ]
 
 // Chart data interface
