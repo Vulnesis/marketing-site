@@ -36,6 +36,19 @@ export interface ArticleMeta {
 
 export const articles: ArticleMeta[] = [
     {
+        slug: 'announcing-access-broker',
+        path: '/articles/announcing-access-broker',
+        title: 'Access Broker checks every request to your internal apps',
+        description: 'Announcing Access Broker, which stands in front of your internal apps and APIs. It finds out who is calling, checks what they may do, adds the secret the app needs and records the decision.',
+        keywords: 'Access Broker, identity-aware proxy, zero trust access, internal app access, shared API key, secret injection, access requests, access log, deny lists, OpenID Connect, SAML, SSH key sign-in, Terraform, Vulnesis',
+        tags: ['Access Broker', 'Zero Trust', 'Announcement'],
+        publishDate: '2027-01-01',
+        category: 'Product',
+        type: 'Articles',
+        featured: true,
+        docs: [{ label: 'Access Broker docs', href: DOCS.accessBroker }, { label: 'Secrets Vault', href: DOCS.secretsVault }],
+    },
+    {
         slug: VR_SLUG,
         path: VR_PATH,
         title: VR_TITLE,
