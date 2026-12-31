@@ -1097,7 +1097,7 @@ onUnmounted(() => {
                     <div id="reachability" class="hm-trio__card hm-trio__card--dark reveal-on-scroll">
                         <span class="hm-ey hm-ey--mint">Vulnesis CLI · Reachability</span>
                         <h3 class="hm-h3 hm-h3--card hm-h3--on-dark">Is the vulnerable function ever called?</h3>
-                        <p class="hm-trio__desc hm-trio__desc--on-dark">A tree-sitter call graph from your entry points to the symbol in the advisory, with the working shown either way.</p>
+                        <p class="hm-trio__desc hm-trio__desc--on-dark">See where your code uses the function that the advisory names, with the file and line of each match.</p>
                         <div class="hm-trio__thumb">
                             <img :src="reachabilityScreenshot" alt="Reachability evidence for a CVE in Resolve" loading="lazy">
                         </div>

@@ -47,7 +47,7 @@ const useCases: JailUseCase[] = [
     {
         kind: 'VULN',
         title: 'Stop a known exploited vulnerability sitting in a backlog',
-        body: 'Rules filter on the attributes that decide urgency: listed in a KEV catalogue, a published fix available, reachable in your call graph, a direct dependency rather than a transitive one. A repository can carry two hundred findings and still be clean, or carry one and be jailed.',
+        body: 'Rules filter on the attributes that decide urgency: listed in a KEV catalogue, a published fix available, reachable in your code, a direct dependency rather than a transitive one. A repository can carry two hundred findings and still be clean, or carry one and be jailed.',
         rule: 'VULN, flags kev and hasFix, count more than 0',
     },
     {

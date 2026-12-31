@@ -126,7 +126,7 @@ export const HOME_SURFACE_AGENTS = {
 }
 
 export const HOME_TOGETHER = [
-    `The firewall refuses the malicious package. The CLI proves whether the vulnerable one is reachable. The VDB says whether anyone is exploiting it today. Software Factory agents write and test the fix on a Keleustes Sandbox and open the pull request. People approve it, and the monitor tells you when the answer changes.`,
+    `The firewall refuses the malicious package. The CLI shows where your code uses the vulnerable one. The VDB says whether anyone is exploiting it today. Software Factory agents write and test the fix on a Keleustes Sandbox and open the pull request. People approve it, and the monitor tells you when the answer changes.`,
     `Every step writes a standard file that outlives us: CycloneDX, SPDX, SARIF, OpenVEX, STIX. Take them to a competitor tomorrow if we stop earning the renewal.`,
 ]
 

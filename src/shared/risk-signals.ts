@@ -56,7 +56,7 @@ export const RISK_SIGNALS: readonly RiskSignal[] = [
         kind: 'Evidence',
         label: 'Reachability',
         sources: ['Vulnesis CLI tree-sitter reachability', 'semantic grep', 'symbol fallback'],
-        body: 'Whether the vulnerable routine is actually called from your code, not merely present in your lockfile. The CLI assesses a CVE against your call graph and records what it found. "Assessed unreachable" is a separate rule from "reachable", on purpose, because a finding nobody has looked at is not the same as one you have ruled out.',
+        body: 'Whether your code uses the vulnerable routine, not merely has the package in your lockfile. The CLI searches your code for the routine and records what it found. "Assessed unreachable" is a separate rule from "reachable", on purpose, because a finding nobody has looked at is not the same as one you have ruled out.',
     },
     {
         key: 'traceability',

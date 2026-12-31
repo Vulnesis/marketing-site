@@ -177,7 +177,8 @@ export const footerBottomLinks: SiteLink[] = [
  * Home and the demo form are reachable from the footer logo and CTA button;
  * the console pages live behind the app nav; the package-firewall comparison
  * cluster hangs off /features/package-firewall; /compare/sbom-cbom-aibom is a
- * search-entry page with no on-site link at all, by design.
+ * search-entry page with no on-site link at all, by design; /compare/sca hangs
+ * off /features/sca.
  */
 export const unlinkedSitemapEntries: SitemapEntry[] = [
     { loc: '/', changefreq: 'weekly', priority: '1.0' },
@@ -208,6 +209,7 @@ export const unlinkedSitemapEntries: SitemapEntry[] = [
     { loc: '/compare/package-firewall-vs-socket', changefreq: 'monthly', priority: '0.7' },
     { loc: '/compare/package-firewall-vs-jfrog', changefreq: 'monthly', priority: '0.7' },
     { loc: '/compare/package-firewall-vs-devguard', changefreq: 'monthly', priority: '0.7' },
+    { loc: '/compare/sca', changefreq: 'monthly', priority: '0.8' },
     { loc: '/compare/sbom-cbom-aibom', changefreq: 'monthly', priority: '0.7' },
 ]
 

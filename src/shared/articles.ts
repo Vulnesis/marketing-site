@@ -363,7 +363,7 @@ export const articles: ArticleMeta[] = [
         path: '/articles/announcing-reachability',
         title: 'Reachability is live: find the code that actually matters',
         description: 'Announcing reachability for the Vulnesis Code Scanner,  precise per-CVE detection patterns, evaluated locally against your source across 17 languages, no source upload. Cuts the SCA queue by 60-90% on mature codebases, ships audit-grade evidence for VEX, and gives security vendors a defensible reachability story without rebuilding the database.',
-        keywords: 'reachability, code scanner, SCA, vulnerability prioritisation, VEX, semantic reachability, intent-to-use, reachability, AI coding agents, Vulnesis VDB, NVD alternative, GHSA, OSV, GCVE, CodeQL comparison, Snyk SAST comparison, Strix AI assistant, SBOM',
+        keywords: 'reachability, code scanner, SCA, vulnerability prioritisation, VEX, semantic reachability, intent-to-use, reachability, AI coding agents, Vulnesis VDB, NVD alternative, GHSA, OSV, GCVE, Strix AI assistant, SBOM',
         tags: ['Reachability', 'Code Scanner', 'Announcement'],
         publishDate: '2026-05-17',
         category: 'Product',

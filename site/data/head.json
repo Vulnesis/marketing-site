@@ -610,7 +610,7 @@
       "item": {
        "@type": "SoftwareSourceCode",
        "name": "Code Scanner CLI",
-       "description": "One AGPL-3.0 binary covering SCA, SAST, secrets, IaC, containers and licences. It proves reachability with tree-sitter call graphs, runs malscan over your installed dependency bytes, enforces quality gates, detects suppression drift, imports Dependabot alerts, scans compiled binaries, and emits an AI-BOM and a post-quantum CBOM. Drop it into a pre-commit hook or a CI step.",
+       "description": "One AGPL-3.0 binary covering SCA, SAST, secrets, IaC, containers and licences. It shows where your code uses the vulnerable function, runs malscan over your installed dependency bytes, enforces quality gates, detects suppression drift, imports Dependabot alerts, scans compiled binaries, and emits an AI-BOM and a post-quantum CBOM. Drop it into a pre-commit hook or a CI step.",
        "codeRepository": "https://github.com/Vulnesis/cli",
        "license": "AGPL-3.0"
       }
@@ -23925,6 +23925,88 @@
    }
   ]
  },
+ "/compare/sca": {
+  "title": "Vulnesis vs Snyk, Sonatype, Mend, Black Duck, Endor Labs and Socket | Vulnesis",
+  "description": "Six software composition analysis (SCA) products beside Vulnesis: free plans, languages, reachability, SBOM and licences. Every fact links to the vendor's own page, and each section says when the other product fits better.",
+  "keywords": "SCA comparison, software composition analysis tools, Snyk alternative, Sonatype alternative, Mend alternative, Black Duck alternative, Endor Labs alternative, Socket alternative, open source SCA",
+  "robots": "index, follow",
+  "ogType": "article",
+  "ogImage": "https://www.vulnes.is/images/og.png",
+  "twitterImage": "https://www.vulnes.is/images/og.png",
+  "jsonLd": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Vulnesis and six other SCA products",
+    "description": "Six software composition analysis (SCA) products beside Vulnesis: free plans, languages, reachability, SBOM and licences. Every fact links to the vendor's own page, and each section says when the other product fits better.",
+    "url": "https://www.vulnes.is/compare/sca",
+    "keywords": "SCA comparison, software composition analysis tools, Snyk alternative, Sonatype alternative, Mend alternative, Black Duck alternative, Endor Labs alternative, Socket alternative, open source SCA",
+    "image": "https://www.vulnes.is/images/og.png",
+    "author": {
+     "@type": "Organization",
+     "name": "Vulnesis",
+     "url": "https://www.vulnes.is",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.vulnes.is/images/og.png"
+     },
+     "description": "Unified AppSec platform built on the Vulnesis VDB, which aggregates 150+ vulnerability and exploit sources. One CLI for SCA, SAST, secrets, IaC, container, binary and malware scanning; an install-time Package Firewall; an AI Firewall that governs model calls; Software Factory agents that open verified pull requests for people to approve; and a free vulnerability-intelligence API.",
+     "sameAs": [
+      "https://github.com/Vulnesis",
+      "https://github.com/Vulnesis/cli",
+      "https://github.com/Vulnesis/strix-ai-coding-assistant",
+      "https://twitter.com/vulnetix",
+      "https://www.linkedin.com/company/vulnesis"
+     ]
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Vulnesis",
+     "url": "https://www.vulnes.is",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.vulnes.is/images/og.png"
+     },
+     "description": "Unified AppSec platform built on the Vulnesis VDB, which aggregates 150+ vulnerability and exploit sources. One CLI for SCA, SAST, secrets, IaC, container, binary and malware scanning; an install-time Package Firewall; an AI Firewall that governs model calls; Software Factory agents that open verified pull requests for people to approve; and a free vulnerability-intelligence API.",
+     "sameAs": [
+      "https://github.com/Vulnesis",
+      "https://github.com/Vulnesis/cli",
+      "https://github.com/Vulnesis/strix-ai-coding-assistant",
+      "https://twitter.com/vulnetix",
+      "https://www.linkedin.com/company/vulnesis"
+     ]
+    },
+    "mainEntityOfPage": {
+     "@type": "WebPage",
+     "@id": "https://www.vulnes.is/compare/sca"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.vulnes.is/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Compare",
+      "item": "https://www.vulnes.is/compare/sca"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SCA products",
+      "item": "https://www.vulnes.is/compare/sca"
+     }
+    ]
+   }
+  ]
+ },
  "/compare/sbom-cbom-aibom": {
   "title": "SBOM vs CBOM vs AI-BOM: Prisma Cloud, GitLab, Snyk and Vulnesis compared | Vulnesis",
   "description": "A sourced, feature-by-feature comparison of software, cryptography and AI bills of materials across four code scanners: Palo Alto Networks Prisma Cloud, GitLab Ultimate, Snyk and Vulnesis. Every verdict traces to vendor documentation, an open issue in the vendor tracker, or written vendor answers.",
@@ -25753,8 +25835,8 @@
  },
  "/features/sca": {
   "title": "Software Composition Analysis: beyond what the lockfile says | Vulnesis",
-  "description": "Vulnesis SCA reads dependencies from six places, checks each against 150+ reconciled sources, proves whether the vulnerable code is reachable, and names the closest version that is clean on every axis.",
-  "keywords": "SCA, software composition analysis, dependency scanning, lockfile analysis, transitive dependencies, reachability analysis, call graph, Safe Harbour, safe version, CycloneDX SBOM, quality gate, end of life, malicious packages, KEV, EPSS, version lag, cooldown, unpinned dependencies, Vulnesis",
+  "description": "Vulnesis SCA reads dependencies from six places, checks each against 150+ reconciled sources, shows where your code uses the vulnerable function, and names the closest version that is clean on every axis.",
+  "keywords": "SCA, software composition analysis, dependency scanning, lockfile analysis, transitive dependencies, reachability analysis, Safe Harbour, safe version, CycloneDX SBOM, quality gate, end of life, malicious packages, KEV, EPSS, version lag, cooldown, unpinned dependencies, Vulnesis",
   "robots": "index, follow",
   "ogType": "website",
   "ogImage": "https://www.vulnes.is/images/og.png",
@@ -25764,7 +25846,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Vulnesis Software Composition Analysis",
-    "description": "Vulnesis SCA reads dependencies from six places, checks each against 150+ reconciled sources, proves whether the vulnerable code is reachable, and names the closest version that is clean on every axis.",
+    "description": "Vulnesis SCA reads dependencies from six places, checks each against 150+ reconciled sources, shows where your code uses the vulnerable function, and names the closest version that is clean on every axis.",
     "url": "https://www.vulnes.is/features/sca",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Linux, macOS, Windows",
@@ -27227,13 +27309,5 @@
     ]
    }
   ]
- },
- "/vulnesis-vs-plextrac-nucleus": {
-  "title": "Vulnesis vs PlexTrac and Nucleus | Vulnesis",
-  "description": "A comparison of the Vulnesis, PlexTrac and Nucleus vulnerability management platforms, with a scoring table in which you set the weights.",
-  "robots": "index, follow",
-  "ogType": "article",
-  "ogImage": "https://www.vulnes.is/images/og.png",
-  "twitterImage": "https://www.vulnes.is/images/og.png"
  }
 }

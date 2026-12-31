@@ -290,7 +290,7 @@ onUnmounted(() => {
                                 Code Scanner CLI
                             </h3>
                             <p class="os-cli__body">
-                                One AGPL-3.0 binary covering SCA, SAST, secrets, IaC, containers and licences. It proves reachability with tree-sitter call graphs, runs malscan over your installed dependency bytes, enforces quality gates, detects suppression drift, imports Dependabot alerts, scans compiled binaries, and emits an AI-BOM and a post-quantum CBOM. Drop it into a pre-commit hook or a CI step.
+                                One AGPL-3.0 binary covering SCA, SAST, secrets, IaC, containers and licences. It shows where your code uses the vulnerable function, runs malscan over your installed dependency bytes, enforces quality gates, detects suppression drift, imports Dependabot alerts, scans compiled binaries, and emits an AI-BOM and a post-quantum CBOM. Drop it into a pre-commit hook or a CI step.
                             </p>
                             <div class="os-cli__chips">
                                 <span

@@ -63,8 +63,8 @@ onUnmounted(() => {
 <template>
     <SeoPageLayout
         title="Software Composition Analysis: beyond what the lockfile says"
-        :description="`Vulnesis SCA reads dependencies from six places, checks each against ${VDB_SOURCES} reconciled sources, proves whether the vulnerable code is reachable, and names the closest version that is clean on every axis.`"
-        keywords="SCA, software composition analysis, dependency scanning, lockfile analysis, transitive dependencies, reachability analysis, call graph, Safe Harbour, safe version, CycloneDX SBOM, quality gate, end of life, malicious packages, KEV, EPSS, vulnesis sca"
+        :description="`Vulnesis SCA reads dependencies from six places, checks each against ${VDB_SOURCES} reconciled sources, shows where your code uses the vulnerable function, and names the closest version that is clean on every axis.`"
+        keywords="SCA, software composition analysis, dependency scanning, lockfile analysis, transitive dependencies, reachability analysis, Safe Harbour, safe version, CycloneDX SBOM, quality gate, end of life, malicious packages, KEV, EPSS, vulnesis sca"
     >
         <div class="sca">
             <!-- Hero -->
@@ -81,7 +81,7 @@ onUnmounted(() => {
                             Beyond what <em>the lockfile says</em>
                         </h1>
                         <p class="fr-lede fr-mutd sca__hero-lede">
-                            Vulnesis reads dependencies from six places, not one, checks each against {{ VDB_SOURCES }} reconciled sources, proves whether the vulnerable code is reachable, and names the closest version that is clean on every axis.
+                            Vulnesis reads dependencies from six places, not one, checks each against {{ VDB_SOURCES }} reconciled sources, shows where your code uses the vulnerable function, and names the closest version that is clean on every axis.
                         </p>
                         <div class="fr-hero__actions">
                             <GetDemoButton location="sca_hero" />
@@ -201,10 +201,10 @@ onUnmounted(() => {
                             Is the vulnerable function ever called?
                         </h2>
                         <p class="fr-mutd sca__p17">
-                            The CLI builds a call graph with tree-sitter and walks it from your entry points to the vulnerable symbol named in the advisory. A dependency you never call the affected code path of is a finding you can close with evidence rather than an argument. The surface is shown either way, including when the verdict is unreachable, so a reviewer can check the working.
+                            The scanner searches the syntax tree of your code, and of the installed package, for the function that the advisory names. You see the file and line of each match. A match tells you where to look first. No match is a strong signal, not a guarantee: reflection and generated code can hide a call.
                         </p>
                         <p class="fr-mutd sca__p15">
-                            The queries are served per vulnerability, across 17 languages, and your source never leaves the machine. Unreachable verdicts become VEX evidence.
+                            It reads 17 languages, and your source never leaves the machine. Included from the Pro plan.
                         </p>
                         <div class="fr-links">
                             <a
@@ -218,6 +218,12 @@ onUnmounted(() => {
                                 @click="trackCrossLink('/articles/announcing-reachability')"
                             >
                                 Read the announcement
+                            </RouterLink>
+                            <RouterLink
+                                to="/compare/sca"
+                                @click="trackCrossLink('/compare/sca')"
+                            >
+                                Compare with other SCA products
                             </RouterLink>
                         </div>
                     </div>
@@ -234,7 +240,7 @@ onUnmounted(() => {
                             frame="bare"
                             :width="2400"
                             :height="1688"
-                            alt="Reachability evidence for a CVE in Resolve: the call path from entry points to the vulnerable symbol"
+                            alt="Reachability evidence for a CVE in Resolve: the affected symbols, the matching calls in your code, and the functions that make those calls"
                         />
                     </figure>
                 </div>

@@ -42,13 +42,13 @@ const audienceWins = [
         icon: 'mdi-account-hard-hat-outline',
         eyebrow: 'For developers',
         title: 'Stop chasing dead findings',
-        body: 'Most criticals never reach an execution path in your codebase. Reachability filters those out before they hit your queue. On a mature service the typical drop is 60–90% of "critical" SCA noise, leaving the small set that genuinely need a fix this sprint.',
+        body: 'Many criticals sit in functions that your code never uses. Reachability moves those down before they hit your queue. On a mature service the typical drop is 60–90% of "critical" SCA noise, leaving the small set that genuinely need a fix this sprint.',
     },
     {
         icon: 'mdi-shield-lock-outline',
         eyebrow: 'For security teams',
         title: 'Ship audit-grade VEX',
-        body: 'When the affected routine isn\'t in the call path you get file-and-line evidence that drops straight into VEX analysis.detail with a defensible vulnerable_code_not_in_execute_path justification. When it is reachable, you get a precise call-site reference to hand the engineer.',
+        body: 'When your code uses the affected routine, you get the file and line to hand the engineer. When no use is found, you have a strong signal for a VEX statement. It is not a guarantee: reflection and generated code can hide a call.',
     },
     {
         icon: 'mdi-server-network-outline',
@@ -82,7 +82,7 @@ const reachabilitySteps = [
     {
         num: 3,
         title: 'Cuts the queue, defends the decision',
-        body: 'Developers stop chasing CVEs whose affected routine is nowhere in the call path. Security teams get file-and-line evidence that survives an audit and exports straight to VEX. Two halves of one workflow, fed by one signal.',
+        body: 'Developers look first at CVEs whose affected routine their code uses. Security teams get file-and-line evidence that survives an audit and exports straight to VEX. Two halves of one workflow, fed by one signal.',
     },
 ]
 
@@ -123,9 +123,9 @@ const vdbEndpoints = [
 ]
 
 const pixSkills = [
-    { command: '/vulnetix:soc-triage',            trigger: 'Daily SOC pull',  icon: 'mdi-clipboard-list-outline', description: 'Reachability narrows the daily backlog before it hits the engineer. Findings whose affected routine is provably not in the call path drop to a lower tier automatically.' },
+    { command: '/vulnetix:soc-triage',            trigger: 'Daily SOC pull',  icon: 'mdi-clipboard-list-outline', description: 'Reachability narrows the daily backlog before it hits the engineer. Findings whose affected routine is not found in your code drop to a lower tier automatically.' },
     { command: '/vulnetix:code-review-security',  trigger: 'PR review',       icon: 'mdi-source-pull',           description: 'PR reviews now distinguish "reachable in the diff" from "package-only" findings. Critical-tier reachable findings block; package-only criticals annotate.' },
-    { command: '/vulnetix:fix',                   trigger: 'On demand',       icon: 'mdi-wrench-outline',         description: 'Fix proposals fire on findings whose affected routine is in the call path. Avoids waking the dev to bump a transitive that nothing in the project actually calls.' },
+    { command: '/vulnetix:fix',                   trigger: 'On demand',       icon: 'mdi-wrench-outline',         description: 'Fix proposals fire on findings whose affected routine your code uses. Avoids waking the dev to bump a transitive that nothing in the project actually calls.' },
     { command: '/vulnetix:remediation',           trigger: 'Post-patch',      icon: 'mdi-check-decagram-outline', description: 'Verification step re-runs reachability after the bump and attests that the previously-matched call-site no longer appears under x_reachability. Closes the loop on the VEX statement.' },
     { command: '/vulnetix:dep-add-guard',         trigger: 'Manifest edit',   icon: 'mdi-shield-plus-outline',    description: 'Pre-add gate checks whether the candidate dependency would expose a reachable CVE in the project\'s languages before the install runs.' },
     { command: '/vulnetix:vuln',                  trigger: 'On demand',       icon: 'mdi-magnify',                description: 'Single-CVE lookup now surfaces per-language reachability patterns inline alongside the affected routines list and the SSVC decision.' },
@@ -133,15 +133,6 @@ const pixSkills = [
 
 const pixHookNote = 'Strix\'s six always-on hooks (manifest-edit gate, post-install scan, pre-commit scan, session dashboard, stop reminder, context injection) feed reachability state into every interaction. The agent sees not just "this dep has a CVE" but "this dep has a CVE whose affected routine is reachable at src/x.ts:42".'
 
-const comparisonRows = [
-    { tool: 'Dependabot',  tier: 'Tier 1: package-level',                       mechanism: 'Manifest match against feeds',                                                          upload: 'No upload',          languages: 'Whatever the registry reports' },
-    { tool: 'osv-scanner', tier: 'Tier 1: package-level',                       mechanism: 'Manifest match against OSV',                                                            upload: 'No upload',          languages: 'Tier-1 only, language-agnostic' },
-    { tool: 'Grype',       tier: 'Tier 1: package-level',                       mechanism: 'Manifest match. Linkage check is a manual Tier-1.5 step.',                              upload: 'No upload',          languages: 'Tier-1 only' },
-    { tool: 'Trivy',       tier: 'Tier 1: package-level',                       mechanism: 'Manifest match. Same shape as Grype.',                                                  upload: 'No upload',          languages: 'Tier-1 only' },
-    { tool: 'CodeQL',      tier: 'Tier 2: call-graph + taint',                  mechanism: 'Interprocedural call-graph. Misses framework auto-wiring by default; needs hand-written queries per framework.', upload: 'Source upload to GitHub-hosted analysis', languages: 'Per-language QL packs' },
-    { tool: 'Snyk SAST',   tier: 'Tier 2: taint codeFlow',                      mechanism: 'Interprocedural taint. Misses framework auto-wiring by default.',                       upload: 'Source upload to Snyk cloud', languages: 'Multi-language' },
-    { tool: 'Vulnesis',    tier: 'Tier 3: call-graph + semantic / intent-to-use', mechanism: 'Per-CVE precision patterns, evaluated against language-aware grammars locally. Captures framework auto-config, reflection, DI, plugin-system wiring.', upload: 'No source upload', languages: '17 languages', isUs: true },
-]
 </script>
 
 
@@ -161,7 +152,7 @@ const comparisonRows = [
             <template #lede>
                 <p class="mk-hero__lede">
                     The Vulnesis Code Scanner now answers the question traditional SCA tools have been ducking for decades:
-                    is the affected routine actually in your call path? On-device. Across 17 languages.
+                    does your code use the affected routine? On-device. Across 17 languages.
                     No source leaves your machine. No reliance on NVD enrichment. Audit-grade evidence ready for VEX.
                 </p>
                 <div class="install">
@@ -213,8 +204,8 @@ const comparisonRows = [
                     <span class="stats__label">Languages with installed grammars</span>
                 </div>
                 <div class="stats__item">
-                    <span class="mk-stat">Tier 3</span>
-                    <span class="stats__label">call-graph + Semantic / intent-to-use evidence</span>
+                    <span class="mk-stat">0</span>
+                    <span class="stats__label">Source files uploaded</span>
                 </div>
                 <div class="stats__item">
                     <span class="mk-stat">60–90%</span>
@@ -468,59 +459,6 @@ const comparisonRows = [
             </div>
         </MkBand>
 
-        <!-- ─── How it compares ───────────────────────────────────────────── -->
-        <MkBand>
-            <div class="mk-head">
-                <p class="mk-ey">
-                    How it compares
-                </p>
-                <h2 class="mk-h2 mk-h2--narrow">
-                    Tier 1 stops at the lockfile. Tier 2 misses a lot of use cases. Tier 3 closes the gap.
-                </h2>
-                <p class="mk-lede">
-                    The three-tier model for reachability evidence is well established: Tier 1 reads the manifest,
-                    Tier 2 only builds a call-graph, Tier 3 reasons about how frameworks, DI containers, and reflection
-                    wire your code together at runtime with a enriched call graph. Today's mainstream tools sit at Tier 1 or Tier 2.
-                </p>
-            </div>
-            <div class="compare__table-wrap">
-                <table class="compare-table">
-                    <thead>
-                        <tr>
-                            <th class="compare-table__col-tool">
-                                Tool
-                            </th>
-                            <th>Tier</th>
-                            <th>Mechanism</th>
-                            <th>Source upload</th>
-                            <th>Language coverage</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr
-                            v-for="row in comparisonRows"
-                            :key="row.tool"
-                            :class="{ 'compare-table__row--us': row.isUs }"
-                        >
-                            <td class="compare-table__tool">
-                                {{ row.tool }}
-                            </td>
-                            <td>{{ row.tier }}</td>
-                            <td>{{ row.mechanism }}</td>
-                            <td>{{ row.upload }}</td>
-                            <td>{{ row.languages }}</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="mk-body note">
-                Vulnesis is the only mainstream Tier-3 option in mid-2026, and it complements rather than
-                replaces the Tier-2 tools. If the question is a precise call-edge between two methods in pure
-                application code, CodeQL or Snyk SAST will still answer it more sharply. If the question
-                involves Spring auto-config, Quarkus extensions, Rails autoloading, .NET DI, ServiceLoader, or
-                a plugin system, Vulnesis is the only tool that sees the wiring at all.
-            </p>
-        </MkBand>
 
         <!-- ─── What's next ───────────────────────────────────────────────── -->
         <MkBand flush>
@@ -551,7 +489,7 @@ const comparisonRows = [
                 Try <em>reachability</em> today.
             </template>
             <p class="cta-lede">
-                <RouterLink to="/features/community" class="cta-link">Free Community</RouterLink> API key. No card. Install the CLI and run a scan in under five minutes.
+                <RouterLink to="/features/community" class="cta-link">Free Community</RouterLink> API key. No card. Install the CLI and run a scan in under five minutes. Reachability is included from the Pro plan.
             </p>
             <p class="cta-lede">
                 <a :href="DOCS.cli" target="_blank" rel="noopener noreferrer" class="cta-link">Browse the CLI docs →</a>
@@ -918,60 +856,6 @@ const comparisonRows = [
     }
 }
 
-// ── Compare ───────────────────────────────────────────
-.compare__table-wrap {
-    overflow-x: auto;
-    border-radius: 14px;
-    background: var(--vx-white);
-    border: 1px solid mk.$hair-soft;
-}
-
-.compare-table {
-    width: 100%;
-    min-width: 820px;
-    border-collapse: collapse;
-
-    th,
-    td {
-        padding: 14px 18px;
-        text-align: left;
-        vertical-align: top;
-        border-bottom: 1px solid mk.$hair-soft;
-        font-size: 14px;
-    }
-
-    th {
-        font-family: mk.$mono;
-        font-size: 12px;
-        font-weight: 400;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        color: var(--vx-ink);
-        background: var(--vx-ink-05);
-    }
-
-    td {
-        line-height: 1.55;
-        color: var(--vx-fg-muted);
-    }
-
-    tbody tr:last-child td { border-bottom: 0; }
-}
-
-.compare-table__tool {
-    font-weight: 600;
-    white-space: nowrap;
-    color: var(--vx-ink) !important;
-}
-
-.compare-table__row--us {
-    background: var(--vx-mint-12);
-
-    td { color: var(--vx-ink); font-weight: 500; }
-}
-
-// ── Closing CTA extras ────────────────────────────────
 .cta-lede {
     max-width: 640px;
     margin: 18px auto 0;
