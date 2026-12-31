@@ -4,7 +4,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import NavigationHeader from './NavigationHeader.vue'
-import { consoleNavGroups } from '@/shared/console-nav'
+import { accountMenu } from '@/shared/console-nav'
+import { mobileProducts } from '@/shared/mobile-products'
+import { ROUTES } from '@/url-map/table'
 
 const authState = vi.hoisted(() => ({
     isAuthenticated: false,
@@ -125,6 +127,17 @@ describe('NavigationHeader full-screen menu', () => {
         expect(wrapper.findAll('.nav-links .nav-link').map(n => n.text())).toEqual(['Software Factory', 'AI features', 'Free tier', 'Research Lab'])
     })
 
+    it('gives every bar and menu link an address', async () => {
+        const { wrapper } = await mountHeader()
+
+        await wrapper.find('.mobile-menu-btn').trigger('click')
+
+        const links = wrapper.findAll('a.nav-link, a.mobile-nav-link')
+
+        expect(links.length).toBeGreaterThan(8)
+        for (const link of links) expect(link.attributes('href'), link.text()).toBeTruthy()
+    })
+
     it('links Software Factory from the top bar and the full-screen menu', async () => {
         const { wrapper } = await mountHeader()
 
@@ -146,32 +159,51 @@ describe('NavigationHeader full-screen menu', () => {
         expect(repo.element.nextElementSibling?.textContent).toContain('Try Vulnesis')
     })
 
-    it('renders every non-admin console group when signed in', async () => {
+    it('groups the signed-in menu by product, each with a few main pages', async () => {
         authState.isAuthenticated = true
         const { wrapper } = await mountHeader()
 
         await wrapper.find('.mobile-menu-btn').trigger('click')
 
-        const expected = consoleNavGroups.filter(g => !g.adminOnly)
-        const rendered = wrapper.findAll('.mobile-menu-group__title').map(n => n.text())
+        expect(wrapper.findAll('.mobile-menu-group__title').map(n => n.text())).toEqual([
+            'Resolve', 'Software Factory', 'Guardian', 'Package Firewall', 'AI Firewall', 'Malscan', 'Access Broker', 'Community',
+        ])
+        for (const group of wrapper.findAll('.mobile-menu-group')) {
+            const links = group.findAll('.mobile-nav-link').length
 
-        expect(rendered).toEqual(expected.map(g => g.heading))
-        expect(rendered).not.toContain('Admin')
+            expect(links).toBeGreaterThanOrEqual(3)
+            expect(links).toBeLessThanOrEqual(4)
+        }
+        expect(wrapper.findAll('.mobile-menu-group__toggle[aria-expanded="true"]')).toHaveLength(0)
     })
 
-    it('adds the Admin group only for a Vulnesis admin', async () => {
+    it('puts the account pages in their own section at the top', async () => {
+        authState.isAuthenticated = true
+        const { wrapper } = await mountHeader()
+
+        await wrapper.find('.mobile-menu-btn').trigger('click')
+
+        const first = wrapper.find('.mobile-menu-overlay__body').element.firstElementChild!
+
+        expect(first.classList.contains('mobile-nav-section--account')).toBe(true)
+        expect(wrapper.findAll('.mobile-account-links .mobile-link-title').map(n => n.text())).toEqual([
+            ...accountMenu.map(i => i.label), 'Preferences', 'Sign out',
+        ])
+    })
+
+    it('links Admin in the account section only for a Vulnesis admin', async () => {
         authState.isAuthenticated = true
         authState.isAdmin = true
         const { wrapper } = await mountHeader()
 
         await wrapper.find('.mobile-menu-btn').trigger('click')
 
-        expect(wrapper.findAll('.mobile-menu-group__title').map(n => n.text())).toContain('Admin')
+        expect(wrapper.findAll('.mobile-account-links .mobile-link-title').map(n => n.text())).toContain('Admin')
     })
 
-    it('expands the group owning the current route and collapses the rest', async () => {
+    it('opens the product that owns the current page and collapses the rest', async () => {
         authState.isAuthenticated = true
-        const { wrapper } = await mountHeader('/resolve/malware')
+        const { wrapper } = await mountHeader('/resolve/findings')
 
         await wrapper.find('.mobile-menu-btn').trigger('click')
 
@@ -179,20 +211,15 @@ describe('NavigationHeader full-screen menu', () => {
             .filter(g => g.find('.mobile-menu-group__toggle').attributes('aria-expanded') === 'true')
             .map(g => g.find('.mobile-menu-group__title').text())
 
-        expect(open).toEqual(['Findings'])
+        expect(open).toEqual(['Resolve'])
     })
 
-    it('exposes every link of an expanded group', async () => {
-        authState.isAuthenticated = true
-        const { wrapper } = await mountHeader('/resolve/findings')
+    it('links only pages in the address table, on the product\'s own host', () => {
+        for (const product of mobileProducts) {
+            const host = product.key === 'community' ? 'www' : product.key
 
-        await wrapper.find('.mobile-menu-btn').trigger('click')
-
-        const findings = consoleNavGroups.find(g => g.key === 'findings')!
-        const group = wrapper.findAll('.mobile-menu-group')
-            .find(g => g.find('.mobile-menu-group__title').text() === 'Findings')!
-
-        expect(group.findAll('.mobile-nav-link')).toHaveLength(findings.items.length)
+            for (const link of product.links) expect(ROUTES[link.to]?.[0], link.to).toBe(host)
+        }
     })
 
     it('closes on a route change that did not come from a menu click', async () => {

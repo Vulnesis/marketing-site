@@ -2,7 +2,8 @@
  * Resolve Platform navigation, shared by every surface that renders it:
  *
  *   - src/layouts/components/AppSidebar.vue   the desktop rail on /resolve/*
- *   - src/components/NavigationHeader.vue     the full-screen menu below 1280px
+ *   - src/components/NavigationHeader.vue     the account links of the full-screen menu
+ *                                             (its products are in mobile-products.ts)
  *   - src/ssr/pages.ts (appSidebarHtml)       the crawler-visible copy
  *
  * It used to live inline in AppSidebar.vue, which meant the mobile menu and the
