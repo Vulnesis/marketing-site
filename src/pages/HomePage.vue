@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import EmbeddedCTAForm from '@/components/EmbeddedCTAForm.vue'
 import GetDemoButton from '@/components/marketing/GetDemoButton.vue'
+import HomeCategories from '@/components/home/HomeCategories.vue'
 import HomeFirewallDiagram from '@/components/HomeFirewallDiagram.vue'
 import NavigationHeader from '@/components/NavigationHeader.vue'
 import SfHeroLine from '@/components/software-factory/sf-hero-line.vue'
@@ -55,7 +56,6 @@ import { BROWSER_ID_SCHEME_COUNT, CICD_PLATFORM_COUNT, VDB_SOURCES } from '@shar
 // /platform, /vdb, /open-source, /features/sca, /integrations and /features/ai.
 const shot = (file: string): string => `https://vulnes.is/marketing/images/${file}`
 
-const riskStrategyScreenshot = shot('risk-strategy-spot-v2-light.webp')
 const euCraReportScreenshot = shot('eu-cra-overview-spot-light.webp')
 const scannerCoverageScreenshot = shot('coverage-overview-spot-light.webp')
 const accessBrokerScreenshot = shot('access-broker-my-apps-spot-light.webp')
@@ -110,44 +110,6 @@ const documentedToolCount = DOCUMENTED_TOOL_COUNT
 
 // The hero h1 names the Resolve Platform with one figure, the documented tool count; the crawler copy reads the same function.
 const heroH1 = homeHeroH1(DOCUMENTED_TOOL_COUNT)
-
-// AppSec category glossary. Kept in content parity with the "One platform, every
-// AppSec category" band in the home SSR page (src/ssr/pages.ts, APPSEC_CATEGORIES):
-// every acronym is stated AND expanded so both forms read for humans and index for
-// crawlers. Serving bots category copy humans never see would be cloaking.
-interface AppSecCategory {
-    abbr: string
-    full: string
-    description: string
-}
-
-const appSecCategories: AppSecCategory[] = [
-    {
-        abbr: 'ASPM',
-        full: 'Application Security Posture Management',
-        description: 'One live view of application security posture across every repository, scanner and environment, with an owner and business context attached to each finding.',
-    },
-    {
-        abbr: 'UVM',
-        full: 'Unified Vulnerability Management',
-        description: 'Every finding from every source deduplicated and normalised into one prioritised queue, instead of a separate backlog per tool.',
-    },
-    {
-        abbr: 'ASOC',
-        full: 'Application Security Orchestration and Correlation',
-        description: `SARIF, SPDX and CycloneDX from ${DOCUMENTED_TOOL_COUNT} documented security tools, normalised against one schema. Overlapping results from four scanners collapse into a single decision with one owner.`,
-    },
-    {
-        abbr: 'CTEM',
-        full: 'Continuous Threat Exposure Management',
-        description: 'Exposure is scoped and scored against reachability and live exploit intelligence, then re-validated as the intelligence moves. Remediation is tracked against your SLA.',
-    },
-    {
-        abbr: 'RBVM',
-        full: 'Risk-Based Vulnerability Management',
-        description: 'Rank open findings against an ordered risk strategy your organisation owns: malware, KEV, EPSS, Coalition ESS, CVSS, CWSS and custom scores.',
-    },
-]
 
 interface MonitoringStep {
     step: string
@@ -831,48 +793,10 @@ onUnmounted(() => {
             </div>
         </section>
 
-        <!-- 4. The AppSec category set Resolve spans (SEO + clarity, parity with SSR) -->
+        <!-- 4. Every category a buyer may have on a shortlist, and the product that covers it -->
         <section id="categories" class="hm-section hm-section--short-top">
             <div class="hm-wrap">
-                <div class="hm-split hm-split--top hm-split--wide-gap">
-                    <div class="hm-categories__intro">
-                        <span class="hm-ey hm-ey--strong reveal-on-scroll">One platform, every AppSec category</span>
-                        <h2 class="hm-h2 reveal-on-scroll">Retire the point tools and their dashboards</h2>
-                        <p class="hm-lede reveal-on-scroll">
-                            The Resolve Platform is an Application Security Posture Management (ASPM) platform that also
-                            delivers Unified Vulnerability Management (UVM), Application Security Orchestration and
-                            Correlation (ASOC), Continuous Threat Exposure Management (CTEM) and Risk-Based Vulnerability
-                            Management (RBVM) in one place, on top of the DevSecOps scanning (SCA, SAST, secrets, IaC and
-                            container) you already run.
-                        </p>
-                    </div>
-                    <dl class="hm-categories reveal-on-scroll">
-                        <div
-                            v-for="cat in appSecCategories"
-                            :key="cat.abbr"
-                            class="hm-categories__row"
-                        >
-                            <dt class="hm-categories__abbr" :class="{ 'hm-categories__abbr--accent': cat.abbr === 'RBVM' }">{{ cat.abbr }}</dt>
-                            <dd class="hm-categories__body">
-                                <h3 class="hm-categories__full">{{ cat.full }}</h3>
-                                <p class="hm-categories__desc">{{ cat.description }}</p>
-                                <RouterLink
-                                    v-if="cat.abbr === 'RBVM'"
-                                    to="/features/risk-prioritization"
-                                    class="hm-lk"
-                                    @click="trackLink('risk_prioritization', 'categories')"
-                                >How risk prioritization works</RouterLink>
-                            </dd>
-                        </div>
-                    </dl>
-                </div>
-                <div class="hm-split hm-categories__proof">
-                    <div class="hm-frame hm-categories__shot reveal-on-scroll">
-                        <div class="hm-frame__bar" aria-hidden="true"><i /><i /><i /><span class="hm-frame__url">resolve.vulnes.is/settings/risk-prioritization</span></div>
-                        <img v-zoom-image :src="riskStrategyScreenshot" alt="The Risk Prioritization page: the same findings ranked by vendor CVSS, by EPSS and by the organisation's own Exploit driven strategy, with lines joining each finding across the columns" loading="lazy" width="2400" height="1688">
-                    </div>
-                    <p class="hm-pullquote reveal-on-scroll">Drag a rule above another and every open finding re-tiers against it, in the order your organisation decides.</p>
-                </div>
+                <HomeCategories />
             </div>
         </section>
 
@@ -2369,75 +2293,6 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     &--on-dark { border-top: 1px solid color-mix(in srgb, var(--vx-bone) 40%, transparent); }
 }
 
-// 4. Categories
-.hm-categories__intro { flex: 0 1 400px; min-width: 0; }
-
-.hm-categories {
-    flex: 1 1 0;
-    min-width: 0;
-    margin: 0;
-    border-top: 2px solid var(--vx-ink);
-}
-
-.hm-categories__row {
-    display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 20px;
-    padding: 20px 0;
-    border-bottom: 1px solid $hair;
-}
-
-.hm-categories__abbr {
-    font-family: $serif;
-    font-size: 40px;
-    line-height: 1;
-
-    &--accent { color: var(--vx-mint-strong); }
-}
-
-.hm-categories__body {
-    margin: 0;
-
-    .hm-lk { margin-top: 8px; }
-}
-
-.hm-categories__full {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.hm-categories__desc {
-    margin: 4px 0 0;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--vx-fg-muted);
-}
-
-// On a wide screen the five categories read as two columns instead of one long list.
-@media (min-width: 1200px) {
-    .hm-categories {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 40px;
-    }
-
-    .hm-categories__row { grid-template-columns: 76px minmax(0, 1fr); gap: 16px; }
-    .hm-categories__abbr { font-size: 32px; }
-}
-
-.hm-categories__proof { margin-top: 56px; gap: 40px; }
-.hm-categories__shot { flex: 1.6 1 0; min-width: 0; }
-
-.hm-pullquote {
-    flex: 1 1 0;
-    min-width: 0;
-    margin: 0;
-    font-family: $serif;
-    font-size: 26px;
-    line-height: 1.3;
-}
-
 // 5. Monitoring rail
 .hm-rail {
     position: relative;
@@ -2975,7 +2830,6 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
         align-items: stretch;
     }
 
-    .hm-categories__intro,
     .hm-split > .hm-term,
     .hm-install { flex: 0 1 auto; }
 
@@ -3034,9 +2888,6 @@ $mint-on-light: color-mix(in srgb, var(--vx-mint-strong) 82%, var(--vx-ink));
     .hm-fw-panel { padding: 40px 20px; border-radius: 16px; }
     .hm-sand-panel { padding: 28px 20px; }
     .hm-onprem { padding: 18px; }
-
-    .hm-categories__row { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
-    .hm-categories__abbr { font-size: 30px; }
 
     .hm-float-badge { position: static; margin-top: 16px; }
 

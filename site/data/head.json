@@ -987,7 +987,7 @@
  "/": {
   "title": "Resolve Platform: one ranked queue for AppSec findings | Vulnesis",
   "description": "Vulnesis finds, prioritises and fixes vulnerabilities. Software Factory agents on a Keleustes Sandbox open verified pull requests, and people approve each one.",
-  "keywords": "AppSec platform, Software Factory, AI agents for pull requests, ASPM, Application Security Posture Management, UVM, Unified Vulnerability Management, ASOC, Application Security Orchestration and Correlation, CTEM, Continuous Threat Exposure Management, RBVM, Risk-Based Vulnerability Management, vulnerability management, vulnerability prioritisation, DevSecOps, SCA, software composition analysis, SAST, static application security testing, exploit intelligence, package firewall, AI firewall, SBOM, VEX, AI remediation, Safe Harbour, compliance reports, Resolve Platform, Vulnesis VDB",
+  "keywords": "AppSec platform, Software Factory, AI agents for pull requests, ASPM, Application Security Posture Management, UVM, Unified Vulnerability Management, ASOC, Application Security Orchestration and Correlation, CTEM, Continuous Threat Exposure Management, RBVM, Risk-Based Vulnerability Management, EASM, External Attack Surface Management, CSPM, Cloud Security Posture Management, CNAPP, SSCS, software supply chain security, SIEM, SOAR, TDIR, EDR, XDR, CWPP, WAAP, ZTNA, CASB, AI TRiSM, AI-SPM, AI SOC agents, AI guardrails, AI-BOM, CBOM, post-quantum cryptography inventory, vulnerability management, vulnerability prioritisation, DevSecOps, SCA, software composition analysis, SAST, static application security testing, exploit intelligence, package firewall, AI firewall, SBOM, VEX, AI remediation, Safe Harbour, compliance reports, Resolve Platform, Vulnesis VDB",
   "robots": "index, follow",
   "ogType": "website",
   "ogImage": "https://www.vulnes.is/images/og.png",
@@ -1050,7 +1050,7 @@
     "url": "https://www.vulnes.is/",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Linux, macOS, Windows",
-    "keywords": "AppSec, ASPM, Application Security Posture Management, UVM, Unified Vulnerability Management, ASOC, Application Security Orchestration and Correlation, CTEM, Continuous Threat Exposure Management, RBVM, Risk-Based Vulnerability Management, vulnerability management, prioritisation",
+    "keywords": "AppSec, ASPM, Application Security Posture Management, UVM, Unified Vulnerability Management, ASOC, Application Security Orchestration and Correlation, CTEM, Continuous Threat Exposure Management, RBVM, Risk-Based Vulnerability Management, EASM, External Attack Surface Management, CSPM, Cloud Security Posture Management, CNAPP, SSCS, software supply chain security, SIEM, SOAR, TDIR, EDR, XDR, CWPP, WAAP, ZTNA, CASB, AI TRiSM, AI-SPM, AI SOC agents, AI guardrails, AI-BOM, CBOM, post-quantum cryptography inventory, vulnerability management, prioritisation",
     "offers": {
      "@type": "Offer",
      "price": "0",
