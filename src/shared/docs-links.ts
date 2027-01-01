@@ -60,6 +60,8 @@ export const DOCS_PATHS = {
     compliance: '/compliance/',
     siem: '/siem/',
     accessBroker: '/organization/security/access-broker/',
+    nonHuman: '/organization/security/non-human-identities/',
+    secretShield: '/organization/security/secret-shield/',
     virtualPatching: '/virtual-patching/',
     campaigns: '/vulnerability-management/campaigns/campaigns/',
     risk: '/vulnerability-management/prioritisation/risk-strategies/',

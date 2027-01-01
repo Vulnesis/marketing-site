@@ -191,7 +191,12 @@ const limits = [
                 <p class="mk-lede">
                     You choose which of these each app accepts. Members can use their Vulnesis account at once.
                     An account at another provider, or a signing key, counts only after you link it to a member
-                    or a service account.
+                    or a service account. Agents and services have
+                    <RouterLink
+                        to="/articles/announcing-non-human-identities"
+                        class="mk-lk"
+                        @click="trackCta('/articles/announcing-non-human-identities')"
+                    >an announcement of their own</RouterLink>.
                 </p>
             </div>
             <table class="ways">

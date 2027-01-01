@@ -305,7 +305,7 @@ export const addonProducts: PricingProduct[] = [
         desc: 'Checks who is calling your apps and APIs and what they may do, then attaches the secret the app needs. The caller never holds it.',
         features: [
             'An active identity is a person or machine that signed in and had a request allowed in the calendar month (UTC)',
-            'Refused requests and callers without a sign-in do not count',
+            'An agent for a person counts as that person, and refused requests do not count',
             'Sign in with Vulnesis, OpenID Connect, SAML, Tailscale, SSH keys and more',
             'Included with Enterprise and the Self-hosted licence',
         ],

@@ -585,6 +585,8 @@
  "/organization/reference/changelog/",
  "/organization/reference/http-api/",
  "/organization/security/access-broker/",
+ "/organization/security/non-human-identities/",
+ "/organization/security/secret-shield/",
  "/organization/security/secrets-vault/",
  "/organization/security/sign-in/",
  "/package-firewall/",

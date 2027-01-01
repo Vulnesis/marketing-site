@@ -284,7 +284,7 @@ const gates: Gate[] = [
         key: 'access_broker',
         title: 'Access Broker',
         line: 'One check in front of the apps you run',
-        description: 'People, scripts and services connect to one name. Access Broker finds out who is calling, checks each request, then adds the app\'s secret from the vault. Whoever is refused can ask an owner for access.',
+        description: 'People, agents and services connect to one name. Access Broker finds out who is calling, checks each request, then adds the app\'s secret from the vault. Whoever is refused can ask an owner for access.',
         proof: '403 Access denied. Reference 25c3b149…',
         route: '/features/access-broker',
         docs: DOCS.accessBroker,
@@ -769,6 +769,7 @@ onUnmounted(() => {
                             <RouterLink to="/features/access-broker" class="hm-btn hm-btn--ink" @click="trackLink('access_broker', 'access_broker')">Explore Access Broker</RouterLink>
                             <RouterLink to="/pricing" class="hm-lk" @click="trackLink('pricing', 'access_broker')">Pricing</RouterLink>
                             <a :href="DOCS.accessBroker" target="_blank" rel="noopener noreferrer" class="hm-lk" aria-label="Access Broker docs" @click="trackLink('docs_access_broker', 'access_broker')">Docs</a>
+                            <RouterLink to="/articles/announcing-non-human-identities" class="hm-lk" @click="trackLink('article_non_human', 'access_broker')">Read about non-human identities</RouterLink>
                         </div>
                     </div>
                     <div class="hm-split__media hm-split__media--wide reveal-on-scroll">

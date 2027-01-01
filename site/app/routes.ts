@@ -55,6 +55,7 @@ export const pages: Record<string, PageLoader> = {
     "/articles/announcing-keleustes-sandbox": () => import('@/pages/articles/announcing-keleustes-sandbox.vue'),
     "/articles/announcing-software-factory": () => import('@/pages/articles/announcing-software-factory.vue'),
     "/articles/announcing-access-broker": () => import('@/pages/articles/announcing-access-broker.vue'),
+    "/articles/announcing-non-human-identities": () => import('@/pages/articles/announcing-non-human-identities.vue'),
     "/articles/strix-personal-assistant": () => import('@/pages/articles/strix-personal-assistant.vue'),
     "/articles/closed-source-transparency-tea": () => import('@/pages/articles/closed-source-transparency-tea.vue'),
     "/articles/vulnerability-reduction": () => import('@/pages/articles/vulnerability-reduction.vue'),

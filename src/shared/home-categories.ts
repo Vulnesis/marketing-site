@@ -30,6 +30,7 @@ const SF = { text: `See Software Factory`, to: `/features/software-factory` }
 const GUARDIAN = { text: `See Guardian`, to: `/features/guardian` }
 const PLATFORM = { text: `See the platform`, to: `/platform` }
 const BROKER = { text: `See Access Broker`, to: `/features/access-broker` }
+const NHI = { text: `Read about non-human identities`, to: `/articles/announcing-non-human-identities` }
 const AI_FIREWALL = { text: `See AI Firewall`, to: `/features/ai-firewall` }
 const CLOUD = { text: `See cloud security`, href: DOCS.cloudSecurity }
 const SENSOR = { text: `See the sensor`, href: DOCS.sensor }
@@ -134,7 +135,7 @@ export const HOME_CATEGORY_COLUMNS: HomeCategoryGroup[][] = [
             items: [
                 { abbr: `ZTNA`, full: `Zero Trust Network Access`, description: `A sign-in, a check and a log on each request to your own apps and APIs. Clients change only the host name.`, link: BROKER },
                 { abbr: `CASB`, full: `Cloud Access Security Broker`, description: `One checkpoint in front of the apps and services you add, with lists, conditions and a record of who used what.`, link: BROKER },
-                { abbr: `NHI`, full: `Non-Human Identity Management`, description: `Programs and agents prove who they are, and the broker attaches the secret so they never hold it.`, link: BROKER },
+                { abbr: `NHI`, full: `Non-Human Identity Management`, description: `See what acts for a person and what works on its own, who answers for it, and let agents use keys they never hold.`, link: NHI },
             ],
         },
     ],

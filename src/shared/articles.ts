@@ -36,6 +36,19 @@ export interface ArticleMeta {
 
 export const articles: ArticleMeta[] = [
     {
+        slug: 'announcing-non-human-identities',
+        path: '/articles/announcing-non-human-identities',
+        title: 'Your agents can use a key they never see',
+        description: 'Access Broker now tells people, agents and services apart. With Secret Shield, an agent calls GitHub and other services with a key from your vault that it never gets.',
+        keywords: 'non-human identity, NHI, AI agent access, service accounts, agent secrets, secret injection, Secret Shield, prompt injection, GitHub token, MCP, Access Broker, Entra agent ID, Web Bot Auth, Vulnesis',
+        tags: ['Access Broker', 'AI Agents', 'Announcement'],
+        publishDate: '2027-01-02',
+        category: 'Product',
+        type: 'Articles',
+        featured: true,
+        docs: [{ label: 'Non-human identities', href: DOCS.nonHuman }, { label: 'Secret Shield', href: DOCS.secretShield }],
+    },
+    {
         slug: 'announcing-access-broker',
         path: '/articles/announcing-access-broker',
         title: 'Access Broker checks every request to your internal apps',

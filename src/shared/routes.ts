@@ -76,6 +76,7 @@ export const publicRoutePaths = [
     '/articles/strix-personal-assistant',
     '/articles/announcing-keleustes-sandbox',
     '/articles/announcing-access-broker',
+    '/articles/announcing-non-human-identities',
     '/articles/closed-source-transparency-tea',
     '/articles/vulnerability-reduction',
     '/articles/vendor-patching-archives',

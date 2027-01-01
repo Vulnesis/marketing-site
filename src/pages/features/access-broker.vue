@@ -62,6 +62,7 @@ const signIns: SignIn[] = [
     { method: `Bluesky`, person: `Signs in at Bluesky` },
     { method: `SQRL`, person: `Scans or opens a code` },
     { method: `Source network`, program: `The address it calls from` },
+    { method: `Web Bot Auth`, program: `Signature with a key from a directory you accept` },
     { method: `Key in a header, or HMAC`, program: `The key, or a signed request` },
 ]
 
@@ -70,6 +71,22 @@ const asking = [
     { title: `The owner looks`, text: `The request shows every check that ran. An owner can open the app as that person would see it, read only, for 15 minutes. The person is told.` },
     { title: `The answer sets the access`, text: `Allow the one path, its folder or the whole app, for good or until a date. When code manages your authorisations, you get the lines to add to it.` },
 ]
+
+const kinds = [
+    { title: `For a person`, text: `An agent that acts for somebody we can name. It may do what that person may do and never more, or only read if you say so.` },
+    { title: `On its own`, text: `A service account, or an agent with an id of its own. Blocked until you let it in and say who answers for it.` },
+    { title: `Cannot be identified`, text: `Clearly not a person, and nobody knows which one it is. Blocked until you let it in. It never gets a key from the vault.` },
+]
+
+const SHIELD_REQUEST = `POST /v1/proxy
+{
+  "key": "GITHUB_TOKEN",
+  "method": "GET",
+  "url": "https://api.github.com/repos/acme/web/issues",
+  "reason": "Sort the new issues"
+}`
+
+const ARTICLE = `/articles/announcing-non-human-identities`
 
 const RULE_YAML = `apiVersion: vulnetix.com/v1
 kind: AccessRule
@@ -88,7 +105,8 @@ const limits = [
     `The hosted broker does not call private addresses, so your app must be reachable from the internet. Have the app refuse callers that do not come through the broker: the attached secret, or the signed header that names the caller, tells it who did.`,
     `It passes on HTTP, WebSocket, server-sent events and gRPC over HTTP. Other TCP protocols do not go through it.`,
     `A change normally works within about a minute. A person who loses access can keep an open session for about that long, and an open WebSocket for up to an hour.`,
-    `An app that repeats its request headers in an answer shows the caller the secret.`,
+    `An app that repeats its request headers in an answer shows the caller the secret. Secret Shield takes its keys out of answers.`,
+    `An agent that hides itself is not found. One that uses a person's browser looks like that person.`,
 ]
 </script>
 
@@ -96,7 +114,7 @@ const limits = [
     <SeoPageLayout
         title="Access Broker: a sign-in and a check in front of your apps and APIs"
         description="Access Broker proves who is calling, checks each request against your authorisations and attaches the secret your app needs. Callers never hold the secret, and each decision is in the log."
-        keywords="access broker, identity-aware proxy, zero trust access, secret injection, OpenID Connect proxy, SAML proxy, SSH key sign-in, access request, access log, Terraform access rules, Vulnesis"
+        keywords="access broker, identity-aware proxy, zero trust access, secret injection, non-human identity, AI agent access, Secret Shield, OpenID Connect proxy, SAML proxy, SSH key sign-in, access request, access log, Terraform access rules, Vulnesis"
     >
         <div class="acb-page">
             <MkHero eyebrow="Access Broker">
@@ -240,6 +258,74 @@ const limits = [
                 </div>
             </MkBand>
 
+            <MkBand id="agents">
+                <div class="sf-head">
+                    <p class="eyebrow reveal-on-scroll">
+                        People, agents and services
+                    </p>
+                    <h2 class="section-headline reveal-on-scroll">
+                        Tells agents and services apart from people
+                    </h2>
+                    <p class="section-sub reveal-on-scroll">
+                        A caller that says or proves that it is an agent or service is one of three kinds. You
+                        choose for each service what each kind may do. Connections to Entra ID, Google Workspace,
+                        Okta, GitHub, AWS and Slack also show the ones that go around the broker.
+                    </p>
+                </div>
+                <ul class="acb-price">
+                    <li
+                        v-for="k in kinds"
+                        :key="k.title"
+                    >
+                        <h3>{{ k.title }}</h3>
+                        <p>{{ k.text }}</p>
+                    </li>
+                </ul>
+                <p class="acb-price__more">
+                    <RouterLink
+                        :to="ARTICLE"
+                        class="sf-inline-link"
+                        @click="trackCrossLink(ARTICLE)"
+                    >
+                        Read about non-human identities
+                    </RouterLink>
+                </p>
+            </MkBand>
+
+            <MkBand
+                id="secret-shield"
+                tone="sand"
+            >
+                <div class="acb-code">
+                    <div>
+                        <p class="eyebrow reveal-on-scroll">
+                            Secret Shield
+                        </p>
+                        <h2 class="section-headline reveal-on-scroll">
+                            Lets an agent use a key without getting it
+                        </h2>
+                        <p class="section-sub reveal-on-scroll">
+                            The agent names a key and describes the request. Secret Shield checks both, adds the
+                            key from your vault, sends the request, and takes the key out of the answer. The
+                            owner decides which hosts and paths a key may go to and how it is added.
+                        </p>
+                        <p class="acb-code__link">
+                            <a
+                                :href="DOCS.secretShield"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="sf-inline-link"
+                                @click="trackCrossLink('docs_secret_shield')"
+                            >Every way to add a key, and the limits</a>
+                        </p>
+                    </div>
+                    <figure class="acb-code__sample">
+                        <figcaption>An agent reads issues at GitHub. It does not have the token:</figcaption>
+                        <pre><code>{{ SHIELD_REQUEST }}</code></pre>
+                    </figure>
+                </div>
+            </MkBand>
+
             <MarketingShowcase
                 id="authorisations"
                 :shots="ruleShots"
@@ -315,7 +401,8 @@ const limits = [
                     </h2>
                     <p class="section-sub reveal-on-scroll">
                         An active identity is a person or machine that signed in and had at least one request allowed
-                        in the calendar month (UTC). Each counts once, for any number of apps and requests.
+                        in the calendar month (UTC). Each counts once, for any number of apps and requests. An agent
+                        that acts for a person counts as that person.
                     </p>
                 </div>
                 <ul class="acb-price">
@@ -338,7 +425,7 @@ const limits = [
                     </li>
                     <li>
                         <h3>What does not count</h3>
-                        <p>Refused requests, callers without a sign-in, visits to Connection check, and an owner's look at an app for a request.</p>
+                        <p>Refused requests, people on an app without a sign-in, visits to Connection check, and an owner's look at an app for a request. Agents that cannot be identified count once for each origin they state, if you let them in.</p>
                     </li>
                 </ul>
                 <p class="acb-price__more">

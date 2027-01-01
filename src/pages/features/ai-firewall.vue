@@ -408,6 +408,10 @@ const providers = [
                             <span class="pf-scenario__label">Real-world scenario</span>
                             <p>An engineer pastes a connection string into a debugging prompt. A <code>(?i)postgres://\S+</code> blocked-pattern rule rejects the request with a 403 naming the guardrail, and the secret never leaves your network.</p>
                         </div>
+                        <p class="mk-body mk-body--on-dark reveal-on-scroll">
+                            For keys that an agent needs at other services,
+                            <RouterLink to="/articles/announcing-non-human-identities" class="mk-lk mk-lk--on-dark">Secret Shield adds the key without giving it to the agent</RouterLink>.
+                        </p>
                     </div>
                     <div class="mk-split__media">
                         <div class="mk-frame mk-frame--dark reveal-on-scroll">
