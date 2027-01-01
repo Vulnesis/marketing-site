@@ -25475,7 +25475,7 @@
       "name": "What are the add-ons, and how do I get one?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "An add-on is a feature you switch on for your organisation on top of a Vulnesis plan. Package Firewall is $125 a month and covers every registry beyond the pkg.go.dev API and AUR, which stay free on every plan. Guardian Intel+ is $399 a month, works on any plan, and covers detection rule feeds in Countermeasures and Virtual Patching, sensor provisioning and attack surface. Deeper malware analysis is $65 a month, works on any plan, and runs up to 500 files a month that you submit to Malscan, away from your systems, to see what they do. Guardian, the SIEM, is sold in daily ingest packs on the Business plan. You buy each one yourself from Billing in the Resolve Platform with Stripe Checkout, it starts straight away, and you can cancel it at any time from the Stripe portal; it then stops at the end of the period you paid for. Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence, and Deeper malware analysis when you turn it on; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise."
+       "text": "An add-on is a feature you switch on for your organisation on top of a Vulnesis plan. Package Firewall is $125 a month and covers every registry beyond the pkg.go.dev API and AUR, which stay free on every plan. Guardian Intel+ is $399 a month, works on any plan, and covers detection rule feeds in Countermeasures and Virtual Patching, sensor provisioning and attack surface. Deeper malware analysis is $65 a month, works on any plan, and runs up to 500 files a month that you submit to Malscan, away from your systems, to see what they do. Guardian, the SIEM, is sold in daily ingest packs on the Business plan and includes sensor provisioning too. You buy each one yourself from Billing in the Resolve Platform with Stripe Checkout, it starts straight away, and you can cancel it at any time from the Stripe portal; it then stops at the end of the period you paid for. Enterprise includes Package Firewall, Guardian Intel+ and the Self-hosted licence, and Deeper malware analysis when you turn it on; Guardian is an ingest pack on Business or Enterprise, quoted for Enterprise."
       }
      },
      {
@@ -25483,7 +25483,7 @@
       "name": "Does Guardian Intel+ need a paid Vulnesis plan?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "It works on any plan, Community included. Guardian Intel+ is an add-on to your Vulnesis organisation and opens three features whatever the plan: publishing detection rule feeds from Countermeasures and Virtual Patching, sensor provisioning, and the attack surface. On Community and Pro the add-on gives one feed of each format and the same attack surface as Business. Business needs the add-on too, and Enterprise includes it."
+       "text": "It works on any plan, Community included. Guardian Intel+ is an add-on to your Vulnesis organisation and opens three features whatever the plan: publishing detection rule feeds from Countermeasures and Virtual Patching, sensor provisioning, and the attack surface. On Community and Pro the add-on gives one feed of each format and the same attack surface as Business. Business needs the add-on too, and Enterprise includes it. An organisation with Guardian, the SIEM, has sensor provisioning without this add-on."
       }
      },
      {
