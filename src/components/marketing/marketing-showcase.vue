@@ -11,6 +11,9 @@ export interface ShowcaseShot {
     alt: string
     width?: number
     height?: number
+
+    /** Size of the capture for phones, see marketing-shot. */
+    phone?: [number, number]
     frame?: 'window' | 'bare'
     caption?: string
     theme?: 'auto' | 'light' | 'dark'

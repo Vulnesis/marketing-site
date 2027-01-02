@@ -17,6 +17,12 @@ const props = withDefaults(defineProps<{
     width?: number
     height?: number
 
+    /**
+     * Width and height of a second capture, taken in the phone layout of the app and stored as
+     * `<name>-phone-<theme>.webp`. Phones get that one, because a desktop capture cannot be read there.
+     */
+    phone?: [number, number]
+
     /** `window` draws a browser bar (a device frame); `bare` is a section spotlight. */
     frame?: 'window' | 'bare'
 
@@ -30,6 +36,7 @@ const props = withDefaults(defineProps<{
 }>(), {
     width: 2880,
     height: 1800,
+    phone: undefined,
     frame: 'window',
     theme: 'auto',
     eager: false,
@@ -52,13 +59,15 @@ const variant = computed<'light' | 'dark'>(() => {
     return global.current.value.dark ? 'dark' : 'light'
 })
 
-const src = computed<string>(() => `https://vulnes.is/marketing/images/${props.name}-${variant.value}.webp`)
+const BASE = `https://vulnes.is/marketing/images`
+const src = computed<string>(() => `${BASE}/${props.name}-${variant.value}.webp`)
+const phoneSrc = computed<string>(() => `${BASE}/${props.name}-phone-${variant.value}.webp`)
 </script>
 
 <template>
     <figure
         class="ms"
-        :class="{ 'ms--on-ink': onInk }"
+        :class="{ 'ms--on-ink': onInk, 'ms--phone': phone }"
     >
         <div
             class="ms__frame"
@@ -91,15 +100,24 @@ const src = computed<string>(() => `https://vulnes.is/marketing/images/${props.n
                     {{ t === 'light' ? 'Light' : 'Dark' }}
                 </button>
             </div>
-            <img
-                v-zoom-image
-                :src="src"
-                :alt="alt"
-                :width="width"
-                :height="height"
-                :loading="eager ? 'eager' : 'lazy'"
-                class="ms__img"
-            >
+            <picture>
+                <source
+                    v-if="phone"
+                    media="(max-width: 600px)"
+                    :srcset="phoneSrc"
+                    :width="phone[0]"
+                    :height="phone[1]"
+                >
+                <img
+                    v-zoom-image
+                    :src="src"
+                    :alt="alt"
+                    :width="width"
+                    :height="height"
+                    :loading="eager ? 'eager' : 'lazy'"
+                    class="ms__img"
+                >
+            </picture>
         </div>
         <figcaption
             v-if="caption"
@@ -132,6 +150,16 @@ const src = computed<string>(() => `https://vulnes.is/marketing/images/${props.n
     right: 10px;
     background: color-mix(in srgb, var(--vx-white) 90%, transparent);
     border: 1px solid mk.$hair;
+}
+
+// A phone capture fills its width with text, so the switch stands above it there.
+@media (max-width: 600px) {
+    .ms--phone .ms__switch {
+        position: static;
+        display: flex;
+        width: max-content;
+        margin: 8px 8px 4px auto;
+    }
 }
 
 .ms__opt {

@@ -769,7 +769,7 @@ onUnmounted(() => {
                             <RouterLink to="/features/access-broker" class="hm-btn hm-btn--ink" @click="trackLink('access_broker', 'access_broker')">Explore Access Broker</RouterLink>
                             <RouterLink to="/pricing" class="hm-lk" @click="trackLink('pricing', 'access_broker')">Pricing</RouterLink>
                             <a :href="DOCS.accessBroker" target="_blank" rel="noopener noreferrer" class="hm-lk" aria-label="Access Broker docs" @click="trackLink('docs_access_broker', 'access_broker')">Docs</a>
-                            <RouterLink to="/articles/announcing-non-human-identities" class="hm-lk" @click="trackLink('article_non_human', 'access_broker')">Read about non-human identities</RouterLink>
+                            <RouterLink to="/articles/announcing-non-human-identities" class="hm-lk" @click="trackLink('article_non_human', 'access_broker')">How an agent uses a key it never sees</RouterLink>
                         </div>
                     </div>
                     <div class="hm-split__media hm-split__media--wide reveal-on-scroll">

@@ -23173,7 +23173,7 @@
  },
  "/articles/announcing-non-human-identities": {
   "title": "Your agents can use a key they never see | Vulnesis",
-  "description": "Access Broker now tells people, agents and services apart. With Secret Shield, an agent calls GitHub and other services with a key from your vault that it never gets.",
+  "description": "An agent that reads GitHub issues can be told by one of them to give its token away. How to let it do the work with a key that it never gets, step by step.",
   "keywords": "non-human identity, NHI, AI agent access, service accounts, agent secrets, secret injection, Secret Shield, prompt injection, GitHub token, MCP, Access Broker, Entra agent ID, Web Bot Auth, Vulnesis",
   "robots": "index, follow",
   "ogType": "article",
@@ -23184,10 +23184,10 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Your agents can use a key they never see",
-    "description": "Access Broker now tells people, agents and services apart. With Secret Shield, an agent calls GitHub and other services with a key from your vault that it never gets.",
+    "description": "An agent that reads GitHub issues can be told by one of them to give its token away. How to let it do the work with a key that it never gets, step by step.",
     "url": "https://www.vulnes.is/articles/announcing-non-human-identities",
     "keywords": "non-human identity, NHI, AI agent access, service accounts, agent secrets, secret injection, Secret Shield, prompt injection, GitHub token, MCP, Access Broker, Entra agent ID, Web Bot Auth, Vulnesis",
-    "datePublished": "2027-01-02",
+    "datePublished": "2027-01-17",
     "image": "https://www.vulnes.is/images/og.png",
     "author": {
      "@type": "Organization",
@@ -23227,7 +23227,7 @@
      "@type": "WebPage",
      "@id": "https://www.vulnes.is/articles/announcing-non-human-identities"
     },
-    "dateModified": "2027-01-02"
+    "dateModified": "2027-01-17"
    },
    {
     "@context": "https://schema.org",

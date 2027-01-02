@@ -20,6 +20,21 @@ describe('MarketingShot', () => {
         w.unmount()
     })
 
+    it('gives phones a capture of their own only where there is one', async () => {
+        const app = await createTestApp()
+        const w = mountReal(MarketingShot, { app, props: { name: 'key', alt, switchable: true, phone: [772, 2394] } })
+
+        expect(w.find('source').attributes('srcset')).toBe(`${BASE}/key-phone-light.webp`)
+        await w.findAll('button')[1]!.trigger('click')
+        expect(w.find('source').attributes('srcset')).toBe(`${BASE}/key-phone-dark.webp`)
+        w.unmount()
+
+        const plain = mountReal(MarketingShot, { app, props: { name: 'key', alt } })
+
+        expect(plain.find('source').exists()).toBe(false)
+        plain.unmount()
+    })
+
     it('shows the dark capture on the dark theme', async () => {
         const app = await createTestApp()
 

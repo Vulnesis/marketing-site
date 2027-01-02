@@ -78,6 +78,24 @@ const kinds = [
     { title: `Cannot be identified`, text: `Clearly not a person, and nobody knows which one it is. Blocked until you let it in. It never gets a key from the vault.` },
 ]
 
+const agentsShot: ShowcaseShot = { name: `access-broker-agents-spot`, width: 2542, height: 1723, alt: `Agents and services: eight rows with how each works, who answers for it, what it may do and when it was last used. Issue sorter, Coding agent and Meeting notes work for a person. Release bot and invoice-sync work on their own and are allowed. Support assistant has nobody who answers for it and is blocked, Nightly export goes around the broker and its owner has left, and a caller that says python-requests cannot be identified and is blocked.`, caption: `Three kinds in one list, with who answers for each. Sample data.` }
+
+const choicesShot: ShowcaseShot = { name: `access-broker-agent-choices-spot`, width: 1404, height: 1722, phone: [744, 2489], alt: `The settings of the provider Support desk. Under What agents and services may do: For a person, the same as the person. On its own, only read. Cannot be identified, block. A note says that On its own would add 2 identities and $14 a month, by the last 30 days.`, caption: `The cost of a choice is there before you save it. Sample data.` }
+
+const keyShot: ShowcaseShot = { name: `access-broker-key-spot`, width: 2542, height: 1830, phone: [772, 2386], alt: `The key GITHUB_TOKEN in Secret Shield. It goes only to api.github.com and the paths of one organisation, two paths are closed, and it is added as a bearer token. In 30 days 680 requests were sent and 2 refused, by 3 agents and services. A notice says that a service sent the key back once and that it was taken out. Below, the group engineering and release-bot may use it.`, caption: `One key: where it may go, how it is added, and who may use it. Sample data.` }
+
+const agentDecisions = [
+    { title: `Choose what each kind may do`, text: `For each service, an agent for a person does the same as that person, or only reads. The other two are blocked until you let them read, or read and change. You see first what a choice would cost.` },
+    { title: `Name who answers for it`, text: `One that works on its own needs a member of your organisation who answers for it. When that person leaves, it is on the list Needs attention. Hand it over there.` },
+    { title: `Stop it with one button`, text: `Block for good refuses it at your apps and for your keys, until you lift it. An agent for a person also stops when that person loses access.` },
+]
+
+const shieldFacts = [
+    { title: `Eleven ways to add a key`, text: `A bearer token, a header, a name and password, a signature for AWS or a webhook, an OAuth token and more. One request can use several keys.` },
+    { title: `Agents learn it from a skill`, text: `Each agent gets a SKILL.md with the keys that it may use and an example for each. There is an MCP server with the same.` },
+    { title: `Try a key before an agent does`, text: `Send a test from the console and see what the service answers. It can only read, and your own authorisations decide.` },
+]
+
 const SHIELD_REQUEST = `POST /v1/proxy
 {
   "key": "GITHUB_TOKEN",
@@ -281,13 +299,41 @@ const limits = [
                         <p>{{ k.text }}</p>
                     </li>
                 </ul>
+                <MarketingShot
+                    v-bind="agentsShot"
+                    frame="bare"
+                    switchable
+                    class="acb-wide"
+                />
+                <div class="acb-asking acb-asking--light">
+                    <ol class="acb-asking__steps">
+                        <li
+                            v-for="(a, i) in agentDecisions"
+                            :key="a.title"
+                        >
+                            <span
+                                class="acb-asking__n"
+                                aria-hidden="true"
+                            >{{ i + 1 }}</span>
+                            <div>
+                                <h3>{{ a.title }}</h3>
+                                <p>{{ a.text }}</p>
+                            </div>
+                        </li>
+                    </ol>
+                    <MarketingShot
+                        v-bind="choicesShot"
+                        frame="bare"
+                        switchable
+                    />
+                </div>
                 <p class="acb-price__more">
                     <RouterLink
                         :to="ARTICLE"
                         class="sf-inline-link"
                         @click="trackCrossLink(ARTICLE)"
                     >
-                        Read about non-human identities
+                        Read how one agent uses a GitHub token that it never gets
                     </RouterLink>
                 </p>
             </MkBand>
@@ -324,6 +370,21 @@ const limits = [
                         <pre><code>{{ SHIELD_REQUEST }}</code></pre>
                     </figure>
                 </div>
+                <MarketingShot
+                    v-bind="keyShot"
+                    frame="bare"
+                    switchable
+                    class="acb-wide"
+                />
+                <ul class="acb-price">
+                    <li
+                        v-for="x in shieldFacts"
+                        :key="x.title"
+                    >
+                        <h3>{{ x.title }}</h3>
+                        <p>{{ x.text }}</p>
+                    </li>
+                </ul>
             </MkBand>
 
             <MarketingShowcase
@@ -530,6 +591,19 @@ const limits = [
     p { margin: 0; font-size: 16px; line-height: 1.65; color: mk.$on-dark-body; }
 }
 
+// On a light band, in place of the ink one.
+.acb-asking--light {
+    align-items: center;
+
+    h3 { color: var(--vx-ink); }
+    p { color: var(--vx-fg-muted); }
+    .acb-asking__n { border-color: mk.$mint-on-light; color: mk.$mint-on-light; }
+
+    @media (min-width: mk.$bp-md) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+
+.acb-wide { margin: 56px 0; }
+
 .acb-asking__n {
     display: inline-grid;
     place-items: center;
@@ -561,7 +635,8 @@ const limits = [
     pre {
         margin: 0;
         padding: 20px 22px;
-        overflow-x: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
         background: var(--vx-ink-3);
         border-radius: 12px;
         font-family: mk.$mono;
