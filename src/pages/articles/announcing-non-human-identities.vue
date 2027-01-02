@@ -58,7 +58,7 @@ const start = [
     >
         <MkHero
             eyebrow="Agents and keys"
-            meta="17 January 2027"
+            meta="2 January 2027"
             lede="An agent that sorts your GitHub issues needs a token. It also reads whatever strangers write in those issues. This is how to let it do the work without giving it the token."
         >
             <template #title>

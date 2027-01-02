@@ -42,7 +42,7 @@ export const articles: ArticleMeta[] = [
         description: 'An agent that reads GitHub issues can be told by one of them to give its token away. How to let it do the work with a key that it never gets, step by step.',
         keywords: 'non-human identity, NHI, AI agent access, service accounts, agent secrets, secret injection, Secret Shield, prompt injection, GitHub token, MCP, Access Broker, Entra agent ID, Web Bot Auth, Vulnesis',
         tags: ['Access Broker', 'AI Agents', 'Announcement'],
-        publishDate: '2027-01-17',
+        publishDate: '2027-01-02',
         category: 'Product',
         type: 'Articles',
         featured: true,

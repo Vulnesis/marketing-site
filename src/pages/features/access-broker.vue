@@ -289,6 +289,10 @@ const limits = [
                         choose for each service what each kind may do. Connections to Entra ID, Google Workspace,
                         Okta, GitHub, AWS and Slack also show the ones that go around the broker.
                     </p>
+                    <p class="section-sub reveal-on-scroll">
+                        These choices start to block on 17 January 2027. Until then agents and services still pass, and you see
+                        which ones would be blocked.
+                    </p>
                 </div>
                 <ul class="acb-price">
                     <li
